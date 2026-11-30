@@ -1,6 +1,7 @@
 # 포트폴리오 할 일
 
 - 작성일: 2026-11-30
+- 기준 문서: [`plan.md`](plan.md)
 - 근거: [`portfolio-review.md`](portfolio-review.md)
 - 입력 양식: [`input-form.md`](input-form.md)
 - 페이지별 변경안: [`page-changes/`](page-changes/)
@@ -31,8 +32,9 @@
   - 직무 한 줄, 경력 요약, 이메일, LinkedIn, 이력서 PDF
 - [ ] **[작업] 메인 첫 화면에 자기소개·연락처·이력서 버튼 추가**
 - [ ] **[본인] 입력 양식 채우기** → [`input-form.md`](input-form.md) (A 공통, B 결정, C 사례별)
-- [ ] **[본인] 차곡 사례 추가 여부 결정** (입력 B6, C8 · 2026-11-30 발견)
-  - 운영 중인 서비스(chagog.site)인데 포트폴리오에 없다. 실사용자가 있으면 대표 사례 3번으로 권장.
+- [x] **[본인] 차곡 사례 추가 여부 결정** → 대표 사례 3번 (2026-11-30 확정)
+- [ ] **[본인] 방문자 관리 대표 4번 확인 + 운영 현황 입력** (입력 B3, C3)
+- [ ] **[본인] 차곡 입력** (입력 C8)
   - 변경안: [`page-changes/12-chagok.md`](page-changes/12-chagok.md)
 - [ ] **[본인] MJ Dashboard 최신 기능 반영 여부 결정** (입력 C5)
   - 포트폴리오 정리 이후 인사이트 보드·AI 초안·개인 에이전트 일일 제안이 운영에 반영됨. 지금 페이지는 2026-11-05 캡처 기준.
@@ -46,8 +48,9 @@
 - [ ] **[본인] 사이트 구성 확정**
   - 권장안: 한 사이트, 두 갈래(`/work/` 업무 역량 + `/ai-builds/` AI로 만든 서비스)
   - 업무 역량 상세를 PDF로 따로 낼지도 정한다.
-- [x] **[작업] 디자인 v2 시안** → `assets/v2.css`, `preview/` 메인·Wiki-ChatBot, 규칙 [`design-v2.md`](design-v2.md) (2026-11-30)
-- [ ] **[본인] 디자인 시안 확인** (레이아웃·색·글씨 크기)
+- [x] **[작업] 디자인 규격·공통 스타일·글꼴 내장** → [`preview/design-spec/`](../preview/design-spec/index.html), `assets/common.css`, `assets/fonts/pretendard/` (2026-11-30, 지금 모양 유지 + 다섯 가지 변경)
+- [x] **[작업] Wiki-ChatBot 시범 페이지** → [`preview/wiki-chatbot/`](../preview/wiki-chatbot/index.html) (예시 문구 상태)
+- [ ] **[본인] 시범 페이지·디자인 규격 확인**
 - [ ] **[작업] 메인 재구성**
   - 순서: 소개 → 핵심 역량 3개 → 두 갈래 입구 → 대표 사례 3개 → 기타 프로젝트 → 연락처
 - [ ] **[작업] 사례 공통 틀 적용**

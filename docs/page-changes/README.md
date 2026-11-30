@@ -4,6 +4,7 @@
 - 기준: 배포 중인 사이트(`main` 9fbb901)의 모든 페이지 본문
 - 근거: [`../portfolio-review.md`](../portfolio-review.md)
 - 입력 양식: [`../input-form.md`](../input-form.md)
+- 기준 문서: [`../plan.md`](../plan.md)
 - 상태: **텍스트 초안**. 사이트 파일(HTML)은 아직 바꾸지 않았습니다. 입력을 받고 이 초안을 확정한 뒤 반영합니다.
 
 ## 파일
@@ -42,11 +43,11 @@
 ```
 /                      메인 (소개 · 역량 · 두 갈래 입구 · 대표 3 · 기타 · 연락처)
 ├─ /work/              업무 역량 (새 페이지, 내용은 별도 준비 · 입력 A9)
-├─ /wiki-chatbot/      대표 1
+├─ /wiki-chatbot/      대표 1 (시범 페이지)
 ├─ /mailwork/          대표 2
-├─ /chagok/            새 사례 · 대표 3 후보 (입력 B6)
-├─ /visitor-system/    대표 3 후보 (입력 B3)
-├─ /glgym/             대표 3 후보 (입력 B3)
+├─ /chagok/            대표 3 (새 사례, 확정)
+├─ /visitor-system/    대표 4 (운영 중, 확인 필요)
+├─ /glgym/             기타 (확정)
 ├─ /mj-dashboard/      기타
 ├─ /what-the-hatch/    게임
 ├─ /last-track/        게임
@@ -125,6 +126,9 @@
 - 현재 본문은 화면에 보이는 글자 수(공백 포함, 메뉴 제외)입니다.
 
 ### 2-6. 화면 품질 (P2)
+
+- 디자인 규격은 [`preview/design-spec/`](../../preview/design-spec/index.html)과 [`assets/common.css`](../../assets/common.css)를 따릅니다. 아래 항목은 규격에 반영되어 있습니다.
+
 
 - 12px 미만 글씨를 13px 이상으로 (모바일 메뉴, 표 항목, 라벨, MJ Dashboard 그림 설명 8px)
 - 글자 대비 4.5:1 이상 (MJ Dashboard 라벨 3.73:1·번호 2.75:1, 게임·GLGYM 표 머리글 4.26:1)

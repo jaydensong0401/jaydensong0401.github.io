@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>디자인 규격 · Jayden Song 포트폴리오</title>
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="../../assets/common.css">
+<link rel="stylesheet" href="../preview.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+
+<div class="preview-bar"><div class="wrap">
+  <span><b>디자인 규격</b> · 모든 페이지가 따르는 기준</span>
+  <a href="../wiki-chatbot/">이 규격으로 만든 Wiki-ChatBot 시범 페이지 →</a>
+</div></div>
+
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="../../"><span class="brand-mark">JS</span>Jayden Song<small>PORTFOLIO</small></a>
+  <nav class="nav" aria-label="주 메뉴">
+    <a href="../../">AI로 만든 서비스</a>
+    <a href="../../">업무 역량</a>
+    <a href="../../screens/">화면 모음</a>
+    <a href="../../">연락처</a>
+  </nav>
+</div></header>
+
+<main id="main">
+
+<section class="wrap spec-intro">
+  <span class="label">DESIGN SPEC · 2026-11-30</span>
+  <h1>디자인 규격</h1>
+  <p class="lead">지금 사이트의 모양은 그대로 두고, 아래 다섯 가지만 바꿉니다. 메인과 모든 사례 페이지가 이 규격 하나를 따릅니다.</p>
+  <div class="actions" style="margin-top:24px">
+    <a class="button primary" href="../wiki-chatbot/">시범 페이지 보기</a>
+    <a class="button" href="#parts">부품 보기</a>
+  </div>
+</section>
+
+<!-- 01 원칙 -->
+<section class="section" aria-labelledby="h-principles"><div class="wrap">
+  <div class="section-heading"><span class="micro">01 / 원칙</span><div><h2 id="h-principles">공통 틀은 하나, <em>다른 건 강조색 하나.</em></h2></div></div>
+  <div class="body-col rule-list">
+    <div><b>공통 틀 하나</b><span>헤더·메뉴·글씨 규격·섹션 모양은 모든 페이지가 같은 것을 씁니다. 스타일 파일은 <code>assets/common.css</code> 하나입니다.</span></div>
+    <div><b>사례별 차이는 강조색</b><span>각 서비스의 브랜드 색과 로고는 유지합니다. 페이지는 <code>&lt;body data-accent="wiki"&gt;</code>처럼 강조색만 바꿉니다.</span></div>
+    <div><b>지금 모양 유지</b><span>배경 #f6f5f1, 초록 #245f4b, 카드·버튼 모양, "왼쪽 번호 + 오른쪽 제목"의 섹션 배치는 그대로입니다.</span></div>
+    <div><b>부품 단위</b><span>헤더, 요약 카드, 역할 표, 문제 카드, 결과 숫자, 화면 갤러리, 흐름도, 푸터를 한 번 만들어 모든 페이지에 씁니다.</span></div>
+    <div><b>적용 순서</b><span>Wiki-ChatBot을 시범 페이지로 내용과 디자인을 한 번에 적용 → 확인 → 나머지 사례와 메인에 넓힘.</span></div>
+  </div>
+</div></section>
+
+<!-- 02 바꾸는 것 -->
+<section class="section white" aria-labelledby="h-changes"><div class="wrap">
+  <div class="section-heading"><span class="micro">02 / 바꾸는 것</span><div><h2 id="h-changes">바꾸는 것은 다섯 가지뿐입니다.</h2><p>이 밖의 모양(색·카드·버튼·여백)은 바꾸지 않습니다.</p></div></div>
+  <div class="body-col">
+    <table class="check-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">지금</th><th scope="col">바뀐 뒤</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. 사례 섹션 구조</th><td>페이지마다 다름. 문제 1건이 8칸</td><td>요약 카드 → 배경 → 목표 → 역할 → 만든 방식 → 문제 2~3건(4단계) → 화면 → 결과 → 회고</td></tr>
+        <tr><th scope="row">2. 최소 글씨</th><td>8~12px 글씨가 많음</td><td>13px 이상</td></tr>
+        <tr><th scope="row">3. 글자 대비</th><td>2.75:1 ~ 4.26:1 구간이 있음</td><td>4.5:1 이상. 회색 글자 #68716b → #5f6862</td></tr>
+        <tr><th scope="row">4. 글꼴</th><td>Pretendard로 지정만 하고 불러오는 코드가 없어, 대부분 맑은 고딕·애플 SD 고딕으로 보임</td><td>Pretendard 파일과 <code>@font-face</code> 코드를 사이트 안에 포함. 외부 서버에서 받지 않음</td></tr>
+        <tr><th scope="row">5. 헤더</th><td>페이지마다 다른 헤더·메뉴</td><td>모든 페이지 같은 헤더. 사례 페이지는 아래에 "위치 + 섹션 이동" 줄</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<!-- 03 색 -->
+<section class="section" aria-labelledby="h-color"><div class="wrap">
+  <div class="section-heading"><span class="micro">03 / 색</span><div><h2 id="h-color">지금 쓰는 색 그대로</h2><p>대비는 배경 #f6f5f1 기준입니다.</p></div></div>
+  <div class="body-col swatches">
+    <div class="swatch"><i style="background:#f6f5f1"></i><div><b>배경</b><code>--paper #f6f5f1</code></div></div>
+    <div class="swatch"><i style="background:#ffffff"></i><div><b>카드</b><code>--white #ffffff</code></div></div>
+    <div class="swatch"><i style="background:#202924"></i><div><b>본문</b><code>--ink #202924 · 13.7:1</code></div></div>
+    <div class="swatch"><i style="background:#3f4a44"></i><div><b>보조 본문</b><code>--ink-2 #3f4a44 · 8.5:1</code></div></div>
+    <div class="swatch"><i style="background:#5f6862"></i><div><b>라벨·캡션</b><code>--muted #5f6862 · 5.3:1</code></div></div>
+    <div class="swatch"><i style="background:#dfe3dc"></i><div><b>선</b><code>--line #dfe3dc</code></div></div>
+    <div class="swatch"><i style="background:#245f4b"></i><div><b>강조 (기본)</b><code>--accent #245f4b · 6.8:1</code></div></div>
+    <div class="swatch"><i style="background:#e8eee6"></i><div><b>강조 바탕</b><code>--accent-soft #e8eee6</code></div></div>
+  </div>
+</div></section>
+
+<!-- 04 사례별 강조색 -->
+<section class="section white" aria-labelledby="h-accent"><div class="wrap">
+  <div class="section-heading"><span class="micro">04 / 사례별 강조색</span><div><h2 id="h-accent">브랜드 색과 로고는 유지합니다.</h2><p>지금 각 페이지의 브랜드 색(theme-color)을 그대로 씁니다. 모두 배경 대비 4.5:1 이상입니다.</p></div></div>
+  <div class="body-col accent-grid">
+    <div class="accent-card"><img src="../../assets/brands/mailwork/favicon.svg" alt=""><b>Mailwork</b><code>mailwork #245f4b · 6.8:1</code><i style="background:#245f4b"></i></div>
+    <div class="accent-card"><img src="../../assets/brands/wiki-chatbot/favicon.svg" alt=""><b>Wiki-ChatBot</b><code>wiki #3654db · 5.6:1</code><i style="background:#3654db"></i></div>
+    <div class="accent-card"><img src="../../assets/brands/visitor-system/favicon.png" alt=""><b>방문자 출입 관리</b><code>visitor #2563eb · 4.7:1</code><i style="background:#2563eb"></i></div>
+    <div class="accent-card"><img src="../../assets/brands/mj-dashboard/favicon.svg" alt=""><b>MJ Dashboard</b><code>mj #2457eb · 5.3:1</code><i style="background:#2457eb"></i></div>
+    <div class="accent-card"><img src="../../assets/brands/glgym/favicon.png" alt=""><b>GLGYM</b><code>glgym #2b57a6 · 6.4:1</code><i style="background:#2b57a6"></i></div>
+    <div class="accent-card"><img src="../../assets/brands/what-the-hatch/favicon.png" alt=""><b>What the Hatch?!</b><code>hatch #245f4b · 6.8:1</code><i style="background:#245f4b"></i></div>
+    <div class="accent-card"><img src="../../assets/brands/last-track/favicon.png" alt=""><b>LAST TRACK</b><code>lasttrack #10251c · 14.8:1</code><i style="background:#10251c"></i></div>
+    <div class="accent-card"><span style="display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#3b6a48;color:#fff;font-weight:700;grid-row:span 2">차곡</span><b>차곡</b><code>chagok #3b6a48 · 5.8:1</code><i style="background:#3b6a48"></i></div>
+  </div>
+  <p class="body-col caption">차곡 색은 chagog.site 화면에서 가져온 값이라 확인이 필요합니다. 차곡 로고 파일은 아직 없습니다 (입력 C8).</p>
+</div></section>
+
+<!-- 05 글씨 -->
+<section class="section" aria-labelledby="h-type"><div class="wrap">
+  <div class="section-heading"><span class="micro">05 / 글씨</span><div><h2 id="h-type">글씨 규격</h2><p>모든 페이지가 이 크기만 씁니다. 13px보다 작은 글씨는 쓰지 않습니다.</p></div></div>
+  <div class="body-col specimen">
+    <div><code>큰 제목 h1 · 34~46px (지금 35~88px)</code><span style="font-size:var(--fs-h1);font-weight:750;letter-spacing:-.045em;line-height:1.3">흩어진 문의를, <em style="font-style:normal;color:var(--accent)">답변으로.</em></span></div>
+    <div><code>섹션 제목 h2 · 26~32px (지금 24~55px)</code><span style="font-size:var(--fs-h2);font-weight:700;letter-spacing:-.045em">실제로 겪은 문제</span></div>
+    <div><code>소제목 h3 · 20~22px</code><span style="font-size:20px;font-weight:700;letter-spacing:-.03em">질문 범위를 먼저 정합니다</span></div>
+    <div><code>본문 · 16px, 줄 간격 1.8 (지금 15px)</code><span>같은 질문도 차종·연식·기준일에 따라 답이 달라집니다.</span></div>
+    <div><code>보조 · 14~15px</code><span style="font-size:15px;color:var(--muted)">표, 카드 설명, 캡션</span></div>
+    <div><code>최소 · 13px (지금 8~12px)</code><span class="micro">01 / 라벨 · 날짜 · 코드</span></div>
+    <div><code>버튼 · 15px, 높이 46px 이상</code><span><a class="button primary" href="#parts">기본 버튼</a> <a class="button" href="#parts">보조 버튼</a></span></div>
+  </div>
+</div></section>
+
+<!-- 06 간격과 모양 -->
+<section class="section white" aria-labelledby="h-shape"><div class="wrap">
+  <div class="section-heading"><span class="micro">06 / 간격과 모양</span><div><h2 id="h-shape">지금 값 그대로</h2></div></div>
+  <div class="body-col rule-list">
+    <div><b>내용 폭</b><span>최대 1200px. 좌우 여백 48px · 28px(1000px 이하) · 20px(760px 이하) · 16px(400px 이하)</span></div>
+    <div><b>모서리</b><span>카드 10px · 화면 이미지 12px · 버튼 6px · 라벨 4px</span></div>
+    <div><b>섹션 간격</b><span>위아래 64px (모바일 46px), 섹션 사이 1px 선</span></div>
+    <div><b>섹션 제목 배치</b><span>왼쪽 170px에 번호(예: "03 / 내 역할"), 오른쪽에 제목과 설명. 모바일은 위아래로</span></div>
+    <div><b>터치 영역</b><span>버튼·링크 높이 44px 이상</span></div>
+  </div>
+</div></section>
+
+<!-- 07 글꼴 -->
+<section class="section" aria-labelledby="h-font"><div class="wrap">
+  <div class="section-heading"><span class="micro">07 / 글꼴</span><div><h2 id="h-font">Pretendard를 사이트 안에 넣었습니다.</h2><p>외부 서버(CDN)에서 받지 않고, 글꼴 파일과 코드를 저장소에 포함했습니다.</p></div></div>
+  <div class="body-col rule-list">
+    <div><b>파일</b><span><code>assets/fonts/pretendard/</code> · Pretendard Variable 1.3.9, 글자 범위별 조각 92개(전체 3.1MB). 브라우저는 화면에 쓰인 글자의 조각만 받습니다.</span></div>
+    <div><b>코드</b><span><code>assets/fonts/pretendard/pretendard.css</code>의 <code>@font-face</code> 92개. 각 페이지 <code>&lt;head&gt;</code>에서 <code>common.css</code>보다 먼저 연결합니다.</span></div>
+    <div><b>라이선스</b><span>SIL Open Font License 1.1 · <code>assets/fonts/pretendard/OFL.txt</code> (사이트와 함께 배포 가능, 라이선스 파일 동봉 조건)</span></div>
+    <div><b>대체 순서</b><span>Pretendard Variable → Pretendard → Apple SD Gothic Neo → 맑은 고딕 → 시스템 글꼴</span></div>
+  </div>
+</div></section>
+
+<!-- 08 부품 -->
+<section class="section white" id="parts" aria-labelledby="h-parts"><div class="wrap">
+  <div class="section-heading"><span class="micro">08 / 부품</span><div><h2 id="h-parts">한 번 만들어 모든 페이지에 씁니다.</h2><p>아래는 실제 부품입니다. 문구는 예시입니다.</p></div></div>
+  <div class="body-col">
+
+    <div class="demo">
+      <span class="demo-label">① 헤더 · .header .brand .nav — 모든 페이지 동일</span>
+      <header class="header"><div class="header-inner" style="padding:0 4px">
+        <a class="brand" href="#parts"><span class="brand-mark">JS</span>Jayden Song<small>PORTFOLIO</small></a>
+        <nav class="nav" aria-label="예시 메뉴"><a href="#parts">AI로 만든 서비스</a><a href="#parts">업무 역량</a><a href="#parts">화면 모음</a><a href="#parts">연락처</a></nav>
+      </div></header>
+      <span class="demo-label" style="margin-top:18px">사례 페이지 아래 줄 · .case-nav .crumbs .toc</span>
+      <div class="case-nav" style="border:1px solid var(--line)"><div style="display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 16px;font-size:var(--fs-small)">
+        <span class="crumbs"><a href="#parts">포트폴리오</a> / 사례 이름</span>
+        <span class="toc"><a href="#parts">문제와 해결</a><a href="#parts">화면</a><a href="#parts">결과</a></span>
+      </div></div>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">② 요약 카드 · .case-meta .summary-boxes .sum-box</span>
+      <dl class="case-meta" style="margin-top:0">
+        <div><dt>기간</dt><dd>2026.MM – MM</dd></div>
+        <div><dt>팀</dt><dd>1인</dd></div>
+        <div><dt>내 역할</dt><dd>기획 · 구현</dd></div>
+        <div><dt>사용자</dt><dd>N명</dd></div>
+        <div><dt>기술</dt><dd>예시 기술</dd></div>
+      </dl>
+      <div class="summary-boxes">
+        <div class="sum-box"><h2>내가 한 일</h2><ul><li>예: 흐름 설계</li><li>예: 정책 상태 정의</li></ul></div>
+        <div class="sum-box"><h2>결과</h2><ul><li>예: 사용자 N명</li><li>예: 처리 시간 N분 → N분</li></ul></div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">③ 역할 표 · .role-table — 모바일에서 카드로 바뀜</span>
+      <table class="role-table">
+        <thead><tr><th scope="col">영역</th><th scope="col">내가 한 일</th><th scope="col">함께한 범위</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">요구사항</th><td data-label="내가 한 일">예: 담당 부서 인터뷰와 요구사항 정리</td><td data-label="함께한 범위">예: 검토는 팀장</td></tr>
+          <tr><th scope="row">구현</th><td data-label="내가 한 일">예: AI 도구로 화면과 API 구현</td><td data-label="함께한 범위">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">④ 문제 카드 · .problem — 상황 → 원인 → 선택과 이유 → 결과</span>
+      <article class="problem">
+        <div class="problem-top"><span class="micro">문제 1</span><h3>무슨 일이 있었는지 알 수 있는 제목</h3></div>
+        <dl>
+          <dt>상황</dt><dd>언제, 누가, 무슨 일을 겪었나</dd>
+          <dt>원인</dt><dd>어떻게 원인을 찾았나</dd>
+          <dt>선택과 이유</dt><dd>검토한 대안 중 왜 이것을 골랐나</dd>
+          <dt>결과</dt><dd>숫자 또는 관찰한 변화</dd>
+        </dl>
+      </article>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">⑤ 결과 숫자 · .stats .stat .callout</span>
+      <div class="stats">
+        <div class="stat"><strong>N명</strong><span>사용자</span></div>
+        <div class="stat"><strong>N건</strong><span>처리 건수</span></div>
+        <div class="stat"><strong>N분</strong><span>줄어든 시간</span></div>
+      </div>
+      <p class="callout"><strong>사용자 반응</strong>예: "이제 표 하나로 확인해요."</p>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">⑥ 화면 갤러리 · .gallery .image-frame .caption</span>
+      <div class="gallery">
+        <figure><div class="image-frame"><img src="../../assets/mailwork-today.png" alt="예시 화면" style="aspect-ratio:16/10;object-fit:cover;object-position:top"></div><figcaption class="caption"><b>화면 이름</b> — 이 화면에서 볼 것 한 줄</figcaption></figure>
+        <figure><div class="frame-ph">화면 자리 (아직 없는 화면)</div><figcaption class="caption"><b>화면 자리</b> — 시안에서만 쓰는 표시</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">⑦ 흐름도 · .flow .flow-item (단계 수는 --steps)</span>
+      <div class="flow" style="--steps:4;margin-top:0">
+        <div class="flow-item"><span>01</span><h3>질문</h3><p>궁금한 내용을 입력</p></div>
+        <div class="flow-item"><span>02</span><h3>범위 확인</h3><p>조건을 먼저 정함</p></div>
+        <div class="flow-item"><span>03</span><h3>근거 검색</h3><p>맞는 자료를 찾음</p></div>
+        <div class="flow-item"><span>04</span><h3>답변</h3><p>근거와 함께 보여 줌</p></div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">⑧ 푸터 · .footer</span>
+      <div class="footer" style="border:0"><div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:var(--fs-min);color:var(--muted)"><span>© 2026 Jayden Song · 업데이트 2026.MM.DD</span><span>실제 화면이 아닌 경우 가상 예시 데이터입니다.</span></div></div>
+    </div>
+
+    <div class="demo">
+      <span class="demo-label">보조 부품 · .section-heading · .scope(만든 방식) · .retro(회고) · details.fold(접어 두기) · .all-cases(다른 사례)</span>
+      <div class="scope-grid">
+        <div class="scope"><h3>만든 방식</h3><dl><dt>사용 도구</dt><dd>예시</dd><dt>걸린 기간</dt><dd>N주</dd></dl></div>
+        <div class="retro"><div><b>아쉬운 점</b><span>예시 한 줄</span></div><div><b>다음에 할 것</b><span>예시 한 줄</span></div></div>
+      </div>
+      <details class="fold"><summary>긴 설계 설명은 접어 둡니다</summary><div class="fold-body"><p>펼치면 보이는 상세 내용입니다.</p></div></details>
+    </div>
+
+  </div>
+</div></section>
+
+<!-- 09 섹션 순서 -->
+<section class="section" aria-labelledby="h-order"><div class="wrap">
+  <div class="section-heading"><span class="micro">09 / 사례 페이지 구조</span><div><h2 id="h-order">모든 사례 페이지가 같은 순서입니다.</h2><p>기타·게임 사례는 5번 문제를 1~2건으로 줄입니다.</p></div></div>
+  <div class="body-col order-list">
+    <div><span class="n">00</span><b>요약 카드</b><span>로고 · 한 줄 정의 · 기간 · 팀 · 역할 · 기술 · 내가 한 일 · 결과</span><code>.case-hero .case-meta .sum-box</code></div>
+    <div><span class="n">01</span><b>배경과 문제</b><span>누가, 어떤 상황에서, 얼마나 불편했나 + 흐름도</span><code>.prose .flow</code></div>
+    <div><span class="n">02</span><b>목표</b><span>무엇이 달라지면 성공인가</span><code>.goals .insight</code></div>
+    <div><span class="n">03</span><b>내 역할</b><span>영역 / 내가 한 일 / 함께한 범위</span><code>.role-table</code></div>
+    <div><span class="n">04</span><b>만든 방식</b><span>AI 도구 · 내가 정한 것 · AI가 한 것 · 기간 · 검증 · 기술 선택 이유</span><code>.scope-grid .scope</code></div>
+    <div><span class="n">05</span><b>문제와 해결</b><span>실제로 겪은 문제 2~3건, 상황 → 원인 → 선택과 이유 → 결과</span><code>.problems .problem</code></div>
+    <div><span class="n">06</span><b>화면과 산출물</b><span>실제 화면 + 흐름도·정책표 등 기획 산출물, 긴 설명은 접기</span><code>.gallery .flow details.fold</code></div>
+    <div><span class="n">07</span><b>결과</b><span>숫자 + 사용자 반응</span><code>.stats .callout</code></div>
+    <div><span class="n">08</span><b>회고</b><span>아쉬운 점 · 다음에 할 것 (검증 범위 설명은 여기 한 곳에만)</span><code>.retro</code></div>
+    <div><span class="n">—</span><b>다른 사례 · 푸터</b><span>다른 사례 목록과 공통 푸터</span><code>.all-cases .footer</code></div>
+  </div>
+</div></section>
+
+<!-- 10 점검 기준 -->
+<section class="section white" aria-labelledby="h-check"><div class="wrap">
+  <div class="section-heading"><span class="micro">10 / 점검 기준</span><div><h2 id="h-check">페이지를 바꿀 때마다 확인합니다.</h2></div></div>
+  <div class="body-col">
+    <table class="check-table">
+      <thead><tr><th scope="col">항목</th><th scope="col">기준</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">최소 글씨</th><td>화면에 보이는 모든 글자 13px 이상 (PC 1440px · 모바일 390px)</td></tr>
+        <tr><th scope="row">글자 대비</th><td>4.5:1 이상 (24px 이상 큰 글씨는 3:1 이상)</td></tr>
+        <tr><th scope="row">가로 스크롤</th><td>모바일 390px에서 없음</td></tr>
+        <tr><th scope="row">글꼴</th><td>Pretendard가 실제로 적용되고, 외부 글꼴 요청이 없음</td></tr>
+        <tr><th scope="row">헤더</th><td>모든 페이지에서 같은 헤더·메뉴</td></tr>
+        <tr><th scope="row">이미지</th><td>내용이 있는 이미지는 대체 텍스트, 꾸밈 이미지는 빈 대체 텍스트</td></tr>
+        <tr><th scope="row">오류</th><td>콘솔 오류·깨진 링크·깨진 이미지 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <span>© 2026 Jayden Song · 디자인 규격 2026-11-30</span>
+  <span>기획안: docs/plan.md</span>
+</div></footer>
+</body>
+</html>

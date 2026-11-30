@@ -36,7 +36,8 @@ https://jaydensong0401.github.io/
 - 포트폴리오 검토와 개편 할 일: `docs/portfolio-review.md`, `docs/portfolio-todo.md` (2026-11-30).
 - 개편 입력 양식과 페이지별 변경안(텍스트 초안): `docs/input-form.md`, `docs/page-changes/`.
 - 면접 노트 공부용 텍스트: `docs/interview-notes/` (원본은 `content/explanations/*.json`).
-- 디자인 v2 시안: `assets/v2.css`, `preview/` (검색 제외), 규칙은 `docs/design-v2.md`.
+- **개편 기획안(기준 문서): `docs/plan.md`.**
+- 디자인 규격 페이지 `preview/design-spec/`, 공통 스타일 `assets/common.css`, 내장 글꼴 `assets/fonts/pretendard/`(SIL OFL 1.1). Wiki-ChatBot 시범 페이지 `preview/wiki-chatbot/`. `preview/`는 검색 제외.
 
 ## 공개 자료의 범위
 
