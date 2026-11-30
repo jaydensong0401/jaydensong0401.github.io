@@ -34,6 +34,8 @@ https://jaydensong0401.github.io/
 - 수정 후 `python tools/render-explanations.py`로 사례 본문과 면접 노트를 함께 갱신합니다. 사용 방법은 `content/explanations/README.md`를 참고합니다.
 - `/llm-wiki/`는 이전 주소입니다. 기존 링크를 위해 `/wiki-chatbot/`으로 자동 이동하는 페이지만 남겨 두었습니다.
 - 포트폴리오 검토와 개편 할 일: `docs/portfolio-review.md`, `docs/portfolio-todo.md` (2026-11-30).
+- 개편 입력 양식과 페이지별 변경안(텍스트 초안): `docs/input-form.md`, `docs/page-changes/`.
+- 면접 노트 공부용 텍스트: `docs/interview-notes/` (원본은 `content/explanations/*.json`).
 
 ## 공개 자료의 범위
 
