@@ -21,6 +21,7 @@
 | [09-screens.md](09-screens.md) | `/screens/` | 일부 수정 |
 | [10-interview.md](10-interview.md) | `/interview/` 8개 | 사이트에서 제거 |
 | [11-others.md](11-others.md) | 404, `/llm-wiki/`, sitemap, README 등 | 작은 수정 |
+| [12-chagok.md](12-chagok.md) | `/chagok/` | **새 사례** (지금 포트폴리오에 없음, 2026-11-30 추가) |
 
 ---
 
@@ -43,6 +44,7 @@
 ├─ /work/              업무 역량 (새 페이지, 내용은 별도 준비 · 입력 A9)
 ├─ /wiki-chatbot/      대표 1
 ├─ /mailwork/          대표 2
+├─ /chagok/            새 사례 · 대표 3 후보 (입력 B6)
 ├─ /visitor-system/    대표 3 후보 (입력 B3)
 ├─ /glgym/             대표 3 후보 (입력 B3)
 ├─ /mj-dashboard/      기타

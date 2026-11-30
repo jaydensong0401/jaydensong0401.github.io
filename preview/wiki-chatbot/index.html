@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>디자인 시안 · Wiki-ChatBot</title>
+<link rel="icon" href="../../assets/brands/wiki-chatbot/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/v2.css">
+</head>
+<body data-accent="wiki">
+<a class="skip" href="#main">본문으로 이동</a>
+
+<div class="preview-bar"><div class="wrap">
+  <span><b>디자인 시안</b> · 사례 페이지 (Wiki-ChatBot)</span>
+  <span><span class="ph">노란 표시</span>는 예시 문구이며, 위 번호(C1 등)의 입력 양식 내용으로 바뀝니다.</span>
+  <a href="../">메인 시안 보기 →</a>
+</div></div>
+
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="brand-mark">JS</span>Jayden Song</a>
+  <nav class="nav" aria-label="주 메뉴">
+    <a href="../#builds">AI로 만든 서비스</a>
+    <a href="../#work">업무 역량</a>
+    <a href="../../screens/">화면 모음</a>
+    <a href="../#contact">연락처</a>
+  </nav>
+</div></header>
+
+<nav class="case-nav" aria-label="사례 안 이동"><div class="wrap">
+  <a class="back" href="../#builds">← 전체 프로젝트</a>
+  <a href="#problems">문제와 해결</a>
+  <a href="#screens">화면</a>
+  <a href="#results">결과</a>
+</div></nav>
+
+<main id="main">
+
+<!-- 0. 요약 카드 -->
+<section class="wrap summary" aria-labelledby="title">
+  <div>
+    <span class="tag">AX · 사내 질의응답·정책 관리</span>
+    <h1 id="title">흩어진 혜택 정책 문의를,<br>근거가 붙은 답변으로.</h1>
+    <p class="lead">제네시스 전 차종의 혜택 오퍼링·프리빌리지·기프트 정책을 임직원이 질문하고, 근거를 확인하고, 새 정책은 검토·승인을 거쳐 답변에 반영하는 사내 시스템입니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd><span class="ph" data-in="C1">2026.MM – 2026.MM</span></dd>
+      <dt>팀</dt><dd><span class="ph" data-in="C1">1인</span></dd>
+      <dt>내 역할</dt><dd><span class="ph" data-in="C1">기획 · 구현 · 운영</span></dd>
+      <dt>사용자</dt><dd>사내 임직원 · 정책 검토 관리자 <span class="ph" data-in="C1">N명</span></dd>
+      <dt>기술</dt><dd>FastAPI · Next.js · SQLite · 사내 서버 LLM(Ollama)</dd>
+    </dl>
+  </div>
+  <div>
+    <div class="box">
+      <h2>내가 한 일</h2>
+      <ul>
+        <li>질문 범위(차종·연식·기준일)를 먼저 정하는 질의응답 흐름 설계</li>
+        <li>엑셀 정책 원장을 조건이 끊기지 않게 나누는 전처리 기준 설계</li>
+        <li>정책 작성 → 검토 요청 → 관리자 승인 → 적용일 반영 흐름 설계</li>
+      </ul>
+    </div>
+    <div class="box result">
+      <h2>결과</h2>
+      <ul>
+        <li><span class="ph" data-in="C1">사용자 N명 · 질문 N건</span></li>
+        <li><span class="ph" data-in="C1">정책 N건 등록·검토</span></li>
+        <li><span class="ph" data-in="C1">문의 확인 시간 N분 → N분</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 1. 배경과 문제 -->
+<section class="section tint" aria-labelledby="s1"><div class="wrap">
+  <div class="sec-head"><div><span class="sec-num">01 · 배경과 문제</span><h2 id="s1">같은 질문도, 차종·연식·날짜에 따라 답이 달랐습니다.</h2></div></div>
+  <div class="prose">
+    <p>혜택 오퍼링, 프리빌리지, 기프트마다 확인할 자료가 다르고, 같은 질문도 차종·연식·기준일에 따라 답이 달라집니다.</p>
+    <p><span class="ph" data-in="C1-1">지금까지는 [누가] [어떤 방식]으로 문의에 답했고, 한 건을 확인하는 데 [시간]이 걸렸습니다. 한 달에 [N]건 정도였습니다.</span></p>
+    <p>정책을 관리하는 담당자는 새 자료와 변경 내용을 계속 정리해야 했고, 작성 중인 정책이 현재 답변에 섞여 나가면 안 됐습니다.</p>
+  </div>
+  <div class="steps" aria-label="질의응답 흐름">
+    <span class="step">질문</span><span class="arr">→</span>
+    <span class="step">범위 확인 (차종·연식·기준일)</span><span class="arr">→</span>
+    <span class="step">관련 정책 검색</span><span class="arr">→</span>
+    <span class="step">답변·근거 확인</span><span class="arr">→</span>
+    <span class="step">저장·정책 제안</span>
+  </div>
+</div></section>
+
+<!-- 2. 목표 -->
+<section class="section" aria-labelledby="s2"><div class="wrap">
+  <div class="sec-head"><div><span class="sec-num">02 · 목표</span><h2 id="s2">무엇이 달라지면 성공인가</h2></div></div>
+  <div class="goals">
+    <div class="goal"><b>임직원</b><p>조건에 맞는 정책과 근거를 한 번에 확인한다.</p></div>
+    <div class="goal"><b>담당자</b><p>검토하지 않은 정책이 답변에 나가지 않게 관리한다.</p></div>
+    <div class="goal"><b>성공 기준</b><p><span class="ph" data-in="C1">예) 문의 답변 시간 절반</span></p></div>
+  </div>
+</div></section>
+
+<!-- 3. 내 역할 -->
+<section class="section tint" aria-labelledby="s3"><div class="wrap">
+  <div class="sec-head"><div><span class="sec-num">03 · 내 역할</span><h2 id="s3">맡은 일과 함께한 범위</h2></div></div>
+  <table class="table">
+    <thead><tr><th scope="col">영역</th><th scope="col">내가 한 일</th><th scope="col">함께한 사람·범위</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">문제 정의·요구사항</th><td data-label="내가 한 일"><span class="ph" data-in="C1">입력</span></td><td data-label="함께한 범위"><span class="ph" data-in="C1">입력</span></td></tr>
+      <tr><th scope="row">질의응답 흐름</th><td data-label="내가 한 일">질문 범위 확인, 답변의 근거·버전 표시, 저장 답변의 당시 근거 보존</td><td data-label="함께한 범위"><span class="ph" data-in="C1">입력</span></td></tr>
+      <tr><th scope="row">정책 관리</th><td data-label="내가 한 일">임시 저장 / 검토 요청 / 승인 / 적용일 / 변경 이력 구분</td><td data-label="함께한 범위"><span class="ph" data-in="C1">입력</span></td></tr>
+      <tr><th scope="row">데이터 전처리</th><td data-label="내가 한 일">엑셀 원장 → 업무 레코드 → 검색 단위 기준</td><td data-label="함께한 범위"><span class="ph" data-in="C1">입력</span></td></tr>
+      <tr><th scope="row">구현·운영</th><td data-label="내가 한 일"><span class="ph" data-in="C1">입력</span></td><td data-label="함께한 범위"><span class="ph" data-in="C1">입력</span></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- 4. 만든 방식 -->
+<section class="section" aria-labelledby="s4"><div class="wrap">
+  <div class="sec-head"><div><span class="sec-num">04 · 만든 방식</span><h2 id="s4">AI와 나눈 일</h2></div></div>
+  <div class="ai">
+    <div class="ai-card"><h3>제작</h3><dl>
+      <dt>사용 도구</dt><dd><span class="ph" data-in="C1">AI 코딩 도구 이름</span></dd>
+      <dt>내가 정한 것</dt><dd><span class="ph" data-in="C1">질문 범위 규칙, 정책 상태, 전처리 기준</span></dd>
+      <dt>AI가 한 것</dt><dd><span class="ph" data-in="C1">코드 초안, 테스트 작성</span></dd>
+      <dt>걸린 기간</dt><dd><span class="ph" data-in="C1">N주</span></dd>
+      <dt>검증</dt><dd><span class="ph" data-in="C1">실제 질문 N건으로 근거 선택 확인</span></dd>
+    </dl></div>
+    <div class="ai-card"><h3>기술을 고른 이유</h3><dl>
+      <dt>사내 서버 LLM</dt><dd><span class="ph" data-in="C1-2">사내 정책 자료를 외부 서비스로 보낼 수 없어서</span></dd>
+      <dt>검색 방식</dt><dd>적용 가능한 수정본을 먼저 고른 뒤, 코드 일치·BM25·차종·연식·기간 조건으로 찾습니다. <span class="ph" data-in="C1-3">청킹 결과 사용 여부 한 줄</span></dd>
+    </dl></div>
+  </div>
+</div></section>
+
+<!-- 5. 문제와 해결 -->
+<section class="section tint" id="problems" aria-labelledby="s5"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">05 · 문제와 해결</span><h2 id="s5">실제로 겪은 문제</h2></div>
+    <p>지금 페이지의 문제 3건을 후보로 넣었습니다. 실제로 겪은 일만 남기고, 상황과 결과를 채웁니다.</p>
+  </div>
+  <div class="problems">
+    <article class="problem">
+      <div class="problem-head"><span class="n">문제 1</span><h3>엑셀을 글자 수로 자르자 정책 조건이 끊겼다</h3><span class="tag warn">후보</span></div>
+      <dl>
+        <dt>상황</dt><dd><span class="ph" data-in="C1">언제, 누가, 어떤 질문에서 섞인 답변이 나왔는지</span></dd>
+        <dt>원인</dt><dd>긴 내용을 글자 수만으로 자르면 값은 남아도 필드명과 상위 항목의 관계가 끊깁니다. <span class="ph" data-in="C1">어떻게 찾았는지</span></dd>
+        <dt>선택과 이유</dt><dd>고유 ID가 있는 업무 레코드를 기본 단위로 삼고 값을 '필드명: 값'으로 저장했습니다. 긴 필드는 1,200자씩 나누며 필드명을 반복하고, 약 1,700자 기준으로 묶을 때 공통 문맥을 붙였습니다.</dd>
+        <dt class="result">결과</dt><dd><span class="ph" data-in="C1">같은 유형 질문 N건 재확인 결과</span></dd>
+      </dl>
+    </article>
+    <article class="problem">
+      <div class="problem-head"><span class="n">문제 2</span><h3>비슷한 자료를 찾아 다른 차종·시행 전 정책을 안내할 뻔했다</h3><span class="tag warn">후보</span></div>
+      <dl>
+        <dt>상황</dt><dd><span class="ph" data-in="C1">실제로 잘못 안내된 사례</span></dd>
+        <dt>원인</dt><dd>관련도만 보고 자료를 고르면 대상 차종·연식·적용 기간이 다른 자료가 섞입니다.</dd>
+        <dt>선택과 이유</dt><dd>적용 가능한 수정본을 먼저 고르고, 차종·연식·기간 조건을 건 뒤 검색합니다. 만료된 자료를 과거 버전으로 자동 대체하지 않습니다.</dd>
+        <dt class="result">결과</dt><dd><span class="ph" data-in="C1">결과</span></dd>
+      </dl>
+    </article>
+    <article class="problem">
+      <div class="problem-head"><span class="n">문제 3</span><h3>작성 중인 정책이 바로 답변에 쓰일 수 있었다</h3><span class="tag warn">후보</span></div>
+      <dl>
+        <dt>상황</dt><dd><span class="ph" data-in="C1">실제 노출 사례 또는 담당자 요청</span></dd>
+        <dt>원인</dt><dd>작성 중인 변경과 현재 적용본이 같은 상태로 다뤄지면 초안이 답변 근거가 됩니다.</dd>
+        <dt>선택과 이유</dt><dd>임시 저장과 등록을 나누고, 관리자 승인과 적용일을 함께 확인합니다. 날짜가 불명확하면 승인·반영을 막습니다.</dd>
+        <dt class="result">결과</dt><dd><span class="ph" data-in="C1">결과</span></dd>
+      </dl>
+    </article>
+  </div>
+</div></section>
+
+<!-- 6. 화면과 산출물 -->
+<section class="section" id="screens" aria-labelledby="s6"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">06 · 화면과 산출물</span><h2 id="s6">질문부터 정책 승인까지</h2></div>
+    <p>사내 화면 4장은 마스킹 여부(B1)를 정한 뒤 넣습니다.</p>
+  </div>
+  <div class="shots">
+    <figure class="shot"><div class="frame-ph">화면 자리 · B1 결정 후<br>질문 범위 설정</div><figcaption><b>질문 범위 설정</b> — 차종·연식·기준일을 먼저 정합니다.</figcaption></figure>
+    <figure class="shot"><div class="frame-ph">화면 자리 · B1 결정 후<br>표 형태 답변</div><figcaption><b>표 형태 답변</b> — 정책 내용과 출처, 당시 수정 버전·검토 상태를 함께 보여 줍니다.</figcaption></figure>
+    <figure class="shot"><div class="frame-ph">화면 자리 · B1 결정 후<br>정책 추가</div><figcaption><b>정책 추가</b> — 제목·내용·적용 차종·연식·기간을 입력하고 임시 저장 또는 등록합니다.</figcaption></figure>
+    <figure class="shot"><div class="frame-ph">화면 자리 · B1 결정 후<br>정책 검토·승인</div><figcaption><b>정책 검토·승인</b> — 관리자가 내용·범위·기간을 확인하고 승인하거나 수정을 요청합니다.</figcaption></figure>
+  </div>
+  <div class="diagram">
+    <h3>정책 상태 흐름</h3>
+    <div class="steps">
+      <span class="step">작성</span><span class="arr">→</span>
+      <span class="step">검토 요청</span><span class="arr">→</span>
+      <span class="step">관리자 승인</span><span class="arr">→</span>
+      <span class="step">적용일</span><span class="arr">→</span>
+      <span class="step">답변 반영</span>
+    </div>
+  </div>
+  <details class="fold">
+    <summary>엑셀 청킹 기준</summary>
+    <div class="fold-body">
+      <p>엑셀의 혜택명·적용 차종·기간·예외 조건이 함께 검색될 수 있도록, 고유 ID가 있는 업무 레코드를 기본 단위로 삼았습니다.</p>
+      <div class="fold-grid">
+        <div><b>레코드 · 고유 ID로 구분</b>이름이 같아도 차종·연식·조건이나 고유번호가 다르면 별도 항목으로 유지합니다. 서비스–옵션–바우처–회차–일정의 관계는 ID와 코드로 연결합니다.</div>
+        <div><b>필드 · 1,200자</b>각 필드를 '필드명: 값'으로 만들고, 긴 값은 1,200자씩 나누되 모든 조각에 필드명을 다시 붙입니다.</div>
+        <div><b>묶음 · 약 1,700자</b>필드 조각을 약 1,700자 기준으로 묶은 뒤 레코드의 공통 문맥과 확인사항을 붙입니다.</div>
+        <div><b>출처·관계·변경 이력</b>각 조각에 원본 위치, 레코드·부모 ID, 차종·연식·기간·검토 상태와 관련 ID를 유지합니다.</div>
+      </div>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>내부 정책을 추가하는 방법</summary>
+    <div class="fold-body">
+      <ol>
+        <li>로그인 후 상단의 '정책 추가'를 눌러 작성 패널을 엽니다.</li>
+        <li>제목·내용과 적용 차종·연식·시행일·종료일을 적습니다.</li>
+        <li>필요하면 UTF-8 .md·.txt 파일에서 본문을 가져옵니다.</li>
+        <li>'임시 저장'으로 작성본을 보관합니다. 답변에는 반영되지 않습니다.</li>
+        <li>'정보 등록하기'로 검토를 요청하면 승인 대기 상태가 됩니다.</li>
+        <li>관리자가 '정책 관리'에서 내용·범위·기간을 확인하고 승인하거나 수정을 요청합니다.</li>
+        <li>적용일부터 새 답변에 반영됩니다. 기존 대화와 저장 답변의 당시 근거는 유지됩니다.</li>
+      </ol>
+    </div>
+  </details>
+</div></section>
+
+<!-- 7. 결과 -->
+<section class="section tint" id="results" aria-labelledby="s7"><div class="wrap">
+  <div class="sec-head"><div><span class="sec-num">07 · 결과</span><h2 id="s7">무엇이 달라졌나</h2></div></div>
+  <div class="stats">
+    <div class="stat"><strong><span class="ph" data-in="C1">N명</span></strong><span>사용자</span></div>
+    <div class="stat"><strong><span class="ph" data-in="C1">N건</span></strong><span>질문</span></div>
+    <div class="stat"><strong><span class="ph" data-in="C1">N건</span></strong><span>등록·검토한 정책</span></div>
+  </div>
+  <p class="quote"><span class="ph" data-in="C1">사용자 반응 한 줄 (익명)</span></p>
+</div></section>
+
+<!-- 8. 회고 -->
+<section class="section" aria-labelledby="s8"><div class="wrap">
+  <div class="sec-head"><div><span class="sec-num">08 · 회고</span><h2 id="s8">다음에 다르게 할 것</h2></div></div>
+  <div class="retro">
+    <div><b>아쉬운 점</b><span><span class="ph" data-in="C1">예) 실제 질문으로 만든 평가 세트를 처음부터 두지 못했다</span></span></div>
+    <div><b>다음에 할 것</b><span>차종·연식·기간별 실제 질문 <span class="ph">N</span>건으로 근거 선택이 맞았는지 평가</span></div>
+    <div><b>공개 범위</b><span>실제 정책 원문은 공개하지 않습니다.</span></div>
+  </div>
+</div></section>
+
+<section class="section tint" aria-labelledby="more-title"><div class="wrap">
+  <div class="sec-head"><div><h2 id="more-title">다른 프로젝트도 살펴보세요.</h2></div></div>
+  <div class="more">
+    <a href="../../mailwork/">Mailwork</a>
+    <a href="https://chagog.site/" rel="noopener noreferrer" target="_blank">차곡 ↗</a>
+    <a href="../../visitor-system/">방문자 출입 관리</a>
+    <a href="../../glgym/">GLGYM</a>
+    <a href="../../mj-dashboard/">MJ Dashboard</a>
+    <a href="../../what-the-hatch/">What the Hatch?!</a>
+    <a href="../../last-track/">LAST TRACK : PROTOCOL</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <span>© 2026 Jayden Song · 업데이트 <span class="ph">반영일</span></span>
+  <span>실제 화면이 아닌 경우 가상 예시 데이터입니다.</span>
+</div></footer>
+</body>
+</html>
