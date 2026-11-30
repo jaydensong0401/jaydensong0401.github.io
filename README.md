@@ -33,6 +33,7 @@ https://jaydensong0401.github.io/
 - 문제·해결 설명과 면접 노트 원문은 `content/explanations/`에 프로젝트별 JSON으로 나눠 관리합니다.
 - 수정 후 `python tools/render-explanations.py`로 사례 본문과 면접 노트를 함께 갱신합니다. 사용 방법은 `content/explanations/README.md`를 참고합니다.
 - `/llm-wiki/`는 이전 주소입니다. 기존 링크를 위해 `/wiki-chatbot/`으로 자동 이동하는 페이지만 남겨 두었습니다.
+- 포트폴리오 검토와 개편 할 일: `docs/portfolio-review.md`, `docs/portfolio-todo.md` (2026-11-30).
 
 ## 공개 자료의 범위
 
