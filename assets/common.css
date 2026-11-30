@@ -29,9 +29,10 @@
   color-scheme: light;
 }
 
-/* Per-case accent. Brand colors from each case's current theme-color. */
+/* Per-case accent. Brand colors from each case's current theme-color,
+   except Wiki-ChatBot, which follows its logo (tan #d8b69b on charcoal #292c2c). */
 body[data-accent="mailwork"]  { --accent: #245f4b; --accent-soft: #e8eee6; --accent-strong: #174331; }
-body[data-accent="wiki"]      { --accent: #3654db; --accent-soft: #e9edff; --accent-strong: #243ba8; }
+body[data-accent="wiki"]      { --accent: #8b5c36; --accent-soft: #f5ece5; --accent-strong: #6e492b; } /* logo tan #d8b69b, darkened to 5.2:1 */
 body[data-accent="visitor"]   { --accent: #2563eb; --accent-soft: #e8effd; --accent-strong: #1d4ec0; }
 body[data-accent="mj"]        { --accent: #2457eb; --accent-soft: #e8eefd; --accent-strong: #173db0; }
 body[data-accent="glgym"]     { --accent: #2b57a6; --accent-soft: #e9eff8; --accent-strong: #1f4180; }
