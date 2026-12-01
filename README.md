@@ -20,6 +20,8 @@ https://jaydensong0401.github.io/
 | `/interview/` | 프로젝트별 설명·면접 준비 노트 모음 |
 | `/interview/<project>/` | 1분 소개·3분 설명·예상 질문과 답변·역할 및 근거 확인 |
 
+방문자 출입 관리 포트폴리오를 작성하거나 갱신할 때는 [송민제의 기획 결정과 문제 해결 기록](visitor-system/planning-decisions.md)을 먼저 참고하세요. 사전 승인 절차를 정한 이유, 직접 발견한 문제, 가상 데이터로 확인한 결과가 담겨 있습니다.
+
 ## 구성
 
 - 별도 빌드가 필요 없는 HTML·CSS·JavaScript 사이트입니다.

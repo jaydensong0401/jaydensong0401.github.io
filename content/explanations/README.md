@@ -4,6 +4,8 @@
 
 ## 수정할 파일
 
+방문자 출입 관리 사례를 작성할 때는 [송민제의 기획 결정과 문제 해결 기록](../../visitor-system/planning-decisions.md)을 먼저 참고하세요.
+
 - `index.json`: 프로젝트 이름·분류·노트 목록·수정일.
 - `mailwork.json`, `wiki-chatbot.json`, `visitor-system.json`, `mj-dashboard.json`, `glgym.json`, `what-the-hatch.json`, `last-track.json`: 각 프로젝트의 설명 원문.
 
