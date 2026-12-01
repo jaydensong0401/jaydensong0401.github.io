@@ -5,6 +5,7 @@
 | 프로젝트 | 다룬 업무 | 결정사항 | 문제 해결 사례 | 기획자 생각 |
 | --- | --- | --- | --- | --- |
 | [Wiki-ChatBot](wiki-chatbot/README.md) | 제네시스 차량별 혜택과 서비스 이용 조건 안내 | [결정과 승인](wiki-chatbot/decisions.md) | [네 가지 사례](wiki-chatbot/problem-solving.md) | [실제 발언과 1인칭 초안](wiki-chatbot/reflections.md) |
+| [MJ Dashboard](mj-dashboard/README.md) | 일정·메모를 모아 보는 개인 대시보드와 포트폴리오 작성 공간 | [내 결정사항](mj-dashboard/decisions.md) | [네 가지 사례](mj-dashboard/problem-solving.md) | [실제 발언과 1인칭 초안](mj-dashboard/reflections.md) |
 
 다른 프로젝트의 기록을 추가할 때도 이 폴더 아래에 기존 포트폴리오 페이지와 같은 이름의 프로젝트 폴더를 만들고, 이 목록에서 연결한다.
 
