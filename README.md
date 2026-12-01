@@ -34,6 +34,10 @@ https://jaydensong0401.github.io/
 - 수정 후 `python tools/render-explanations.py`로 사례 본문과 면접 노트를 함께 갱신합니다. 사용 방법은 `content/explanations/README.md`를 참고합니다.
 - `/llm-wiki/`는 이전 주소입니다. 기존 링크를 위해 `/wiki-chatbot/`으로 자동 이동하는 페이지만 남겨 두었습니다.
 
+## 프로젝트별 기획 기록
+
+포트폴리오를 작성할 때는 [프로젝트별 기획 기록](content/planning/README.md)에서 해당 프로젝트의 결정사항, 문제 해결 사례, 기획자 생각을 먼저 확인하세요.
+
 ## 공개 자료의 범위
 
 공개용으로 정리한 소개 페이지와 가상 데이터 화면, 설명용 자료만 포함합니다.
