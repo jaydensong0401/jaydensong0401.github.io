@@ -51,6 +51,7 @@
 | 11 | 관리자 기획안은 따로 md로 저장, 만들 때 다시 보여 달라 | 보류로 기록하고 작업 규칙 5번에 추가 | [admin-plan.md](admin-plan.md) |
 | 12 | Wiki-ChatBot 시범 페이지를 먼저 진행할 수 있나 | 가능. 입력 없이 할 수 있는 것: 내용 파일(JSON) 분리, `Chatbot_genesis` 저장소 기록으로 기간·팀·기술·실제 수정 이력 초안 만들기(확인 필요 표시). 입력이 있어야 하는 것: 역할 확정, 결과 숫자, 사용자 반응, 사내 화면 공개 여부 | 제안 P4·P5 |
 | 13 | P4·P5 진행 + Wiki-ChatBot 입력(역할 기획~운영, 6명·52개, 사용자 반응, 서비스 정책 추가 중, 공개 화면 3종과 새 캡처 2장) | `Chatbot_genesis` 저장소를 읽기 전용으로 연결해 기간(9/9 첫 버전)·팀(1인+Claude Code)·기술·비용 0원·검색 방식(벡터 미사용)·실제 수정 사례 3건을 확인. 시범 페이지를 내용 파일+생성 코드 구조로 바꾸고 받은 내용과 저장소 기록을 반영. 남은 확인 15개 정리 | [content/pages/wiki-chatbot.json](../content/pages/wiki-chatbot.json), [시범 페이지](../preview/wiki-chatbot/index.html) |
+| 14 | `content/planning/`에 추가한 프로젝트별 기획 기록(Wiki-ChatBot·Mailwork·MJ Dashboard·What the Hatch, 17개 파일)을 읽고 반영 기획, 15개 질문 대체 가능 여부 | 기록이 "내가 정한 것 / 덱스가 한 것 / 검증"을 날짜·숫자로 담고 있어 페이지 원본으로 적합. 사례 틀을 기록 구조에 맞게 바꾸는 제안(G1). Wiki-ChatBot 질문 15개 중 9개가 대체되고 6개가 남음. 기록 없는 차곡·방문자 관리·GLGYM·LAST TRACK은 같은 형식의 기록 작성을 제안 | [planning-integration.md](planning-integration.md) |
 
 ---
 
@@ -73,6 +74,7 @@
 | 11-30 | **Wiki-ChatBot 강조색 = 로고 색** (#8b5c36, 로고 황토 #d8b69b 기반) | 확정·적용 |
 | 12-01 | **B1: Wiki-ChatBot 공개 화면 = 홈·관리자·질문 답변** (정책 추가·검토 화면 2장은 확인 필요) | 확정 |
 | 12-01 | P4 내용 파일 분리, P5 저장소 기록으로 초안 작성 | 완료 (저장소 값은 "확인" 표시) |
+| 12-01 | `content/planning/` 기획 기록을 페이지의 원본으로 쓰기 | 제안 ([planning-integration.md](planning-integration.md)), 결정 G1~G5 대기 |
 | 11-30 | 관리자 페이지 `/admin_song` 구성 | **보류** — 기획안은 [admin-plan.md](admin-plan.md)에 저장. 만들 때 다시 보여 드리고 D1~D5 결정 |
 | 11-30 | 페이지 글을 내용 파일(JSON)로 분리하고 같은 생성 코드로 미리보기·실제 페이지를 만듦 (관리자 방식과 관계없이 필요) | 권장안, 시범 페이지부터 |
 | 11-30 | 사례 페이지 주소는 지금 그대로 유지 (입력 B4) | 권장안, 확인 필요 |
@@ -153,7 +155,8 @@
 | 완료 | Wiki-ChatBot 시범 페이지, 로고 색 적용 |
 | 완료 | 시범 페이지를 내용 파일 + 생성 코드로 전환, 받은 입력과 저장소 기록 반영 (12-01) |
 | 보류 | 관리자 페이지 — 기획안만 저장 ([admin-plan.md](admin-plan.md)), 요청 시 시작 |
-| **대기 — 사용자** | 시범 페이지 확인, [남은 확인 15개](#지금-필요-시범-페이지-완성용) |
+| **대기 — 사용자** | 기획 기록 반영 결정 G1~G5와 Wiki-ChatBot 확인 6개 ([planning-integration.md 8번](planning-integration.md#8-결정해-주셔야-할-것)) |
+| 완료 | 기획 기록 17개 파일 검토, 반영 기획안 작성 (12-01) |
 | 대기 — Claude | 확인을 받으면 내용 파일 수정 → 노란 표시 0개 → 실제 `/wiki-chatbot/` 생성(`--publish`) |
 | 이후 | 메인 → Mailwork → 차곡 → 방문자 관리 → 기타·게임 → 화면 모음 → 면접 노트 정리 |
 
@@ -164,6 +167,8 @@
 작성 위치는 [input-form.md](input-form.md)입니다. 메모 형태로 주셔도 됩니다.
 
 ### 지금 필요 (시범 페이지 완성용)
+
+> **12-01 갱신:** `content/planning/` 기획 기록을 반영하면(결정 G1·G3) 아래 15개 중 9개가 기록으로 대체되고 **6개만 남습니다.** 남는 6개와 결정 G1~G5는 [planning-integration.md 8번](planning-integration.md#8-결정해-주셔야-할-것)에 있습니다. 아래 표는 기록 반영 전 기준으로 남겨 둡니다.
 
 시범 페이지의 노란 표시 18곳을 15개로 묶었습니다. 1~10은 맞다/아니다로 답하시면 됩니다.
 
@@ -233,6 +238,8 @@
 | 문서 | 내용 |
 |---|---|
 | **docs/plan.md** | 이 기획안 (기준 문서) |
+| [docs/planning-integration.md](planning-integration.md) | 기획 기록(`content/planning/`) 반영 기획안 (제안) |
+| [content/planning/](../content/planning/README.md) | 프로젝트별 기획 기록 (사용자 작성, 페이지 원본) |
 | [docs/admin-plan.md](admin-plan.md) | 관리자 페이지 기획안 (보류, 만들 때 다시 보여 드림) |
 | [docs/portfolio-review.md](portfolio-review.md) | 면접관 관점 검토 원문과 근거 |
 | [docs/portfolio-todo.md](portfolio-todo.md) | 할 일 체크리스트 |
@@ -276,3 +283,4 @@
 | 11-30 | 관리자 페이지 보류. 기획안은 admin-plan.md에 따로 저장, 만들 때 다시 보여 드리기로 함 |
 | 12-01 | 시범 페이지 선행 작업 제안 P4(내용 분리)·P5(저장소로 초안) 추가 |
 | 12-01 | P4·P5 진행, Wiki-ChatBot 입력 반영, 새 캡처 2장 추가, 갤러리 틀 통일, 남은 확인 15개 정리 |
+| 12-01 | `main`의 기획 기록(PR #5)을 작업 브랜치에 병합, 기획 기록 반영 기획안 작성 |
