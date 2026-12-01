@@ -48,6 +48,7 @@
     <div><b>사례별 차이는 강조색</b><span>각 서비스의 브랜드 색과 로고는 유지합니다. 페이지는 <code>&lt;body data-accent="wiki"&gt;</code>처럼 강조색만 바꿉니다.</span></div>
     <div><b>지금 모양 유지</b><span>배경 #f6f5f1, 초록 #245f4b, 카드·버튼 모양, "왼쪽 번호 + 오른쪽 제목"의 섹션 배치는 그대로입니다.</span></div>
     <div><b>부품 단위</b><span>헤더, 요약 카드, 역할 표, 문제 카드, 결과 숫자, 화면 갤러리, 흐름도, 푸터를 한 번 만들어 모든 페이지에 씁니다.</span></div>
+    <div><b>글의 원본</b><span>프로젝트별 기획 기록(<code>content/planning/</code>)에서 골라 줄여 내용 파일(<code>content/pages/</code>)에 씁니다. 인용은 실제 발언만 씁니다.</span></div>
     <div><b>적용 순서</b><span>Wiki-ChatBot을 시범 페이지로 내용과 디자인을 한 번에 적용 → 확인 → 나머지 사례와 메인에 넓힘.</span></div>
   </div>
 </div></section>
@@ -59,7 +60,7 @@
     <table class="check-table">
       <thead><tr><th scope="col">항목</th><th scope="col">지금</th><th scope="col">바뀐 뒤</th></tr></thead>
       <tbody>
-        <tr><th scope="row">1. 사례 섹션 구조</th><td>페이지마다 다름. 문제 1건이 8칸</td><td>요약 카드 → 배경 → 목표 → 역할 → 만든 방식 → 문제 2~3건(4단계) → 화면 → 결과 → 회고</td></tr>
+        <tr><th scope="row">1. 사례 섹션 구조</th><td>페이지마다 다름. 문제 1건이 8칸</td><td>요약 카드 → 배경 → 판단 기준 → 역할(내가 정한 것 / AI가 한 것) → 내가 내린 결정 → 문제 2~3건(5칸) → 화면 → 결과 → 회고와 내 말. 글의 원본은 <code>content/planning/</code> 기획 기록</td></tr>
         <tr><th scope="row">2. 최소 글씨</th><td>8~12px 글씨가 많음</td><td>13px 이상</td></tr>
         <tr><th scope="row">3. 글자 대비</th><td>2.75:1 ~ 4.26:1 구간이 있음</td><td>4.5:1 이상. 회색 글자 #68716b → #5f6862</td></tr>
         <tr><th scope="row">4. 글꼴</th><td>Pretendard로 지정만 하고 불러오는 코드가 없어, 대부분 맑은 고딕·애플 SD 고딕으로 보임</td><td>Pretendard 파일과 <code>@font-face</code> 코드를 사이트 안에 포함. 외부 서버에서 받지 않음</td></tr>
@@ -171,24 +172,31 @@
     </div>
 
     <div class="demo">
-      <span class="demo-label">③ 역할 표 · .role-table — 모바일에서 카드로 바뀜</span>
-      <table class="role-table">
-        <thead><tr><th scope="col">영역</th><th scope="col">내가 한 일</th><th scope="col">함께한 범위</th></tr></thead>
+      <span class="demo-label">③ 표 · .data-table — 역할 표와 결정 표에 같이 씀. 모바일에서 카드로 바뀜</span>
+      <table class="data-table">
+        <thead><tr><th scope="col">영역</th><th scope="col">내가 정한 것</th><th scope="col">AI(덱스)가 한 것</th></tr></thead>
         <tbody>
-          <tr><th scope="row">요구사항</th><td data-label="내가 한 일">예: 담당 부서 인터뷰와 요구사항 정리</td><td data-label="함께한 범위">예: 검토는 팀장</td></tr>
-          <tr><th scope="row">구현</th><td data-label="내가 한 일">예: AI 도구로 화면과 API 구현</td><td data-label="함께한 범위">—</td></tr>
+          <tr><th scope="row">조사 범위</th><td data-label="내가 정한 것">예: 대표 경로부터 확인하고 전체 조사 결정</td><td data-label="AI(덱스)가 한 것">예: 자료 수집과 항목 연결</td></tr>
+          <tr><th scope="row">반영</th><td data-label="내가 정한 것">예: 수정본 승인</td><td data-label="AI(덱스)가 한 것">예: 답변 생성과 원문 대조</td></tr>
+        </tbody>
+      </table>
+      <table class="data-table" style="margin-top:16px">
+        <thead><tr><th scope="col">결정할 때의 질문</th><th scope="col">내가 고른 방향</th><th scope="col">결과</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">예: 언제 답변에 반영할까?</th><td data-label="내가 고른 방향">예: 승인한 뒤 실제 질문으로 확인</td><td data-label="결과">예: 수정본 N개 승인</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="demo">
-      <span class="demo-label">④ 문제 카드 · .problem — 상황 → 원인 → 선택과 이유 → 결과</span>
+      <span class="demo-label">④ 문제 카드 · .problem — 상황 → 원인 → 내가 정한 기준 → AI가 바꾼 것 → 결과 (없는 칸은 생략)</span>
       <article class="problem">
         <div class="problem-top"><span class="micro">문제 1</span><h3>무슨 일이 있었는지 알 수 있는 제목</h3></div>
         <dl>
           <dt>상황</dt><dd>언제, 누가, 무슨 일을 겪었나</dd>
           <dt>원인</dt><dd>어떻게 원인을 찾았나</dd>
-          <dt>선택과 이유</dt><dd>검토한 대안 중 왜 이것을 골랐나</dd>
+          <dt>내가 정한 기준</dt><dd>무엇을 기준으로 고치기로 했나</dd>
+          <dt>AI가 바꾼 것</dt><dd>그 기준에 따라 AI가 무엇을 바꿨나</dd>
           <dt>결과</dt><dd>숫자 또는 관찰한 변화</dd>
         </dl>
       </article>
@@ -228,11 +236,9 @@
     </div>
 
     <div class="demo">
-      <span class="demo-label">보조 부품 · .section-heading · .scope(만든 방식) · .retro(회고) · details.fold(접어 두기) · .all-cases(다른 사례)</span>
-      <div class="scope-grid">
-        <div class="scope"><h3>만든 방식</h3><dl><dt>사용 도구</dt><dd>예시</dd><dt>걸린 기간</dt><dd>N주</dd></dl></div>
-        <div class="retro"><div><b>아쉬운 점</b><span>예시 한 줄</span></div><div><b>다음에 할 것</b><span>예시 한 줄</span></div></div>
-      </div>
+      <span class="demo-label">보조 부품 · .quote(실제 발언 인용) · .retro(회고) · details.fold(접어 두기) · .all-cases(다른 사례)</span>
+      <div class="quotes"><blockquote class="quote"><p>예: 실제로 한 말을 고치지 않고 그대로</p><cite>2026.MM.DD · 작업 대화</cite></blockquote></div>
+      <div class="retro"><div><b>아쉬운 점</b><span>예시 한 줄</span></div><div><b>다음에 할 것</b><span>예시 한 줄</span></div></div>
       <details class="fold"><summary>긴 설계 설명은 접어 둡니다</summary><div class="fold-body"><p>펼치면 보이는 상세 내용입니다.</p></div></details>
     </div>
 
@@ -245,13 +251,13 @@
   <div class="body-col order-list">
     <div><span class="n">00</span><b>요약 카드</b><span>로고 · 한 줄 정의 · 기간 · 팀 · 역할 · 기술 · 내가 한 일 · 결과</span><code>.case-hero .case-meta .sum-box</code></div>
     <div><span class="n">01</span><b>배경과 문제</b><span>누가, 어떤 상황에서, 얼마나 불편했나 + 흐름도</span><code>.prose .flow</code></div>
-    <div><span class="n">02</span><b>목표</b><span>무엇이 달라지면 성공인가</span><code>.goals .insight</code></div>
-    <div><span class="n">03</span><b>내 역할</b><span>영역 / 내가 한 일 / 함께한 범위</span><code>.role-table</code></div>
-    <div><span class="n">04</span><b>만든 방식</b><span>AI 도구 · 내가 정한 것 · AI가 한 것 · 기간 · 검증 · 기술 선택 이유</span><code>.scope-grid .scope</code></div>
-    <div><span class="n">05</span><b>문제와 해결</b><span>실제로 겪은 문제 2~3건, 상황 → 원인 → 선택과 이유 → 결과</span><code>.problems .problem</code></div>
+    <div><span class="n">02</span><b>판단 기준</b><span>무엇이 맞아야 하는가 (기획 기록의 "내가 정한 기준")</span><code>.goals .insight</code></div>
+    <div><span class="n">03</span><b>내 역할</b><span>영역 / 내가 정한 것 / AI가 한 것</span><code>.data-table</code></div>
+    <div><span class="n">04</span><b>내가 내린 결정</b><span>결정할 때의 질문 / 내가 고른 방향 / 결과, 기술 구성은 접기</span><code>.data-table details.fold</code></div>
+    <div><span class="n">05</span><b>문제와 해결</b><span>실제로 겪은 문제 2~3건, 상황 → 원인 → 내가 정한 기준 → AI가 바꾼 것 → 결과</span><code>.problems .problem</code></div>
     <div><span class="n">06</span><b>화면과 산출물</b><span>실제 화면 + 흐름도·정책표 등 기획 산출물, 긴 설명은 접기</span><code>.gallery .flow details.fold</code></div>
-    <div><span class="n">07</span><b>결과</b><span>숫자 + 사용자 반응</span><code>.stats .callout</code></div>
-    <div><span class="n">08</span><b>회고</b><span>아쉬운 점 · 다음에 할 것 (검증 범위 설명은 여기 한 곳에만)</span><code>.retro</code></div>
+    <div><span class="n">07</span><b>결과</b><span>숫자 3개 + 사용자 반응 + 검증 기록 접기</span><code>.stats .callout details.fold</code></div>
+    <div><span class="n">08</span><b>회고와 내 말</b><span>실제 발언 1~2개 인용 + 아쉬운 점 · 다음에 할 것 (제안·미측정 상태는 여기 한 곳에)</span><code>.quote .retro</code></div>
     <div><span class="n">—</span><b>다른 사례 · 푸터</b><span>다른 사례 목록과 공통 푸터</span><code>.all-cases .footer</code></div>
   </div>
 </div></section>

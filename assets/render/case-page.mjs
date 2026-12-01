@@ -1,6 +1,8 @@
 // Case page renderer: content JSON → full HTML page.
 // Pure functions, no Node or browser APIs, so the build script (tools/site/build.mjs)
 // and a future admin preview can share it. Spec: preview/design-spec/ · Plan: docs/plan.md
+// Template (G1, 2026-12-01): 0 요약 · 1 배경 · 2 판단 기준 · 3 역할(내가 정한 것 / AI가 한 것)
+//   · 4 내가 내린 결정 · 5 문제와 해결(5칸) · 6 화면 · 7 결과 · 8 회고와 내 말
 //
 // Inline text syntax inside any string field:
 //   [[REF|text]]  placeholder still waiting for an input (REF = docs/input-form.md item, or 확인)
@@ -32,8 +34,28 @@ function flow(steps, ctx) {
   return `<div class="flow" style="--steps:${steps.length}">${items}</div>`;
 }
 
-function sourceNote(text, ctx) {
-  return text ? `<p class="caption">${inline(text, ctx)}</p>` : '';
+const caption = (text, ctx) => (text ? `<p class="caption">${inline(text, ctx)}</p>` : '');
+
+// Table: first cell of each row is a row header; columns label the cells on mobile.
+function table(columns, rows, ctx) {
+  const head = columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('');
+  const body = rows.map((r) => `<tr><th scope="row">${inline(r[0], ctx)}</th>${r.slice(1).map((cell, i) => `<td data-label="${esc(columns[i + 1])}">${inline(cell, ctx)}</td>`).join('')}</tr>`).join('');
+  return `<table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+// Folded detail: any of intro / paragraphs / grid / steps / table / after.
+function folds(list, ctx) {
+  return (list || []).map((f) => {
+    const parts = [
+      f.intro ? `<p>${inline(f.intro, ctx)}</p>` : '',
+      (f.paragraphs || []).map((p) => `<p>${inline(p, ctx)}</p>`).join(''),
+      f.grid ? `<div class="fold-grid">${f.grid.map(([t, d]) => `<div><b>${inline(t, ctx)}</b>${inline(d, ctx)}</div>`).join('')}</div>` : '',
+      f.steps ? `<ol>${f.steps.map((s) => `<li>${inline(s, ctx)}</li>`).join('')}</ol>` : '',
+      f.table ? table(f.table.columns, f.table.rows, ctx) : '',
+      f.after ? `<p>${inline(f.after, ctx)}</p>` : '',
+    ].join('');
+    return `<details class="fold"><summary>${inline(f.summary, ctx)}</summary><div class="fold-body">${parts}</div></details>`;
+  }).join('');
 }
 
 const renderers = {
@@ -41,27 +63,24 @@ const renderers = {
     const paras = sec.paragraphs.map((p) => `<p>${inline(p, ctx)}</p>`).join('');
     return `<div class="body-col prose">${paras}</div>${sec.flow ? `<div class="body-col">${flow(sec.flow, ctx)}</div>` : ''}`;
   },
-  goals(sec, ctx) {
+  criteria(sec, ctx) {
     return `<div class="body-col goals">${sec.items.map((g) => `<div class="insight"><h3>${inline(g.title, ctx)}</h3><p>${inline(g.text, ctx)}</p></div>`).join('')}</div>`;
   },
   role(sec, ctx) {
-    const [c1, c2, c3] = sec.columns;
-    const rows = sec.rows.map((r) => `<tr><th scope="row">${inline(r[0], ctx)}</th><td data-label="${esc(c2)}">${inline(r[1], ctx)}</td><td data-label="${esc(c3)}">${inline(r[2], ctx)}</td></tr>`).join('');
-    return `<div class="body-col"><table class="role-table"><thead><tr><th scope="col">${esc(c1)}</th><th scope="col">${esc(c2)}</th><th scope="col">${esc(c3)}</th></tr></thead><tbody>${rows}</tbody></table>${sourceNote(sec.source, ctx)}</div>`;
+    return `<div class="body-col">${table(sec.columns, sec.rows, ctx)}${caption(sec.source, ctx)}</div>`;
   },
-  build(sec, ctx) {
-    const cards = sec.cards.map((c) => `<div class="scope"><h3>${inline(c.title, ctx)}</h3><dl>${c.items.map(([k, v]) => `<dt>${inline(k, ctx)}</dt><dd>${inline(v, ctx)}</dd>`).join('')}</dl></div>`).join('');
-    return `<div class="body-col"><div class="scope-grid">${cards}</div>${sourceNote(sec.source, ctx)}</div>`;
+  decisions(sec, ctx) {
+    return `<div class="body-col">${table(sec.columns, sec.rows, ctx)}${caption(sec.source, ctx)}${folds(sec.folds, ctx)}</div>`;
   },
   problems(sec, ctx) {
-    const labels = [['situation', '상황'], ['cause', '원인'], ['decision', '선택과 이유'], ['result', '결과']];
+    const labels = [['situation', '상황'], ['cause', '원인'], ['criteria', '내가 정한 기준'], ['change', sec.changeLabel || 'AI가 바꾼 것'], ['result', '결과']];
     const items = sec.items.map((p, i) => {
       const tag = p.tag ? (ctx.missing.push(`문제 ${i + 1} 표시: ${p.tag}`), `<span class="tag-candidate">${esc(p.tag)}</span>`) : '';
       const when = p.when ? ` · ${esc(p.when)}` : '';
-      const rows = labels.filter(([k]) => p[k]).map(([k, l]) => `<dt>${l}</dt><dd>${inline(p[k], ctx)}</dd>`).join('');
+      const rows = labels.filter(([k]) => p[k]).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${inline(p[k], ctx)}</dd>`).join('');
       return `<article class="problem"><div class="problem-top"><span class="micro">문제 ${i + 1}${when}</span>${tag}<h3>${inline(p.title, ctx)}</h3></div><dl>${rows}</dl></article>`;
     }).join('');
-    return `<div class="body-col problems">${items}</div>`;
+    return `<div class="body-col"><div class="problems">${items}</div>${caption(sec.source, ctx)}${folds(sec.folds, ctx)}</div>`;
   },
   screens(sec, ctx) {
     const figs = sec.images.map((im) => {
@@ -71,22 +90,18 @@ const renderers = {
       return `<figure>${media}<figcaption class="caption"><b>${inline(im.title, ctx)}</b> — ${inline(im.caption, ctx)}</figcaption></figure>`;
     }).join('');
     const flowBlock = sec.flow ? `<h3 style="margin-top:40px;font-size:18px">${inline(sec.flowTitle, ctx)}</h3><div style="margin-top:16px">${flow(sec.flow, ctx)}</div>` : '';
-    const folds = (sec.folds || []).map((f) => {
-      const intro = f.intro ? `<p>${inline(f.intro, ctx)}</p>` : '';
-      const grid = f.grid ? `<div class="fold-grid">${f.grid.map(([t, d]) => `<div><b>${inline(t, ctx)}</b>${inline(d, ctx)}</div>`).join('')}</div>` : '';
-      const steps = f.steps ? `<ol>${f.steps.map((s) => `<li>${inline(s, ctx)}</li>`).join('')}</ol>` : '';
-      const after = f.after ? `<p>${inline(f.after, ctx)}</p>` : '';
-      return `<details class="fold"><summary>${inline(f.summary, ctx)}</summary><div class="fold-body">${intro}${grid}${steps}${after}</div></details>`;
-    }).join('');
-    return `<div class="body-col"><div class="gallery">${figs}</div>${flowBlock}${folds}</div>`;
+    return `<div class="body-col"><div class="gallery">${figs}</div>${flowBlock}${folds(sec.folds, ctx)}</div>`;
   },
   results(sec, ctx) {
     const stats = sec.stats.map(([v, l]) => `<div class="stat"><strong>${inline(v, ctx)}</strong><span>${inline(l, ctx)}</span></div>`).join('');
     const quote = sec.quote ? `<p class="callout"><strong>${inline(sec.quote.label, ctx)}</strong>${inline(sec.quote.text, ctx)}</p>` : '';
-    return `<div class="body-col"><div class="stats">${stats}</div>${quote}</div>`;
+    return `<div class="body-col"><div class="stats">${stats}</div>${quote}${folds(sec.folds, ctx)}</div>`;
   },
   retro(sec, ctx) {
-    return `<div class="body-col retro">${sec.rows.map(([k, v]) => `<div><b>${inline(k, ctx)}</b><span>${inline(v, ctx)}</span></div>`).join('')}</div>`;
+    // Quotes are the planner's actual words only (G4). Drafts written by the AI are not quoted.
+    const quotes = sec.quotes ? `<div class="quotes">${sec.quotes.map((q) => `<blockquote class="quote"><p>${inline(q.text, ctx)}</p><cite>${inline(q.cite, ctx)}</cite></blockquote>`).join('')}</div>` : '';
+    const rows = `<div class="retro">${sec.rows.map(([k, v]) => `<div><b>${inline(k, ctx)}</b><span>${inline(v, ctx)}</span></div>`).join('')}</div>`;
+    return `<div class="body-col">${quotes}${rows}</div>`;
   },
 };
 
@@ -112,7 +127,7 @@ function summary(page, ctx) {
   </div>
   <dl class="case-meta">${facts}</dl>
   <div class="summary-boxes">
-    <div class="sum-box"><h2>내가 한 일</h2>${list(s.did)}</div>
+    <div class="sum-box"><h2>${esc(s.didTitle || '내가 한 일')}</h2>${list(s.did)}</div>
     <div class="sum-box"><h2>결과</h2>${list(s.results)}</div>
   </div>
 </section>`;
@@ -123,9 +138,10 @@ export function renderCasePage(site, page, opts = {}) {
   const nav = site.nav.map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
   const toc = page.toc.map(([id, text]) => `<a href="#${esc(id)}">${esc(text)}</a>`).join('');
   const sections = page.sections.map((sec, i) => {
-    const body = renderers[sec.type](sec, ctx);
+    const render = renderers[sec.type];
+    if (!render) throw new Error(`Unknown section type "${sec.type}" in ${page.id}`);
     const tone = i % 2 === 1 ? ' white' : '';
-    return `<section class="section${tone}" id="${esc(sec.id)}" aria-labelledby="${esc(sec.id)}-title"><div class="wrap">${sectionHead(sec, ctx)}${body}</div></section>`;
+    return `<section class="section${tone}" id="${esc(sec.id)}" aria-labelledby="${esc(sec.id)}-title"><div class="wrap">${sectionHead(sec, ctx)}${render(sec, ctx)}</div></section>`;
   }).join('\n');
   const others = page.others.map((o) => `<a class="case-chip" href="${esc(url(o.href, ctx))}"${ext(o.href)}>${esc(o.text)}</a>`).join('');
   const footerLeft = esc(site.footer.left.replace('{updated}', page.updated));
