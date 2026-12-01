@@ -178,6 +178,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .gallery figure { min-width: 0; }
 .image-frame { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--white); }
 .image-frame img { width: 100%; }
+.gallery .image-frame { background: #f2f0e8; }
+.gallery .image-frame img { aspect-ratio: 16 / 10; object-fit: contain; } /* same box for every screenshot, whole image visible */
 .caption b { color: var(--ink); font-weight: 650; }
 
 /* ⑤ Result numbers */
