@@ -39,6 +39,10 @@ https://jaydensong0401.github.io/
 - **개편 기획안(기준 문서): `docs/plan.md`.**
 - 디자인 규격 페이지 `preview/design-spec/`, 공통 스타일 `assets/common.css`, 내장 글꼴 `assets/fonts/pretendard/`(SIL OFL 1.1). Wiki-ChatBot 시범 페이지 `preview/wiki-chatbot/`. `preview/`는 검색 제외.
 
+## 프로젝트별 기획 기록
+
+포트폴리오를 작성할 때는 [프로젝트별 기획 기록](content/planning/README.md)에서 해당 프로젝트의 결정사항, 문제 해결 사례, 기획자 생각을 먼저 확인하세요.
+
 ## 공개 자료의 범위
 
 공개용으로 정리한 소개 페이지와 가상 데이터 화면, 설명용 자료만 포함합니다.
