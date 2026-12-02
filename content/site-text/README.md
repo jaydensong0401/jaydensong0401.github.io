@@ -61,6 +61,8 @@
 | [08-what-the-hatch.md](08-what-the-hatch.md) | `/what-the-hatch/` | 게임 | E | 시안 · 질문 3 |
 | [09-last-track.md](09-last-track.md) | `/last-track/` | 게임 | L | 시안 · 질문 3 |
 | [10-screens.md](10-screens.md) | `/screens/` | 화면 모음 | S | 시안 |
+| [11-career.md](11-career.md) | `/work/` (새 페이지) | 업무 역량·이력 | R | 초안 (12-02, 노션 이력) · 질문 5 |
+| [QUESTIONS.md](QUESTIONS.md) | — | 남은 질문 | — | 12-02 |
 
 - 대표 사례는 섹션 9개(0 요약 ~ 8 회고), 기타·게임 사례는 판단 기준·회고를 줄인 짧은 구성입니다.
 

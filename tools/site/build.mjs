@@ -20,7 +20,7 @@ const page = await readJSON(`content/pages/${id}.json`);
 
 const previewBar = `<div class="preview-bar"><div class="wrap">
   <span><b>시범 페이지</b> · ${page.name}</span>
-  <span><span class="ph">노란 표시</span>는 아직 확인이 필요한 내용입니다. 번호는 docs/input-form.md 항목, "확인"은 저장소 기록에서 가져와 확인이 필요한 값입니다.</span>
+  <span><span class="ph">노란 표시</span>는 아직 답이 필요한 내용입니다. 번호는 content/site-text/QUESTIONS.md의 질문입니다.</span>
   <a href="../design-spec/">디자인 규격 보기 →</a>
 </div></div>`;
 
