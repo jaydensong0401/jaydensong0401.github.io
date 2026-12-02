@@ -97,6 +97,16 @@ const renderers = {
     const quote = sec.quote ? `<p class="callout"><strong>${inline(sec.quote.label, ctx)}</strong>${inline(sec.quote.text, ctx)}</p>` : '';
     return `<div class="body-col"><div class="stats">${stats}</div>${quote}${folds(sec.folds, ctx)}</div>`;
   },
+  jobs(sec, ctx) {
+    // Career projects: same card as a problem, rows = one line / what I did / link.
+    const items = sec.projects.map((p) => {
+      const did = p.items ? `<dt>한 일</dt><dd><ul>${p.items.map((x) => `<li>${inline(x, ctx)}</li>`).join('')}</ul></dd>` : '';
+      const line = p.line ? `<dt>한 줄</dt><dd>${inline(p.line, ctx)}</dd>` : '';
+      const link = p.link ? `<dt>연결</dt><dd><a class="link" href="${esc(url(p.link.href, ctx))}">${inline(p.link.text, ctx)}</a></dd>` : '';
+      return `<article class="problem job"><div class="problem-top"><span class="micro">${esc(p.when)}</span><h3>${inline(p.title, ctx)}</h3></div><dl>${line}${did}${link}</dl></article>`;
+    }).join('');
+    return `<div class="body-col"><div class="problems">${items}</div>${caption(sec.source, ctx)}${folds(sec.folds, ctx)}</div>`;
+  },
   retro(sec, ctx) {
     // Quotes are the planner's actual words only (G4). Drafts written by the AI are not quoted.
     const quotes = sec.quotes ? `<div class="quotes">${sec.quotes.map((q) => `<blockquote class="quote"><p>${inline(q.text, ctx)}</p><cite>${inline(q.cite, ctx)}</cite></blockquote>`).join('')}</div>` : '';
@@ -109,8 +119,10 @@ function summary(page, ctx) {
   const s = page.summary;
   const [line1, line2] = s.title;
   const actions = s.actions.map((a) => `<a class="button${a.primary ? ' primary' : ''}" href="${esc(url(a.href, ctx))}"${ext(a.href)}>${inline(a.text, ctx)}</a>`).join('');
-  const hero = s.hero.src
-    ? `<figure class="hero-media"><img src="${esc(url(s.hero.src, ctx))}" alt="${esc(s.hero.alt)}"></figure>`
+  const hero = s.hero.panel
+    ? `<figure class="hero-media hero-panel"><b>${inline(s.hero.panel.title, ctx)}</b><ul>${s.hero.panel.items.map((x) => `<li>${inline(x, ctx)}</li>`).join('')}</ul></figure>`
+    : s.hero.src
+    ? `<figure class="hero-media${s.hero.cropTop ? ' crop-top' : ''}"><img src="${esc(url(s.hero.src, ctx))}" alt="${esc(s.hero.alt)}"></figure>`
     : `<figure class="hero-media"><div class="frame-ph">${inline(s.hero.placeholder, ctx)}</div></figure>`;
   const facts = s.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${inline(v, ctx)}</dd></div>`).join('');
   const list = (arr) => `<ul>${arr.map((x) => `<li>${inline(x, ctx)}</li>`).join('')}</ul>`;
@@ -128,7 +140,7 @@ function summary(page, ctx) {
   <dl class="case-meta">${facts}</dl>
   <div class="summary-boxes">
     <div class="sum-box"><h2>${esc(s.didTitle || '내가 한 일')}</h2>${list(s.did)}</div>
-    <div class="sum-box"><h2>결과</h2>${list(s.results)}</div>
+    <div class="sum-box"><h2>${esc(s.resultsTitle || '결과')}</h2>${list(s.results)}</div>
   </div>
 </section>`;
 }
@@ -173,7 +185,7 @@ ${opts.topBar || ''}
 <main id="main">
 ${summary(page, ctx)}
 ${sections}
-<section class="wrap all-cases" aria-labelledby="more"><h2 id="more">다른 사례도 살펴보세요.</h2><div>${others}</div></section>
+<section class="wrap all-cases" aria-labelledby="more"><h2 id="more">${esc(page.othersTitle || '다른 사례도 살펴보세요.')}</h2><div>${others}</div></section>
 </main>
 <footer class="footer"><div class="wrap"><span>${footerLeft}</span><span>${esc(site.footer.right)}</span></div></footer>
 </body>
