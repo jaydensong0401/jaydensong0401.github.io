@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /preview/
+Disallow: /docs/
+Disallow: /content/
+Disallow: /tools/
 Sitemap: https://jaydensong0401.github.io/sitemap.xml

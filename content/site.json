@@ -1,0 +1,33 @@
+{
+  "name": "Jayden Song",
+  "mark": "JS",
+  "tagline": "PORTFOLIO",
+  "nav": [
+    {
+      "key": "builds",
+      "text": "AI로 만든 서비스",
+      "href": "index.html#work"
+    },
+    {
+      "key": "work",
+      "text": "업무 역량",
+      "href": "",
+      "hidden": true
+    },
+    {
+      "key": "screens",
+      "text": "화면 모음",
+      "href": "screens/"
+    },
+    {
+      "key": "contact",
+      "text": "연락처",
+      "href": "",
+      "hidden": true
+    }
+  ],
+  "footer": {
+    "left": "© 2026 Jayden Song · 업데이트 {updated}",
+    "right": "실제 화면이 아닌 경우 가상 예시 데이터입니다."
+  }
+}

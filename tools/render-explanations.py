@@ -11,6 +11,7 @@ import json,re
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'content'/'explanations'
 BASE='https://jaydensong0401.github.io/'
+GENERATED='<meta name="generator" content="tools/site/build.mjs">'
 
 def text(value):
     if value is None:return ''
@@ -94,6 +95,8 @@ def main():
     for meta in index['projects']:
         p=json.loads((DATA/(meta['id']+'.json')).read_text(encoding='utf-8'));p.update(meta);projects.append(p)
         source=ROOT/p['id']/'index.html';html=source.read_text(encoding='utf-8')
+        target=ROOT/'interview'/p['id']/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(interview_page(p),encoding='utf-8')
+        if GENERATED in html:continue  # pages made by tools/site/build.mjs keep their own sections
         if 'assets/explanations.css' not in html:html=html.replace('</head>','<link rel="stylesheet" href="../assets/explanations.css"></head>',1)
         content=public_section(p)
         if '<!-- portfolio:reasoning:start -->' in html:html=block_replace(html,'reasoning',content)
@@ -102,11 +105,13 @@ def main():
         target=ROOT/'interview'/p['id']/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(interview_page(p),encoding='utf-8')
     (ROOT/'interview'/'index.html').write_text(hub(projects),encoding='utf-8')
     homepage=ROOT/'index.html';html=homepage.read_text(encoding='utf-8')
-    if 'assets/explanations.css' not in html:html=html.replace('</head>','<link rel="stylesheet" href="assets/explanations.css"></head>',1)
-    nav=re.search(r'<nav\b[^>]*aria-label="주 메뉴"[^>]*>.*?</nav>',html,re.S)
+    if GENERATED in html:
+        print('Skipped generated homepage');html=None
+    if html is not None and 'assets/explanations.css' not in html:html=html.replace('</head>','<link rel="stylesheet" href="assets/explanations.css"></head>',1)
+    nav=re.search(r'<nav\b[^>]*aria-label="주 메뉴"[^>]*>.*?</nav>',html,re.S) if html is not None else None
     if nav and 'interview/' not in nav.group(0):html=html[:nav.start()]+nav.group(0).replace('</nav>','<a href="interview/">설명·면접 준비</a></nav>')+html[nav.end():]
     intro='<section class="ex-hub-banner"><div class="ex-wrap"><div><span class="ex-kicker">EXPLAIN THE WORK</span><h2>문제의 원인부터,<br>선택의 이유와 근거까지.</h2><p>각 사례의 문제·해결 과정을 읽고 프로젝트별 면접 설명 노트로 이어갈 수 있습니다.</p></div><a class="ex-link" href="interview/">프로젝트별 면접 준비 노트 ↗</a></div></section>'
-    html=block_replace(html,'prep-hub',intro,before='</main>');homepage.write_text(html,encoding='utf-8')
+    if html is not None:html=block_replace(html,'prep-hub',intro,before='</main>');homepage.write_text(html,encoding='utf-8')
     sitemap=ROOT/'sitemap.xml';xml=sitemap.read_text(encoding='utf-8')
     modified={'':index['updated'],'interview/':index['updated']}
     for p in projects:

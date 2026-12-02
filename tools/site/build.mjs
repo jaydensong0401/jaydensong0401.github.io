@@ -1,0 +1,44 @@
+// Build a case page from content JSON.
+//   node tools/site/build.mjs wiki-chatbot            → preview/wiki-chatbot/index.html (placeholders allowed)
+//   node tools/site/build.mjs wiki-chatbot --publish  → wiki-chatbot/index.html (fails if any placeholder is left)
+//   node tools/site/build.mjs home [--publish]         → preview/home/ or index.html (content/home.json)
+// Content: content/site.json + content/pages/<id>.json · Renderer: assets/render/case-page.mjs
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderCasePage } from '../../assets/render/case-page.mjs';
+import { renderHomePage } from '../../assets/render/home-page.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const [id, flag] = process.argv.slice(2);
+if (!id) {
+  console.error('usage: node tools/site/build.mjs <page-id> [--publish]');
+  process.exit(2);
+}
+const publish = flag === '--publish';
+const readJSON = async (p) => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
+const site = await readJSON('content/site.json');
+const isHome = id === 'home';
+const page = await readJSON(isHome ? 'content/home.json' : `content/pages/${id}.json`);
+if (isHome) page.name = '메인';
+
+const previewBar = `<div class="preview-bar"><div class="wrap">
+  <span><b>시범 페이지</b> · ${page.name}</span>
+  <span><span class="ph">노란 표시</span>는 아직 답이 필요한 내용입니다. 번호는 content/site-text/QUESTIONS.md의 질문입니다.</span>
+  <a href="../design-spec/">디자인 규격 보기 →</a>
+</div></div>`;
+
+const render = isHome ? renderHomePage : renderCasePage;
+const { html, missing } = render(site, page, publish
+  ? { root: isHome ? '' : '../', mode: 'publish' }
+  : { root: '../../', mode: 'preview', noindex: true, extraHead: '<link rel="stylesheet" href="../preview.css">\n', topBar: previewBar });
+
+if (publish && missing.length) {
+  console.error(`Not published: ${missing.length} placeholder(s) left in ${isHome ? 'content/home.json' : `content/pages/${id}.json`}`);
+  for (const m of missing) console.error(`  - ${m}`);
+  process.exit(1);
+}
+const out = publish ? (isHome ? 'index.html' : `${id}/index.html`) : `preview/${id}/index.html`;
+await mkdir(join(ROOT, dirname(out)), { recursive: true });
+await writeFile(join(ROOT, out), html, 'utf8');
+console.log(`wrote ${out} (${publish ? 'publish' : 'preview'}, ${missing.length} placeholder(s))`);
