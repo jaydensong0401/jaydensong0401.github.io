@@ -54,8 +54,8 @@
 | [01-home.md](01-home.md) | 메인 `/` | — | H | 시안 · 자기소개 질문 5 |
 | [02-wiki-chatbot.md](02-wiki-chatbot.md) | `/wiki-chatbot/` | 대표 1 | W | 시안 · 질문 4 |
 | [03-mailwork.md](03-mailwork.md) | `/mailwork/` | 대표 2 | M | 시안 · 질문 3 |
-| [04-chagok.md](04-chagok.md) | `/chagok/` (새 페이지) | 대표 3 | C | **뼈대 · 인터뷰 필요** (질문 10) |
-| [05-visitor-system.md](05-visitor-system.md) | `/visitor-system/` | 대표 4 (확인 필요) | V | **시안 · 인터뷰 필요** (질문 6) |
+| [04-chagog.md](04-chagog.md) | `/chagog/` | 대표 3 | C | 시안 (12-02 기록 반영) · 질문 6 |
+| [05-visitor-system.md](05-visitor-system.md) | `/visitor-system/` | 대표 4 (확인 필요) | V | 시안 (12-02 기록 반영) · 질문 5 |
 | [06-glgym.md](06-glgym.md) | `/glgym/` | 기타 | G | 시안 · 질문 2 |
 | [07-mj-dashboard.md](07-mj-dashboard.md) | `/mj-dashboard/` | 기타 | D | 시안 · 질문 3 |
 | [08-what-the-hatch.md](08-what-the-hatch.md) | `/what-the-hatch/` | 게임 | E | 시안 · 질문 3 |
@@ -70,6 +70,8 @@
 ---
 
 ## 5. 질문 모음
+
+> **12월 2일: 남은 질문은 [QUESTIONS.md](QUESTIONS.md)에 따로 정리했습니다.** 아래 표는 이전 기준입니다.
 
 우선순위 순서입니다. 1~2순위가 비어 있으면 해당 페이지를 완성할 수 없습니다.
 
