@@ -1,6 +1,7 @@
 // Design drafts (2026-12-02): 시안 A·B·C + 추천안, each with a home page and the Wiki-ChatBot case page.
 //   node tools/drafts/build.mjs            → preview/drafts/ (uses the site's assets in place)
-//   node tools/drafts/build.mjs --bundle <dir>  → a self-contained copy (assets copied) for sharing
+//   node tools/drafts/build.mjs --bundle <dir>  → one page holding the comparison and all 8 draft pages (#a-home … #r-wiki),
+//                                                for viewers that cannot move between files; assets are copied separately
 // Text comes only from existing pages: content/pages/wiki-chatbot.json, content/home.json (지금 시안)
 // and tools/drafts/legacy-wiki.json (공통 틀 적용 전 페이지, 122b6c5). No new claims are written here;
 // the only new words are section labels and the draft notes.
@@ -403,15 +404,82 @@ export async function buildCompare(outFile, root, { fullDoc = true } = {}) {
   await writeFile(outFile, html);
 }
 
+// 한 쪽짜리 묶음: 시안 비교 + 시안 8쪽을 한 HTML에 넣고 주소 뒤 #으로 바꿔 봅니다.
+// 다른 파일로 이동할 수 없는 화면(예: 앱 안의 미리보기)에서도 모든 시안을 볼 수 있게 하기 위한 것입니다.
+// 주소: #compare(비교) · #a-home · #a-wiki … #r-wiki, 시안 안 위치는 #r-wiki--decisions 처럼 붙입니다.
+const VIEW = /^[abcr]-(?:home|wiki)(?:--|$)/;
+function singleView(v, kind) {
+  const id = `${v.key}-${kind}`;
+  let body = kind === 'home' ? HOME[v.key]('', projects(`#${v.key}-wiki`)) : WIKI[v.key]('');
+  body = body.replaceAll('href="../index.html#work"', `href="#${v.key}-home--work"`).replaceAll('href="../index.html"', `href="#${v.key}-home"`);
+  const seg = (items) => `<span class="seg">${items.join('')}</span>`;
+  const cur = (on) => (on ? ' aria-current="page"' : '');
+  const bar = `<div class="draft-bar"><div class="wrap">
+  <p><b>${esc(v.name)} · ${esc(v.title)}</b><span>${esc(v.short)}</span></p>
+  <nav aria-label="시안 바꿔 보기"><a href="#compare">← 시안 비교</a>${seg(VARIANTS.map((x) => `<a href="#${x.key}-${kind}"${cur(x.key === v.key)}>${esc(x.name)}</a>`))}${seg([`<a href="#${v.key}-wiki"${cur(kind === 'wiki')}>Wiki-ChatBot</a>`, `<a href="#${v.key}-home"${cur(kind === 'home')}>메인</a>`])}</nav>
+</div></div>`;
+  const header = `<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="#${v.key}-home"><span class="brand-mark">JS</span>Jayden Song<small>PORTFOLIO</small></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="#work">AI로 만든 서비스</a><a href="${LIVE}work/"${ext(LIVE)}>업무 역량</a><a href="${LIVE}screens/"${ext(LIVE)}>화면 모음</a><a href="${LIVE}work/#contact"${ext(LIVE)}>연락처</a></nav>
+</div></header>`;
+  const footer = `<footer class="footer"><div class="wrap"><span>© 2026 Jayden Song · 시안 ${UPDATED}</span><span>실제 화면이 아닌 경우 가상 예시 데이터입니다.</span></div></footer>`;
+  let html = bar + header + `<div class="view-main">${body}</div>` + footer;
+  html = html.replace(/\b(id|aria-labelledby)="([^"]+)"/g, (_, attr, x) => `${attr}="${id}--${x}"`)
+    .replace(/href="#([^"]*)"/g, (m, x) => (x === 'compare' || VIEW.test(x) ? m : `href="#${id}--${x}"`));
+  return `<div class="view draft-${v.key} page-${kind}" data-view="${id}" data-accent="${kind === 'wiki' ? 'wiki' : 'home'}" data-title="${esc(`${v.name} ${kind === 'wiki' ? 'Wiki-ChatBot' : '메인'} · 시안`)}" hidden>${html}</div>`;
+}
+export async function buildSingle(outFile) {
+  const src = (await readFile(join(ROOT, 'tools/drafts/compare.html'), 'utf8')).replaceAll('{{ROOT}}', '');
+  const [, headPart, bodyPart] = src.split(/<!--HEAD-->|<!--BODY-->/);
+  const compareBody = bodyPart.replace(/href="([abcr])\/wiki-chatbot\/index\.html"/g, 'href="#$1-wiki"').replace(/href="([abcr])\/index\.html"/g, 'href="#$1-home"')
+    .replaceAll('${d.k}/wiki-chatbot/index.html', '#${d.k}-wiki').replaceAll('${d.k}/index.html', '#${d.k}-home');
+  const views = [`<div class="view" data-view="compare" data-accent="home" data-title="포트폴리오 시안 비교">${compareBody}</div>`];
+  for (const v of VARIANTS) for (const kind of ['wiki', 'home']) views.push(singleView(v, kind));
+  const style = `<style>
+[hidden] { display: none !important; }
+.draft-bar nav { flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.draft-bar .seg { display: inline-flex; gap: 2px; background: #2f3a34; border-radius: 6px; padding: 2px; }
+.draft-bar .seg a { padding: 3px 10px; border-radius: 4px; border-bottom: 0; }
+.draft-bar .seg a[aria-current="page"] { background: #f1f4ef; color: #202924; }
+</style>`;
+  const script = `<script>
+{ // 주소 뒤 #으로 보여 줄 쪽을 고릅니다
+  const views = Array.from(document.querySelectorAll('.view'));
+  const show = () => {
+    let h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ''; }
+    const m = h.match(/^([abcr]-(?:home|wiki))(?:--.*)?$/);
+    const name = m ? m[1] : 'compare';
+    let current = views[0];
+    views.forEach((v) => { const on = v.dataset.view === name; v.hidden = !on; if (on) current = v; });
+    document.body.dataset.accent = current.dataset.accent;
+    document.title = current.dataset.title;
+    const target = h ? document.getElementById(h) : null;
+    if (target && !target.closest('[hidden]')) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+  // 산출물 넘겨 보기: 이전·다음 버튼
+  document.querySelectorAll('[data-deck]').forEach((deck) => {
+    const track = deck.querySelector('.deck-track');
+    const step = () => track.clientWidth * 0.8;
+    deck.querySelector('[data-prev]').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    deck.querySelector('[data-next]').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+}
+</script>`;
+  await writeFile(outFile, `<meta name="claude:viewport-fit-sides" content="cover">${headPart}${style}\n${views.join('\n')}\n${script}\n`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--bundle');
   if (i > 0) {
     const out = process.argv[i + 1];
     await mkdir(out, { recursive: true });
-    await build(out, '');
     await cp(join(ROOT, 'preview/drafts/drafts.css'), join(out, 'drafts.css'));
     await cp(join(ROOT, 'preview/drafts/shots'), join(out, 'shots'), { recursive: true });
-    await buildCompare(join(out, 'index.html'), '', { fullDoc: false });
+    await buildSingle(join(out, 'index.html'));
     console.log(`bundle pages written to ${out} (copy assets separately)`);
   } else {
     await build(join(ROOT, 'preview/drafts'), '../../');

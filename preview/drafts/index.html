@@ -70,6 +70,11 @@
 .notes > div { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .notes b { color: var(--accent); font-size: 14px; }
 .notes p { color: var(--ink-2); }
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.jump b { font-size: 15px; margin-right: 4px; }
+.jump .button { min-width: 84px; background: var(--white); }
+.jump .button.primary { background: var(--accent); }
+.jump span { flex-basis: 100%; font-size: 14px; color: var(--muted); }
 .cmp-head { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 @media (max-width: 1000px) {
   .draft-card { grid-template-columns: 1fr; }
@@ -104,6 +109,10 @@
   <span class="label">2026.12.02 · Wiki-ChatBot 사례와 메인으로 비교</span>
   <h1>내용이 빠진 건 맞습니다.<br>다만 전부 손실은 아닙니다.</h1>
   <p class="lead">공통 틀 적용 전(커밋 122b6c5)과 지금(main) 페이지를 같은 방법으로 측정했습니다. Wiki-ChatBot은 글이 절반 가까이 줄었고, 검토서가 '유지할 것'으로 꼽은 대가(감수한 점) 설명과 기획·PM 자료 8장도 함께 빠졌습니다. 반면 작은 글씨 정리와 역할·결과 표는 실제로 나아진 점입니다.</p>
+  <nav class="jump" aria-label="시안 바로 보기"><b>시안 바로 보기</b>
+    <a class="button" href="a/wiki-chatbot/index.html">A안</a><a class="button" href="b/wiki-chatbot/index.html">B안</a><a class="button" href="c/wiki-chatbot/index.html">C안</a><a class="button primary" href="r/wiki-chatbot/index.html">추천안</a>
+    <span>각 시안 안에서 위쪽 줄로 A·B·C·추천안과 메인·Wiki-ChatBot을 바꿔 볼 수 있습니다.</span>
+  </nav>
   <div class="verdict">
     <div><h2>빠진 것</h2><strong class="num">−45%</strong><p>Wiki-ChatBot 본문 6,504자 → 3,592자. 화면·자료 이미지 12장 → 5장. Mailwork도 4,029자 → 3,008자(−25%).</p></div>
     <div><h2>나빠진 것</h2><strong class="num">−35%</strong><p>화면 1,000px당 글자 718 → 467. 글은 45% 줄었는데 페이지 높이는 15%만 줄었습니다. 여백과 표가 늘어 같은 길이에 담기는 양이 줄었습니다.</p></div>
