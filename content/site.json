@@ -11,8 +11,7 @@
     {
       "key": "work",
       "text": "업무 역량",
-      "href": "",
-      "hidden": true
+      "href": "work/"
     },
     {
       "key": "screens",
@@ -22,8 +21,7 @@
     {
       "key": "contact",
       "text": "연락처",
-      "href": "",
-      "hidden": true
+      "href": "work/#contact"
     }
   ],
   "footer": {
