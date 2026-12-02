@@ -3,7 +3,7 @@
   "name": "업무 역량",
   "accent": "home",
   "navKey": "work",
-  "updated": "2026.12.02",
+  "updated": "2026.12.03",
   "sources": {
     "text": "content/site-text/11-career.md",
     "owner": "노션 이력 (12-02), 공개 범위 확인 12-02: 회사·고객사 이름, 이메일만. 전화번호 제외",
@@ -55,6 +55,10 @@
         "text": "AI로 만든 서비스 보기 →",
         "href": "index.html#work",
         "primary": true
+      },
+      {
+        "text": "이력서 보기",
+        "href": "resume/"
       },
       {
         "text": "이메일 보내기",
