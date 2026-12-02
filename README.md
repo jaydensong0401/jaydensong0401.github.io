@@ -39,6 +39,7 @@ https://jaydensong0401.github.io/
 - 면접 노트 공부용 텍스트: `docs/interview-notes/` (원본은 `content/explanations/*.json`).
 - **개편 기획안(기준 문서): `docs/plan.md`.**
 - 디자인 규격 페이지 `preview/design-spec/`, 공통 스타일 `assets/common.css`, 내장 글꼴 `assets/fonts/pretendard/`(SIL OFL 1.1). Wiki-ChatBot 시범 페이지 `preview/wiki-chatbot/`. `preview/`는 검색 제외.
+- 시안 비교(12-02): `preview/drafts/` — 공통 틀 전·후 측정과 시안 A·B·C·추천안. `node tools/drafts/build.mjs`로 다시 생성합니다.
 
 ## 프로젝트별 기획 기록
 

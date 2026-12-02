@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="tools/drafts/build.mjs">
+<title>포트폴리오 시안 비교</title>
+<meta name="description" content="공통 틀 적용 전·후 페이지를 측정해 빠진 내용을 정리하고, 시안 A·B·C와 추천안을 비교합니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="../../assets/common.css">
+<link rel="stylesheet" href="drafts.css">
+<style>
+/* 시안 비교 페이지 전용. 색과 글꼴은 사이트 공통 규격(assets/common.css)을 그대로 씁니다. */
+.cmp-top { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+.cmp-top h1 { margin: 10px 0 14px; }
+.cmp-top .lead { max-width: 860px; }
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 30px; background: var(--white); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 0 0 var(--radius-card) var(--radius-card); }
+.verdict > div { padding: 22px 24px; }
+.verdict > div + div { border-left: 1px solid var(--line); }
+.verdict h2 { font: 700 var(--fs-min)/1.5 var(--mono); color: var(--accent); margin-bottom: 10px; letter-spacing: 0.02em; }
+.verdict strong { display: block; font-size: 30px; letter-spacing: -0.04em; line-height: 1.2; margin-bottom: 6px; }
+.verdict p { font-size: 15px; color: var(--ink-2); }
+.pick { margin-top: 24px; padding: 20px 24px; background: var(--accent); color: #fff; border-radius: var(--radius-card); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+.pick p { font-size: 17px; font-weight: 600; max-width: 820px; line-height: 1.6; }
+.pick .button { background: #fff; color: var(--accent); border-color: #fff; }
+.bars { display: grid; gap: 10px; margin-top: 8px; }
+.bar-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 128px; gap: 14px; align-items: center; font-size: 15px; }
+.bar-row > span:first-child { font-weight: 650; }
+.bar-track { height: 22px; background: #ebe9e2; border-radius: 4px; position: relative; overflow: hidden; }
+.bar-all, .bar-vis { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.bar-all { background: color-mix(in srgb, var(--accent) 28%, #fff); }
+.bar-vis { background: var(--accent); }
+.bar-row.muted-row .bar-vis { background: #6d7570; }
+.bar-row.muted-row .bar-all { background: #c9ccc6; }
+.bar-row b { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); margin-top: 12px; }
+.bar-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chart-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.chart-grid h3 { font-size: 18px; margin-bottom: 12px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-table td.num, .cmp-table th.num { text-align: right; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.tag.keep { background: var(--accent-soft); color: var(--accent-strong); }
+.tag.fold { background: #eef0f6; color: #2f3e72; }
+.tag.drop { background: #f6ecea; color: #8a2f22; }
+.drafts { display: grid; gap: 28px; }
+.draft-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.draft-card.rec { border: 2px solid var(--accent); }
+.draft-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px; background: #f2f0e8; align-content: start; }
+.draft-shots a { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.draft-shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.draft-shots span { display: block; font-size: 13px; color: var(--muted); padding: 4px 8px; background: #fff; border-top: 1px solid var(--line); }
+.draft-body { padding: 24px 26px; display: grid; gap: 14px; align-content: start; }
+.draft-body h3 { font-size: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.draft-body h3 .tag { font-size: 13px; }
+.draft-body > p { color: var(--ink-2); font-size: 15px; }
+.draft-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.draft-metrics div { border-top: 1px solid var(--line); padding-top: 8px; }
+.draft-metrics dt { font-size: 13px; color: var(--muted); }
+.draft-metrics dd { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 14px; }
+.pros-cons b { font-size: 13px; color: var(--accent); }
+.pros-cons .con b { color: #8a2f22; }
+.pros-cons ul { padding-left: 18px; margin: 4px 0 0; display: grid; gap: 4px; color: var(--ink-2); }
+.then { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.then .scope ul, .then .scope ol { padding-left: 18px; display: grid; gap: 6px; font-size: 15px; color: var(--ink-2); margin: 0; }
+.notes { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.notes > div { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.notes b { color: var(--accent); font-size: 14px; }
+.notes p { color: var(--ink-2); }
+.cmp-head { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+@media (max-width: 1000px) {
+  .draft-card { grid-template-columns: 1fr; }
+  .then { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .verdict, .chart-grid { grid-template-columns: 1fr; }
+  .verdict > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .pros-cons { grid-template-columns: 1fr; }
+  .notes > div { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 760px) {
+  .cmp-table td { display: flex; justify-content: space-between; gap: 12px; padding: 3px 18px; }
+  .cmp-table td[data-label]::before { display: inline; font-size: 14px; }
+  .cmp-table tbody th { font-size: 16px; padding-top: 6px; }
+}
+@media (max-width: 600px) {
+  .bar-row { grid-template-columns: 64px minmax(0, 1fr) 92px; gap: 8px; font-size: 14px; }
+  .draft-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .draft-shots { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-accent="home" class="compare">
+
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="#top"><span class="brand-mark">JS</span>Jayden Song<small>시안 비교</small></a>
+  <nav class="nav" aria-label="이 페이지 안에서 이동"><a href="#lost">빠진 것</a><a href="#drafts">시안 4개</a><a href="#why">추천 이유</a><a href="#next">결정할 것</a></nav>
+</div></header>
+<main id="top">
+<section class="cmp-top"><div class="wrap">
+  <span class="label">2026.12.02 · Wiki-ChatBot 사례와 메인으로 비교</span>
+  <h1>내용이 빠진 건 맞습니다.<br>다만 전부 손실은 아닙니다.</h1>
+  <p class="lead">공통 틀 적용 전(커밋 122b6c5)과 지금(main) 페이지를 같은 방법으로 측정했습니다. Wiki-ChatBot은 글이 절반 가까이 줄었고, 검토서가 '유지할 것'으로 꼽은 대가(감수한 점) 설명과 기획·PM 자료 8장도 함께 빠졌습니다. 반면 작은 글씨 정리와 역할·결과 표는 실제로 나아진 점입니다.</p>
+  <div class="verdict">
+    <div><h2>빠진 것</h2><strong class="num">−45%</strong><p>Wiki-ChatBot 본문 6,504자 → 3,592자. 화면·자료 이미지 12장 → 5장. Mailwork도 4,029자 → 3,008자(−25%).</p></div>
+    <div><h2>나빠진 것</h2><strong class="num">−35%</strong><p>화면 1,000px당 글자 718 → 467. 글은 45% 줄었는데 페이지 높이는 15%만 줄었습니다. 여백과 표가 늘어 같은 길이에 담기는 양이 줄었습니다.</p></div>
+    <div><h2>나아진 것</h2><strong class="num">59% → 0%</strong><p>13px보다 작은 글씨의 비율. 역할 표, 날짜별 결정, 결과 숫자, 실제로 한 말이 새로 생겼습니다. 면접관이 찾는 '무엇을 직접 했나'에 답하는 부분입니다.</p></div>
+  </div>
+  <div class="pick"><p>추천: 지금 틀의 순서와 글씨 규격은 그대로 두고, 예전의 큰 화면·대가 설명·기획 산출물만 골라 되살린 <b>추천안</b>입니다.</p><a class="button" href="r/wiki-chatbot/index.html">추천안 보기 →</a></div>
+</div></section>
+
+<section class="section white" id="lost" aria-labelledby="lost-title"><div class="wrap">
+  <div class="section-heading"><span class="micro">01 / 측정</span><div><h2 id="lost-title">같은 사례, 여섯 가지 모양의 양과 길이</h2><p>Wiki-ChatBot 사례 본문(main)을 PC 1440px에서 측정했습니다. 진한 막대는 펼치지 않아도 보이는 글, 옅은 막대는 접힌 글까지 더한 양입니다.</p></div></div>
+  <div class="chart-grid">
+    <div><h3>본문 글자 수</h3><div class="bars" id="bar-chars"></div><div class="bar-legend"><span><i style="background:var(--accent)"></i>보이는 글</span><span><i style="background:color-mix(in srgb, var(--accent) 28%, #fff)"></i>접힌 글 포함</span></div></div>
+    <div><h3>PC 페이지 높이 (px)</h3><div class="bars" id="bar-height"></div><div class="bar-legend"><span>회색: 옛 페이지와 지금 페이지</span></div></div>
+  </div>
+  <h3 class="sub-h">전체 수치</h3>
+  <div class="table-scroll"><table class="data-table cmp-table">
+    <thead><tr><th scope="col">페이지</th><th scope="col" class="num">보이는 글</th><th scope="col" class="num">접힌 글 포함</th><th scope="col" class="num">화면·자료 이미지</th><th scope="col" class="num">PC 높이</th><th scope="col" class="num">모바일 높이</th><th scope="col" class="num">13px 미만 글씨</th></tr></thead>
+    <tbody id="metric-rows"></tbody>
+  </table></div>
+  <p class="caption">측정: 2026-12-02, Playwright·Chromium, PC 1440×900 · 모바일 390px. 이미지는 로고를 뺀 화면 캡처와 자료 장수입니다. 시안의 높이에는 위쪽 시안 표시 줄을 넣지 않았습니다.</p>
+
+  <h3 class="sub-h">옛 페이지에서 빠진 블록과 추천안의 처리</h3>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th scope="col">옛 페이지 블록</th><th scope="col" class="num">글자</th><th scope="col">지금 페이지</th><th scope="col">추천안</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">설계 문제 3건: 문제와 원인 · 선택한 해결 · <b>감수한 점</b> · 확인한 근거 · 다음 확인</th><td class="num" data-label="글자">2,481</td><td data-label="지금 페이지">없음. 10월 19일 검증 사례 3건으로 바뀜</td><td data-label="추천안"><span class="tag keep">펼침</span> 선택한 해결 · 감수한 점<br><span class="tag fold">접기</span> 원인 · 근거 · 다음 확인</td></tr>
+      <tr><th scope="row">기획·PM 소개 자료 8장 (2026.10.26)</th><td class="num" data-label="글자">이미지 8</td><td data-label="지금 페이지">없음</td><td data-label="추천안"><span class="tag keep">펼침</span> 넘겨 보기</td></tr>
+      <tr><th scope="row">작업 방식 + 엑셀 청킹 설계 (질문 범위 화면, 3단계, 기준 4가지)</th><td class="num" data-label="글자">1,343</td><td data-label="지금 페이지">흐름 5단계만 남음</td><td data-label="추천안"><span class="tag keep">펼침</span> 질문 범위 화면 · 3단계 · 검색과의 관계<br><span class="tag fold">접기</span> 기준 4가지</td></tr>
+      <tr><th scope="row">운영 방식 + 내부 정책 추가 7단계</th><td class="num" data-label="글자">1,057</td><td data-label="지금 페이지">상태 흐름 + 7단계 접기</td><td data-label="추천안"><span class="tag keep">펼침</span> 정책 추가 화면 옆에 7단계</td></tr>
+      <tr><th scope="row">답변 구조 4가지</th><td class="num" data-label="글자">599</td><td data-label="지금 페이지">없음</td><td data-label="추천안"><span class="tag fold">접기</span></td></tr>
+      <tr><th scope="row">검증과 다음 과제 (소개 범위 · 더 확인할 내용)</th><td class="num" data-label="글자">539</td><td data-label="지금 페이지">회고에 일부</td><td data-label="추천안"><span class="tag fold">접기</span></td></tr>
+      <tr><th scope="row">첫 화면의 큰 실제 화면</th><td class="num" data-label="글자">1038×721</td><td data-label="지금 페이지">543×285 (면적 −79%)</td><td data-label="추천안"><span class="tag keep">키움</span> 674×354</td></tr>
+      <tr><th scope="row">메인: 화면이 붙은 프로젝트 카드</th><td class="num" data-label="글자">8개</td><td data-label="지금 페이지">3개 + 글 목록 5개</td><td data-label="추천안"><span class="tag keep">복원</span> 8개 모두 화면 카드, 게임은 어두운 띠</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><strong>검토서(docs/portfolio-review.md)와 맞춰 본 결과</strong>'잘 된 점(유지할 것)'의 첫 줄이 "문제 정의와 대가(trade-off) 설명이 깊다"였고, 3-5는 "기획 산출물이 보이지 않는다"였습니다. 공통 틀로 옮기면서 이 두 가지가 모두 빠졌습니다. 반대로 같은 검토서의 "설계 해설 문서에 가깝다"는 지적 때문에, 옛 글을 전부 되살리는 것도 답이 아닙니다.</div>
+</div></section>
+
+<section class="section" id="drafts" aria-labelledby="drafts-title"><div class="wrap">
+  <div class="section-heading"><span class="micro">02 / 시안</span><div><h2 id="drafts-title">시안 3개와 추천안</h2><p>네 시안 모두 옛 페이지와 지금 페이지에 이미 있던 문장만 썼습니다. 메인과 Wiki-ChatBot 두 쪽씩 만들었고, 다른 사례 링크는 지금 사이트로 연결됩니다.</p></div></div>
+  <div class="drafts" id="draft-cards"></div>
+</div></section>
+
+<section class="section white" id="why" aria-labelledby="why-title"><div class="wrap">
+  <div class="section-heading"><span class="micro">03 / 추천 이유</span><div><h2 id="why-title">추천안을 고른 이유</h2></div></div>
+  <div class="notes">
+    <div><b>읽는 사람 기준</b><p>면접관은 사례 하나에 1~2분을 씁니다(검토서 1번). 추천안은 첫 화면 아래 한 줄(문제 · 내가 정한 것 · 결과)에서 멈춰도 핵심이 읽히고, 더 읽을 사람에게는 설계와 산출물이 펼쳐져 있습니다. C안도 같은 목적이지만 장(章) 구성이 새 틀이라 다른 사례로 옮길 때 일이 큽니다.</p></div>
+    <div><b>길이와 양의 균형</b><p>A·B·C안은 옛 글을 거의 다 펼쳐 PC 11,056~13,061px, 모바일 20,676~22,335px입니다. 추천안은 가치가 낮거나 겹치는 글(근거 설명, 답변 구조, 범위 목록)을 접어 PC 10,808px, 모바일 19,272px입니다. 지금보다 40% 길지만 보이는 글은 65%, 이미지는 2.6배입니다.</p></div>
+    <div><b>지금 틀과의 호환</b><p>섹션 순서, 헤더, 글씨 규격, 사례별 강조색은 그대로입니다. 바뀌는 것은 부품 네 개(큰 첫 화면, 요약 줄, 설계 문제 카드, 산출물 넘겨 보기)와 제목을 왼쪽 칸 대신 위에 두는 배치입니다. 생성 코드(assets/render/case-page.mjs)에 섹션 종류를 더하는 일이라 Mailwork·차곡에도 같은 방식으로 적용됩니다.</p></div>
+    <div><b>추천안의 약점</b><p>여전히 지금보다 깁니다. 모바일에서 19,272px(약 23화면)입니다. 더 줄이려면 '설계' 섹션 전체를 접거나, 산출물 8장을 화면 모음으로 옮기는 방법이 있습니다. 둘 다 이번 문제(빠진 것이 안 보임)를 다시 만들 수 있어 추천안에는 넣지 않았습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="next" aria-labelledby="next-title"><div class="wrap">
+  <div class="section-heading"><span class="micro">04 / 다음</span><div><h2 id="next-title">고르시면 바로 할 수 있는 것과 정하실 것</h2></div></div>
+  <div class="then">
+    <div class="scope"><h3>고르시면 할 일</h3><ol><li>고른 시안의 부품을 공통 스타일과 생성 코드에 추가</li><li>Wiki-ChatBot 실제 페이지 다시 생성</li><li>Mailwork·차곡에 같은 부품 적용 (빠진 블록은 같은 방법으로 측정)</li><li>메인을 고른 시안 구성으로 다시 생성</li></ol></div>
+    <div class="scope"><h3>정하실 것</h3><ul><li>시안 선택: A · B · C · 추천안, 또는 섞기(예: 사례는 추천안, 메인은 A)</li><li>옛 글을 그대로 쓸지, 지금 문체로 다듬을지 (옛 글에는 '~수 있습니다'처럼 가정하는 문장이 많습니다)</li><li>기획·PM 자료 8장을 사례 안에 둘지, 화면 모음에 둘지</li></ul></div>
+    <div class="scope"><h3>이번에 함께 발견한 것</h3><ul><li>지금 메인의 Mailwork 카드 화면이 16:9보다 길게 늘어납니다(세로로 긴 캡처). 시안에서는 고쳤고, 실제 메인 수정은 확인 후 하겠습니다.</li><li>옛 글 한 문장('미검토 원본도 상태를 안내하며 사용될 수 있다')은 지금 판단 기준('승인한 정책만 근거로')과 어긋나 시안에서 뺐습니다. 어느 쪽이 맞는지 확인이 필요합니다.</li><li>옛 글의 '원장'은 '정책 원본'으로, 'BM25'는 '키워드 검색'으로 지금 용어에 맞췄습니다.</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>© 2026 Jayden Song · 시안 비교 2026.12.02</span><span>시안 원본: preview/drafts/ · 생성: tools/drafts/build.mjs</span></div></footer>
+<script>
+{
+  const rows = [
+    { k: 'old', name: '옛 페이지', vis: 6504, all: 6609, img: 12, h: 9064, mh: 14956, small: '59%' },
+    { k: 'now', name: '지금', vis: 3592, all: 4516, img: 5, h: 7696, mh: 13304, small: '0%' },
+    { k: 'a', name: 'A안', vis: 7521, all: 9061, img: 12, h: 11056, mh: 20676, small: '0%' },
+    { k: 'b', name: 'B안', vis: 7228, all: 8569, img: 13, h: 11745, mh: 21321, small: '0%' },
+    { k: 'c', name: 'C안', vis: 7461, all: 8754, img: 13, h: 13061, mh: 22335, small: '0%' },
+    { k: 'r', name: '추천안', vis: 5936, all: 8840, img: 13, h: 10808, mh: 19272, small: '0%' },
+  ];
+  const f = (n) => n.toLocaleString('ko-KR');
+  const maxAll = Math.max(...rows.map((r) => r.all));
+  const maxH = Math.max(...rows.map((r) => r.h));
+  const base = (r) => (r.k === 'old' || r.k === 'now' ? ' muted-row' : '');
+  document.getElementById('bar-chars').innerHTML = rows.map((r) => `<div class="bar-row${base(r)}"><span>${r.name}</span><div class="bar-track" role="img" aria-label="${r.name} 보이는 글 ${f(r.vis)}자, 접힌 글 포함 ${f(r.all)}자"><div class="bar-all" style="width:${(r.all / maxAll) * 100}%"></div><div class="bar-vis" style="width:${(r.vis / maxAll) * 100}%"></div></div><b>${f(r.vis)} / ${f(r.all)}</b></div>`).join('');
+  document.getElementById('bar-height').innerHTML = rows.map((r) => `<div class="bar-row${base(r)}"><span>${r.name}</span><div class="bar-track" role="img" aria-label="${r.name} ${f(r.h)}px"><div class="bar-vis" style="width:${(r.h / maxH) * 100}%"></div></div><b>${f(r.h)}</b></div>`).join('');
+  document.getElementById('metric-rows').innerHTML = rows.map((r) => `<tr><th scope="row">${r.name}</th><td class="num" data-label="보이는 글">${f(r.vis)}</td><td class="num" data-label="접힌 글 포함">${f(r.all)}</td><td class="num" data-label="이미지">${r.img}</td><td class="num" data-label="PC 높이">${f(r.h)}</td><td class="num" data-label="모바일 높이">${f(r.mh)}</td><td class="num" data-label="13px 미만">${r.small}</td></tr>`).join('');
+
+  const drafts = [
+    { k: 'a', name: 'A안', title: '예전 구성 복원', line: '공통 틀 이전 페이지를 거의 그대로 되살리고, 새로 생긴 요약·역할 표·결정 표·결과 숫자·내 말을 끼워 넣었습니다. 메인도 예전처럼 8개 프로젝트를 세 갈래 화면 카드로 보여 줍니다.', pros: ['예전에 좋았던 큰 첫 화면과 설계 설명이 모두 보입니다', '설계 문제 3건을 예전 3단 구성 그대로 읽습니다', '메인에서 8개 프로젝트가 같은 무게로 보입니다'], cons: ['보이는 글 7,521자로 가장 많습니다(지금의 2.1배)', '옛 글의 가정형 문장이 그대로 돌아옵니다', '역할·결정이 중간에 있어 1분 안에 찾기 어렵습니다'] },
+    { k: 'b', name: 'B안', title: '지금 틀 + 빠진 내용 복원', line: '지금 공통 틀의 모양은 바꾸지 않고, 빠진 내용만 기존 부품(표·문제 카드·접기)에 다시 넣었습니다. 메인은 지금 구성에 그 외 5개 프로젝트의 화면만 붙였습니다.', pros: ['지금 생성 코드에 가장 적게 손대는 안입니다', '이미 옮긴 Mailwork·차곡과 모양이 같습니다', '설계 문제 3건을 지금 문제 카드 모양으로 읽습니다'], cons: ['PC 11,745px · 모바일 21,321px로 길어집니다', '첫 화면 이미지가 지금처럼 작습니다(543×285)', '검증 사례 3건과 설계 문제 3건이 같은 카드로 6개 이어져 구분이 약합니다'] },
+    { k: 'c', name: 'C안', title: '1분 요약 + 깊이 읽기', line: '첫 화면에서 문제 → 기준 → 결정 → 결과를 1분 안에 보고, 아래 8개 장(章)에서 옛 설명을 읽습니다. PC에서는 왼쪽 목차가 따라옵니다. 메인은 8개 프로젝트를 한 줄씩 나열합니다.', pros: ['1분 읽기와 깊이 읽기가 가장 분명히 나뉩니다', '메인 높이가 3,492px로 가장 짧습니다', '긴 사례도 목차로 바로 이동합니다'], cons: ['PC 13,061px로 가장 깁니다', '새 틀이라 다른 사례로 옮길 때 일이 가장 큽니다', '목록형 메인은 화면이 작아 첫인상이 약합니다'] },
+    { k: 'r', name: '추천안', title: '지금 틀 + 예전의 화면 비중과 깊이', rec: true, line: '지금 틀의 순서·규격·강조색을 지키면서, 첫 화면 이미지를 키우고 바로 아래에 요약 줄(문제 · 내가 정한 것 · 결과)을 둡니다. 대가 설명과 기획·PM 자료 8장, 질문 범위·청킹 설계는 펼쳐 두고, 겹치는 글은 접었습니다. 메인은 A안처럼 8개 화면 카드에 역할·결과 줄을 더했습니다.', pros: ['검토서의 유지할 것(대가)과 부족한 것(산출물)을 모두 채웁니다', '보이는 글 5,936자로 옛 페이지의 91%, 지금의 1.65배입니다', '부품 4개 추가로 다른 사례에도 그대로 씁니다'], cons: ['지금보다 PC 40%, 모바일 45% 깁니다', '접힌 글이 2,904자로 많아, 접힌 곳은 덜 읽힙니다', '이전 양식 사례 5개는 메인 카드에 역할·결과 줄이 아직 없습니다'] },
+  ];
+  const m = (k) => rows.find((r) => r.k === k);
+  document.getElementById('draft-cards').innerHTML = drafts.map((d) => `<article class="draft-card${d.rec ? ' rec' : ''}" id="draft-${d.k}">
+    <div class="draft-shots"><a href="${d.k}/wiki-chatbot/index.html"><img src="shots/${d.k}-wiki.webp" alt="${d.name} Wiki-ChatBot 첫 화면" loading="lazy"><span>Wiki-ChatBot 첫 화면</span></a><a href="${d.k}/index.html"><img src="shots/${d.k}-home.webp" alt="${d.name} 메인 첫 화면" loading="lazy"><span>메인 첫 화면</span></a></div>
+    <div class="draft-body"><h3>${d.name} · ${d.title}${d.rec ? ' <span class="tag keep">추천</span>' : ''}</h3><p>${d.line}</p>
+    <dl class="draft-metrics"><div><dt>보이는 글</dt><dd class="num">${f(m(d.k).vis)}자</dd></div><div><dt>이미지</dt><dd class="num">${m(d.k).img}장</dd></div><div><dt>PC 높이</dt><dd class="num">${f(m(d.k).h)}</dd></div><div><dt>모바일 높이</dt><dd class="num">${f(m(d.k).mh)}</dd></div></dl>
+    <div class="pros-cons"><div><b>좋은 점</b><ul>${d.pros.map((x) => `<li>${x}</li>`).join('')}</ul></div><div class="con"><b>약한 점</b><ul>${d.cons.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>
+    <div class="actions"><a class="button primary" href="${d.k}/wiki-chatbot/index.html">Wiki-ChatBot 보기 →</a><a class="button" href="${d.k}/index.html">메인 보기 →</a></div></div>
+  </article>`).join('');
+}
+</script>
+</body>
+</html>
