@@ -135,7 +135,7 @@ function summary(page, ctx) {
 
 export function renderCasePage(site, page, opts = {}) {
   const ctx = { root: opts.root ?? '../', mode: opts.mode ?? 'preview', missing: [] };
-  const nav = site.nav.map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
+  const nav = site.nav.filter((n) => !n.hidden).map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
   const toc = page.toc.map(([id, text]) => `<a href="#${esc(id)}">${esc(text)}</a>`).join('');
   const sections = page.sections.map((sec, i) => {
     const render = renderers[sec.type];

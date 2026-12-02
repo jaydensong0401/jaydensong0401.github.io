@@ -3,10 +3,28 @@
   "mark": "JS",
   "tagline": "PORTFOLIO",
   "nav": [
-    { "key": "builds", "text": "AI로 만든 서비스", "href": "" },
-    { "key": "work", "text": "업무 역량", "href": "" },
-    { "key": "screens", "text": "화면 모음", "href": "screens/" },
-    { "key": "contact", "text": "연락처", "href": "" }
+    {
+      "key": "builds",
+      "text": "AI로 만든 서비스",
+      "href": "index.html#work"
+    },
+    {
+      "key": "work",
+      "text": "업무 역량",
+      "href": "",
+      "hidden": true
+    },
+    {
+      "key": "screens",
+      "text": "화면 모음",
+      "href": "screens/"
+    },
+    {
+      "key": "contact",
+      "text": "연락처",
+      "href": "",
+      "hidden": true
+    }
   ],
   "footer": {
     "left": "© 2026 Jayden Song · 업데이트 {updated}",

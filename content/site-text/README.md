@@ -54,7 +54,7 @@
 | [01-home.md](01-home.md) | 메인 `/` | — | H | 시안 · 자기소개 질문 5 |
 | [02-wiki-chatbot.md](02-wiki-chatbot.md) | `/wiki-chatbot/` | 대표 1 | W | 시안 · 질문 4 |
 | [03-mailwork.md](03-mailwork.md) | `/mailwork/` | 대표 2 | M | 시안 · 질문 3 |
-| [04-chagog.md](04-chagog.md) | `/chagog/` | 대표 3 | C | 시안 (12-02 기록 반영) · 질문 6 |
+| [04-chagog.md](04-chagog.md) | `/chagog/` | 대표 3 | C | **확정 · 실제 페이지 생성 (12-02)** · 답이 오면 Q-C1~C3 줄 추가 |
 | [05-visitor-system.md](05-visitor-system.md) | `/visitor-system/` | 대표 4 (확인 필요) | V | 시안 (12-02 기록 반영) · 질문 5 |
 | [06-glgym.md](06-glgym.md) | `/glgym/` | 기타 | G | 시안 · 질문 2 |
 | [07-mj-dashboard.md](07-mj-dashboard.md) | `/mj-dashboard/` | 기타 | D | 시안 · 질문 3 |
