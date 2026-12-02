@@ -31,7 +31,7 @@
 
 /* Per-case accent. Brand colors from each case's current theme-color,
    except Wiki-ChatBot, which follows its logo (tan #d8b69b on charcoal #292c2c). */
-body[data-accent="mailwork"]  { --accent: #245f4b; --accent-soft: #e8eee6; --accent-strong: #174331; }
+body[data-accent="home"], body[data-accent="mailwork"]  { --accent: #245f4b; --accent-soft: #e8eee6; --accent-strong: #174331; }
 body[data-accent="wiki"]      { --accent: #8b5c36; --accent-soft: #f5ece5; --accent-strong: #6e492b; } /* logo tan #d8b69b, darkened to 5.2:1 */
 body[data-accent="visitor"]   { --accent: #2563eb; --accent-soft: #e8effd; --accent-strong: #1d4ec0; }
 body[data-accent="mj"]        { --accent: #2457eb; --accent-soft: #e8eefd; --accent-strong: #173db0; }
@@ -264,4 +264,35 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
 @media print {
   .header, .case-nav, .actions, .skip { display: none !important; }
   body { background: #fff; }
+}
+
+/* Home page (tools/site/build.mjs home) */
+.home-hero { padding: 72px 0 56px; }
+.home-hero h1 { font-size: var(--fs-h1, clamp(34px, 5vw, 46px)); line-height: 1.25; margin: 14px 0 18px; letter-spacing: -0.02em; }
+.home-hero h1 em { font-style: normal; color: var(--accent); }
+.home-hero .lead { max-width: 640px; }
+.home-facts { margin: 28px 0; }
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.home-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.home-card-media { display: block; aspect-ratio: 16 / 9; background: #f2f0e8; border-bottom: 1px solid var(--line); }
+.home-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.home-card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.home-card h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
+.home-card h3 img { width: 28px; height: 28px; object-fit: contain; }
+.home-card-line { color: var(--ink-2); }
+.home-card-meta { display: grid; gap: 6px; margin: 4px 0 8px; font-size: var(--fs-small); }
+.home-card-meta div { display: grid; grid-template-columns: 64px 1fr; gap: 10px; }
+.home-card-meta dt { color: var(--muted); }
+.home-card .actions { margin-top: auto; }
+.more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.more-item { border-top: 2px solid var(--ink); padding-top: 16px; }
+.more-item h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; margin-bottom: 6px; }
+.more-item h3 img { width: 22px; height: 22px; object-fit: contain; }
+.more-item p { color: var(--ink-2); font-size: var(--fs-small); margin-bottom: 10px; }
+.more-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: var(--fs-small); }
+.more-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.more-links small { color: var(--muted); font-size: var(--fs-min); }
+@media (max-width: 860px) {
+  .home-grid, .more-grid { grid-template-columns: 1fr; }
+  .home-hero { padding: 48px 0 40px; }
 }

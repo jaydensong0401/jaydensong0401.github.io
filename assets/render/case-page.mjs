@@ -151,6 +151,7 @@ export function renderCasePage(site, page, opts = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="tools/site/build.mjs">
 ${opts.noindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<title>${esc(page.meta.title)}</title>
 <meta name="description" content="${esc(page.meta.description)}">
 <meta name="theme-color" content="${esc(page.meta.themeColor)}">
