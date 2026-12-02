@@ -122,7 +122,7 @@ function summary(page, ctx) {
   const hero = s.hero.panel
     ? `<figure class="hero-media hero-panel"><b>${inline(s.hero.panel.title, ctx)}</b><ul>${s.hero.panel.items.map((x) => `<li>${inline(x, ctx)}</li>`).join('')}</ul></figure>`
     : s.hero.src
-    ? `<figure class="hero-media"><img src="${esc(url(s.hero.src, ctx))}" alt="${esc(s.hero.alt)}"></figure>`
+    ? `<figure class="hero-media${s.hero.cropTop ? ' crop-top' : ''}"><img src="${esc(url(s.hero.src, ctx))}" alt="${esc(s.hero.alt)}"></figure>`
     : `<figure class="hero-media"><div class="frame-ph">${inline(s.hero.placeholder, ctx)}</div></figure>`;
   const facts = s.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${inline(v, ctx)}</dd></div>`).join('');
   const list = (arr) => `<ul>${arr.map((x) => `<li>${inline(x, ctx)}</li>`).join('')}</ul>`;

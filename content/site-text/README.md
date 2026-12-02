@@ -53,7 +53,7 @@
 | [00-common.md](00-common.md) | 모든 페이지 공통 (헤더·메뉴·푸터·다른 사례 목록) | — | X | 시안 |
 | [01-home.md](01-home.md) | 메인 `/` | — | H | **실제 페이지 (12-02)**: H1-3 안 1·H1-4·H2 반영, 사례 카드는 공통 양식 사례만 + 그 외 |
 | [02-wiki-chatbot.md](02-wiki-chatbot.md) | `/wiki-chatbot/` | 대표 1 | W | **실제 페이지 (12-02)** · 질문 2 |
-| [03-mailwork.md](03-mailwork.md) | `/mailwork/` | 대표 2 | M | 시안 · 질문 3 |
+| [03-mailwork.md](03-mailwork.md) | `/mailwork/` | 대표 2 | M | **실제 페이지 (12-02)** · 질문 3 |
 | [04-chagog.md](04-chagog.md) | `/chagog/` | 대표 3 | C | **확정 · 실제 페이지 생성 (12-02)** · 답이 오면 Q-C1~C3 줄 추가 |
 | [05-visitor-system.md](05-visitor-system.md) | `/visitor-system/` | 대표 4 (확인 필요) | V | 시안 (12-02 기록 반영) · 질문 5 |
 | [06-glgym.md](06-glgym.md) | `/glgym/` | 기타 | G | 시안 · 질문 2 |
