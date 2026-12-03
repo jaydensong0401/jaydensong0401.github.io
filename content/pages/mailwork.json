@@ -4,6 +4,7 @@
   "accent": "mailwork",
   "navKey": "builds",
   "updated": "2026.12.02",
+  "legacy": "legacy/mailwork/",
   "sources": {
     "planning": [
       "content/planning/mailwork/README.md",

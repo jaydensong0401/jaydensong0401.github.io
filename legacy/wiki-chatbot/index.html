@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://jaydensong0401.github.io/wiki-chatbot/"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/><title>Wiki-ChatBot · 사내 질의응답·정책 정리 | Jayden Song</title><meta content="사내 임직원이 제네시스 전 차종의 혜택 오퍼링·프리빌리지·기프트 정책을 질문하고, 근거를 확인하며, 관련 정책을 정리하는 사내 전용 질의응답 및 정책 정리 시스템." name="description"/><meta content="website" property="og:type"/><meta content="Wiki-ChatBot · 사내 질의응답·정책 정리 | Jayden Song" property="og:title"/><meta content="사내 임직원이 제네시스 전 차종의 혜택 오퍼링·프리빌리지·기프트 정책을 질문하고, 근거를 확인하며, 관련 정책을 정리하는 사내 전용 질의응답 및 정책 정리 시스템." property="og:description"/><meta content="https://jaydensong0401.github.io/wiki-chatbot/" property="og:url"/><meta content="https://jaydensong0401.github.io/wiki-chatbot/assets/wiki-chat-answer.jpg" property="og:image"/><meta content="#3654db" name="theme-color"/><link href="../../assets/site.css" rel="stylesheet"/><script defer="" src="../../assets/site.js"></script><link href="../../assets/brand-system.css" rel="stylesheet"/><link href="../_files/wiki-chatbot/styles.css?v=20261109-2" rel="stylesheet"/><link href="../../assets/brands/wiki-chatbot/favicon.svg?v=20261109" rel="icon" type="image/svg+xml"/><link href="../../assets/brands/wiki-chatbot/apple-touch-icon.png?v=20261109" rel="apple-touch-icon"/><link rel="stylesheet" href="../../assets/explanations.css"></head>
+<body class="case-blue wiki-case" id="top">
+<div class="legacy-bar" style="position:relative;z-index:100;background:#202924;color:#fff;font:600 14px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;"><div style="max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center"><span>이전 양식 보관본 · Wiki-ChatBot · 2026.11.09 판</span><a href="../../wiki-chatbot/" style="color:#9ed9b5;text-decoration:underline;text-underline-offset:3px">새 양식으로 보기 →</a><a href="../" style="color:#fff;text-decoration:underline;text-underline-offset:3px">이전 양식 전체 목록</a></div></div><a class="skip" href="#main">본문 바로가기</a><header class="header"><div class="wrap header-inner"><a aria-label="전체 프로젝트로 이동" class="brand case-brand" href="../../"><img alt="Wiki-ChatBot" class="project-logo" src="../../assets/brands/wiki-chatbot/logo.svg"/><span>Wiki-ChatBot</span><small>PROJECT CASE STUDY</small></a><nav aria-label="주 메뉴" class="nav"><a href="../../">전체 프로젝트</a><a href="#work">작업 방식</a><a href="#answer">답변 구조</a><a href="#operations">운영 방식</a></nav></div><div aria-hidden="true" class="header-progress" id="reading-progress"></div></header>
+<main id="main">
+<div class="wrap breadcrumb"><a href="../../">포트폴리오</a> / Wiki-ChatBot</div>
+<section aria-labelledby="case-title" class="case-hero wiki-hero">
+<div class="wrap">
+<figure class="wiki-cover">
+<button aria-label="Wiki-ChatBot 실제 질의응답 원본 화면 확대" class="case-hero-image" data-enlarge="" type="button">
+<img alt="Wiki-ChatBot 실제 질의응답 원본 화면. 임직원의 질문에 대한 표 형태 답변과 질문 범위 설정, 대화 목록을 보여줍니다." decoding="async" fetchpriority="high" height="1000" src="../../wiki-chatbot/assets/wiki-chat-answer.jpg" width="1440"/>
+</button>
+<figcaption class="caption"><span>실제 서비스 원본 화면 · 표 형태의 질의응답</span><span>2026.10.21 캡처 · 클릭하여 확대</span></figcaption>
+</figure>
+<div class="wiki-intro">
+<div><span class="label blue">WIKI-CHATBOT · 사내 질의응답·정책 정리</span><h1 id="case-title">사내의 질문을,<br/><em>근거 있는 정책 지식으로.</em></h1></div>
+<div class="wiki-summary">
+<p>사내 임직원이 <strong>제네시스 전 차종의 혜택 오퍼링·프리빌리지·기프트 정책</strong>을 질문하고, 관련 정책과 근거를 확인·정리하는 사내 전용 시스템입니다.</p>
+<p>반복되는 문의는 조건에 맞는 답변으로, 새로 정리한 정책은 검토와 승인으로 연결했습니다. 질문에 답하는 경험과 정책을 관리하는 경험을 하나의 흐름으로 설계했습니다.</p>
+<div class="actions"><a class="button primary" href="#work">작업 방식 살펴보기 ↓</a><a class="button" href="#chunking">엑셀 청킹 설계</a><a class="button" href="#policy-add">내부 정책 추가 방법</a></div>
+</div>
+</div>
+<dl class="case-meta">
+<div><dt>USER</dt><dd>사내 임직원 · 정책 검토 관리자</dd></div>
+<div><dt>SCOPE</dt><dd>제네시스 전 차종 · 멤버십 정책</dd></div>
+<div><dt>FOCUS</dt><dd>질의응답 · 근거 확인 · 정책 정리</dd></div>
+<div><dt>TECH</dt><dd>FastAPI · Next.js · SQLite · Ollama</dd></div>
+</dl>
+<div class="two-col wiki-problem">
+<article class="insight"><h2>흩어진 정책을 찾아야 하는 임직원</h2><p>혜택 오퍼링, 프리빌리지, 기프트마다 확인할 자료가 다르고 차종·연식·기준일에 따라 안내가 달라집니다. 질문과 관련 자료를 함께 살펴볼 수 있는 업무 창구가 필요했습니다.</p></article>
+<article class="insight"><h2>정리한 정책을 관리해야 하는 담당자</h2><p>문의에 답하는 데서 끝나지 않고 새 자료와 변경 내용을 정리해야 합니다. 작성 중인 정책과 현재 답변에 쓰는 정책을 구분하고, 검토 이력을 남기도록 구성했습니다.</p></article>
+</div>
+</div>
+</section>
+<!-- portfolio:reasoning:start -->
+<section class="reasoning-section" id="problem-solving"><div class="ex-wrap"><header class="ex-section-head"><div><span class="ex-kicker">PROBLEM · DECISION · EVIDENCE</span><h2>문제를 정의하고,<br>해결의 기준을 정한 과정.</h2></div><a class="ex-link" href="../../interview/wiki-chatbot/">이 프로젝트 면접 설명 노트 ↗</a></header><div class="ex-problems"><article class="ex-problem"><div class="ex-problem-top"><span>문제 1</span><h3>찾은 문장이 어떤 정책의 조건인지 잃지 않도록</h3></div><div class="ex-story"><h4>문제와 원인</h4><p>사내 임직원이 정책을 질문할 때는 문장 하나를 찾는 것보다 어떤 차종·연식·기간·서비스에 속한 내용인지 확인하는 일이 중요합니다. 혜택, 조건, 옵션, 바우처, 회차와 일정이 떨어져 있으면 제목이 비슷한 다른 항목이 섞이거나 적용에 필요한 조건이 답변에서 빠질 수 있습니다.</p><p>엑셀의 긴 내용을 글자 수만으로 자르면 값은 남아도 필드명과 상위 항목의 관계를 잃기 쉽습니다. 이름이 같은 항목을 하나로 합치거나 상위 문서의 복사된 과거 내용을 현재 정책으로 사용해도 정리된 답변의 신뢰가 떨어집니다.</p></div><div class="ex-story"><h4>선택한 해결과 이유</h4><p>원장 전처리에서는 고유 ID를 가진 업무 레코드와 관계를 먼저 정리하고 값을 ‘필드명: 값’으로 표현합니다. 긴 필드는 1,200자 단위로 나누며 필드명을 반복하고, 약 1,700자를 기준으로 필드를 묶을 때 공통 문맥과 확인사항을 함께 보존합니다. 출처·부모 ID·차종·연식·기간·상태와 변경 해시도 관리합니다.</p><p>검색에 쓰는 단위가 작아져도 ‘이 조건은 무엇에 속하는가’를 되짚을 수 있도록 하는 선택입니다. 단순히 더 많은 조각을 만드는 것이 아니라 업무 레코드의 식별과 관계를 유지하는 전처리 기준을 설명할 수 있습니다.</p></div><div class="ex-story"><h4>감수한 점</h4><p>관계와 메타데이터를 보존하면 전처리 규칙과 변경 영향 관리가 복잡해집니다. 연결이 모호한 항목을 임의로 합치지 않고 확인 대상으로 남겨야 합니다. 또한 1,200·1,700은 문자 수의 분할·묶음 기준이지 최종 청크의 엄격한 최대 길이나 토큰 수가 아닙니다.</p></div><div class="ex-evidence"><h4>확인한 근거</h4><p>현재 포트폴리오의 엑셀 청킹 설명과 원장 처리 구조에서 ID·필드명·관계·메타데이터 보존을 확인할 수 있습니다. 이 전처리 설명을 현재 답변 검색이 생성된 청크 파일의 벡터 검색으로 동작한다는 뜻으로 사용하지 않습니다.</p><h4>다음 확인</h4><p>같은 이름의 다른 정책, 상위 항목을 공유하는 옵션, 긴 조건문, 관계가 모호한 원장을 가상 사례로 만들어 출처와 적용 조건을 되짚을 수 있는지 확인할 필요가 있습니다. 전처리 결과의 구조적 완전성과 답변 품질은 각각 평가해야 합니다.</p></div></article><article class="ex-problem"><div class="ex-problem-top"><span>문제 2</span><h3>관련 있어 보이는 자료와, 지금 적용할 수 있는 자료를 구분</h3></div><div class="ex-story"><h4>문제와 원인</h4><p>같은 질문도 대상 차종·연식·기준일에 따라 답이 달라질 수 있습니다. 질문과 단어가 비슷한 자료를 찾았다는 이유만으로 답하면 다른 대상의 조건이나 아직 시행되지 않은 정책을 현재 기준처럼 안내할 위험이 있습니다.</p><p>문서의 관련도, 검토 상태, 적용 기간, 수정 버전을 서로 다른 기준으로 처리하면 답변에 쓸 자료를 고르는 단계에서 불일치가 생깁니다. 현재 자료가 없다고 과거 버전을 자동으로 가져오거나, 저장한 과거 답변의 근거를 새 버전으로 바꿔도 당시 판단을 설명하기 어려워집니다.</p></div><div class="ex-story"><h4>선택한 해결과 이유</h4><p>현재 원장 답변 경로는 DB의 적용 가능한 수정본을 기준으로 코드·식별자 일치, 어휘/BM25, 차종·연식·기간 조건과 관련 자료 연결을 사용합니다. 모호하거나 충돌하는 질문 범위는 확인하고, 답변과 저장한 응답에는 당시 근거의 버전과 상태를 연결합니다. 만료된 자료를 과거 버전으로 자동 대체하지 않습니다.</p><p>관련도 순위보다 먼저 ‘이 질문에 사용해도 되는 자료인가’를 관리하면 내용 생성과 정책 적용의 책임을 구분할 수 있습니다. 답변 이후에도 어느 시점의 어떤 근거를 사용했는지 확인할 기준이 남습니다.</p></div><div class="ex-story"><h4>감수한 점</h4><p>조건을 엄격히 적용하면 답변 후보가 줄고 추가 확인이 필요할 수 있습니다. 어휘·코드 중심 검색은 출처와 상태를 관리하기 쉽지만 새로운 표현이나 별칭을 놓칠 수 있습니다. 별도의 벡터 검색 구성요소가 존재한다는 사실과 이 사례의 현재 원장 검색 경로는 구분합니다.</p></div><div class="ex-evidence"><h4>확인한 근거</h4><p>질문 범위 화면, 답변의 출처·수정 버전 표시, 저장 답변의 근거 보존과 수정본 기준의 원장 검색 코드를 함께 근거로 삼을 수 있습니다. 기존 미검토 원본은 상태를 안내하며 사용될 수 있어 ‘모든 답변은 승인 자료만 사용한다’고 설명하지 않습니다.</p><h4>다음 확인</h4><p>미래 시행·기간 만료·불명확한 연식·차종 충돌·동일 이름의 다른 정책·유사 표현 질문을 독립 문항으로 만들고, 답변 문장보다 먼저 선택한 근거가 적격했는지를 평가해야 합니다. 정답을 내지 않고 추가 확인해야 하는 사례도 평가 대상입니다.</p></div></article><article class="ex-problem"><div class="ex-problem-top"><span>문제 3</span><h3>정책을 작성한 사실과, 답변에 반영해도 되는 시점을 분리</h3></div><div class="ex-story"><h4>문제와 원인</h4><p>새 정책이나 수정안이 생길 때 작성한 내용이 곧바로 현재 답변의 근거가 되면 검토되지 않은 조건이나 미래 시행 내용을 사용자에게 안내할 수 있습니다. 누가 입력하고 누가 확인하며 언제부터 사용하는지를 서비스 안에서 구분하는 것이 세 번째 문제였습니다.</p><p>원본 자료, 작성 중인 변경, 현재 답변 적용본과 과거 이력이 한 상태로 취급되면 초안을 보여 주거나 기존 정책을 조용히 덮어쓸 수 있습니다. 승인만 확인하고 시행일을 보지 않거나, 날짜를 모르는 상태를 확정값처럼 처리해도 같은 문제가 생깁니다.</p></div><div class="ex-story"><h4>선택한 해결과 이유</h4><p>정책 추가에서 제목·내용·적용 차종·연식·기간을 입력하고 임시 저장과 정보 등록을 구분합니다. 등록한 신규·수정 자료는 관리자 검토 대상으로 보내며, 관리자가 내용·대상·기간을 확인한 뒤 승인하거나 수정을 요청합니다. 승인과 적용일을 함께 확인하고 원본·현재 적용본·변경 이력을 구분합니다. 날짜가 불명확하면 확인 전 승인·답변 반영을 막습니다.</p><p>작성과 검토, 시행의 책임을 나누면 입력 편의와 답변의 신뢰 기준을 함께 다룰 수 있습니다. 기존 대화는 당시 답변과 근거를 보존하므로 새 정책 반영과 과거 답변의 설명 가능성도 분리됩니다.</p></div><div class="ex-story"><h4>감수한 점</h4><p>검토 단계는 즉시 반영보다 느리며 담당자의 운영 부담이 생깁니다. 파일 가져오기와 본문 전체 교체처럼 편리한 입력 방식에는 적용 범위 누락 위험도 있어 등록 전 확인이 필요합니다. 이 책임 분리는 확인된 구현 기준이며 모든 운영 실수나 승인 오류가 해결됐다는 뜻은 아닙니다.</p></div><div class="ex-evidence"><h4>확인한 근거</h4><p>정책 추가 패널과 정책 관리 화면에서 임시 저장·정보 등록·관리자 승인·수정 요청 흐름을 확인할 수 있습니다. 정책 추가 화면은 선택적으로 UTF-8 MD/TXT 본문을 가져오는 기능이며 엑셀 직접 업로드나 자동 정책 승인으로 설명하지 않습니다.</p><h4>다음 확인</h4><p>동시 수정, 중복 승인, 미래 시행일 도달, 날짜 미확정, 수정 요청 후 재등록, 과거 저장 답변 열람을 하나의 운영 시나리오로 검증해야 합니다. 검토 리드타임과 정책 정정 빈도는 실제 운영 기록이 있어야 측정할 수 있습니다.</p></div></article></div><p class="ex-reading-note">프로젝트의 동작·설계 근거와 실제 사용 효과는 구분해 설명합니다.</p></div></section>
+<!-- portfolio:reasoning:end -->
+<section aria-labelledby="work-title" class="section" id="work">
+<div class="wrap">
+<div class="section-heading"><div class="micro">01 / 작업 방식</div><div><h2 id="work-title">임직원의 질문에서 출발해,<br/>확인할 정책의 범위를 정합니다.</h2><p>혜택 오퍼링·프리빌리지·기프트에 대한 문의를 차종·연식·기준일과 연결하고, 그 조건에 맞는 자료를 찾는 순서로 구성했습니다.</p></div></div>
+<div class="flow">
+<article class="flow-item"><span>01</span><h3>업무 질문</h3><p>궁금한 혜택이나 정책을 질문합니다.</p></article>
+<article class="flow-item"><span>02</span><h3>질문 범위 확인</h3><p>차종·연식·기준일을 정합니다.</p></article>
+<article class="flow-item"><span>03</span><h3>관련 정책 검색</h3><p>원장과 연결 자료를 함께 찾습니다.</p></article>
+<article class="flow-item"><span>04</span><h3>답변·근거 확인</h3><p>정책 내용과 출처를 확인합니다.</p></article>
+<article class="flow-item"><span>05</span><h3>저장·정책 정리</h3><p>답변을 저장하고 정책을 제안합니다.</p></article>
+</div>
+<div class="wiki-screen-grid">
+<figure><button aria-label="실제 질문 범위 설정 원본 화면 확대" class="image-frame" data-enlarge="" type="button"><img alt="Wiki-ChatBot 실제 질문 범위 설정 화면. 차종 목록과 연식 선택, 기준일 달력을 보여줍니다." decoding="async" height="1000" loading="lazy" src="../../wiki-chatbot/assets/wiki-search-scope.jpg" width="1440"/></button><figcaption class="caption">질문 범위 설정 · 실제 서비스 원본 화면</figcaption></figure>
+<div class="wiki-screen-copy"><span class="label blue">질문의 맥락을 먼저 확인</span><h3>같은 정책도<br/>질문의 조건에 따라 달라집니다.</h3><p>대상 차종과 연식, 확인하려는 날짜를 질문의 범위로 받습니다. 조건이 모호하거나 서로 충돌하면 확인 질문으로 범위를 좁힙니다.</p><p>한 번의 답변에 여러 정책을 섞기보다, 어떤 업무 질문에 어떤 자료가 필요한지 먼저 정하는 방식입니다.</p></div>
+</div>
+<div aria-labelledby="chunking-title" class="wiki-subsection" id="chunking">
+<div class="wiki-subheading"><span class="label blue">EXCEL → KNOWLEDGE LEDGER → CHUNKS</span><h3 id="chunking-title">엑셀의 업무 맥락을 유지하는 청킹</h3><p>엑셀의 혜택명·적용 차종·기간·예외 조건이 함께 검색될 수 있도록, 고유 ID가 있는 업무 레코드를 기본 단위로 삼았습니다. 여기서 청킹은 긴 데이터를 검색에 사용할 작은 단위로 나누는 전처리입니다.</p></div>
+<div aria-label="엑셀 데이터에서 검색 자료를 만드는 전처리 흐름" class="wiki-chunk-map">
+<div><span>01 / 원본</span><strong>엑셀 데이터</strong><p>혜택·조건·옵션·회차·일정과 원본 위치</p></div>
+<div><span>02 / 정리</span><strong>업무 레코드·지식 원장</strong><p>고유 ID·필드·적용 조건·관련 항목 연결</p></div>
+<div><span>03 / 전처리 결과</span><strong>청크 + 부모 문서</strong><p>검색할 작은 단위와 상세 맥락을 함께 보존</p></div>
+</div>
+<div class="wiki-chunk-rules">
+<article><span class="micro">RECORD</span><h4>업무 항목과 고유 ID로 구분</h4><p>이름이 같아도 차종·연식·조건이나 고유번호가 다르면 별도 항목으로 유지합니다. 서비스–옵션–바우처–회차–일정의 관계는 ID와 코드로 연결합니다.</p><p class="wiki-reason"><strong>이유</strong>서로 다른 혜택의 조건이 한 검색 단위에 섞이는 것을 줄이기 위해서입니다.</p></article>
+<article><span class="micro">FIELD · 1,200자</span><h4>긴 필드를 나누고 필드명 반복</h4><p>각 필드를 ‘필드명: 값’으로 만듭니다. 긴 값은 1,200자씩 나누되 모든 조각에 필드명을 다시 붙여 어떤 내용인지 알 수 있게 합니다.</p><p class="wiki-reason"><strong>이유</strong>분할된 본문만 찾더라도 ‘적용 조건’인지 ‘제공 내용’인지 문맥을 잃지 않도록 했습니다.</p></article>
+<article><span class="micro">GROUP · 약 1,700자</span><h4>필드 단위로 묶고 공통 문맥 부착</h4><p>필드 조각을 약 1,700자 기준으로 묶은 뒤 레코드의 공통 문맥과 확인사항을 붙입니다. 두 수치는 문자 수 기준이며, 최종 청크 길이는 공통 문맥을 더하면 1,700자를 넘을 수 있습니다.</p><p class="wiki-reason"><strong>이유</strong>긴 레코드를 작은 검색 단위로 나누면서 필드의 의미와 공통 조건을 함께 남기기 위한 기준입니다.</p></article>
+<article><span class="micro">CONTEXT · TRACE</span><h4>출처·관계·변경 이력 보존</h4><p>각 청크에 원본 위치, 레코드·부모 ID, 차종·연식·기간·검토 상태와 관련 ID를 유지합니다. 상위 서비스가 하나인 종속 항목은 부모와 연결하고, 내용·연결 문맥의 해시로 변경 영향을 추적합니다.</p><p class="wiki-reason"><strong>이유</strong>검색한 조각에서 원문과 관련 조건으로 돌아가고, 공통 조건 변경 시 함께 갱신할 자료를 찾기 위해서입니다.</p></article>
+</div>
+<div class="callout"><strong>전처리 설계와 현재 답변 검색의 연결</strong>위 청킹은 엑셀 기반 원장을 검색 자료로 정리하는 전처리입니다. 현재 서비스는 DB에서 적용 가능한 수정본을 고른 뒤 코드 일치·BM25·조건 필터·관계 자료 연결로 검색합니다. 생성한 청크 파일을 그대로 벡터 검색하는 구조로 소개하지 않습니다.</div>
+<p class="source-note">구현 근거: 원장 갱신 도구의 청크 생성 규칙, 원장 DB 수입 로직, 현재 검색 서비스와 ARCHITECTURE 문서. 1,200자·약 1,700자는 현재 전처리의 설정 기준이며, 모든 업무에 대한 최적값을 검증한 수치는 아닙니다.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="answer-title" class="section" id="answer">
+<div class="wrap">
+<div class="section-heading"><div class="micro">02 / 답변 구조</div><div><h2 id="answer-title">정책 내용과 적용 조건,<br/>확인할 근거를 함께 보여줍니다.</h2><p>임직원이 답변을 업무에 활용할 수 있도록 질문의 범위, 관련 정책, 출처와 당시 버전을 연결했습니다.</p></div></div>
+<div class="decision"><span class="num">01</span><div><h3>혜택과 정책을 읽기 쉽게 정리</h3><p>질문에 맞는 혜택 오퍼링·프리빌리지·기프트 정보를 정리합니다. 항목을 비교하거나 여러 내용을 안내할 때는 표 형태로 보여줍니다.</p></div><div class="result"><strong>답변의 역할</strong>자료를 찾은 뒤 다시 정리해야 하는 내용을 임직원의 질문 맥락에 맞춰 제시합니다.</div></div>
+<div class="decision"><span class="num">02</span><div><h3>차종·연식·기간을 답변과 연결</h3><p>조건이 명확한 정책 판단은 규칙으로 처리하고, 일반 질문은 해당 조건에 맞는 자료를 연결해 로컬 LLM의 답변을 구성합니다.</p></div><div class="result"><strong>검색 기준</strong>코드 일치·BM25·조건 필터·관계 자료 연결을 사용합니다. 질문 범위와 적용 기간을 함께 확인합니다.</div></div>
+<div class="decision"><span class="num">03</span><div><h3>출처의 상태와 버전 확인</h3><p>어떤 자료를 근거로 답했는지, 당시 수정 버전과 검토 상태가 무엇인지 함께 보여줍니다. 자료가 미검토 원본이면 그 상태도 표시합니다.</p></div><div class="result"><strong>임직원의 확인</strong>정리된 답변에서 근거 자료로 이어져, 정책의 내용과 적용 시점을 다시 확인할 수 있습니다.</div></div>
+<div class="decision"><span class="num">04</span><div><h3>저장한 답변에 당시 근거 보존</h3><p>대화와 저장한 답변에는 응답 당시의 내용과 출처를 함께 남깁니다. 이후 정책이 바뀌어도 기존 답변의 근거를 확인할 수 있습니다.</p></div><div class="result"><strong>지식의 축적</strong>개인의 대화·저장 답변과 공통 정책의 변경 이력을 구분해 관리합니다.</div></div>
+<div class="callout"><strong>질의응답과 정책 정리를 하나의 경험으로</strong>임직원은 질문하고 근거를 확인한 뒤 답변을 저장합니다. 추가하거나 수정할 정책은 별도로 제안하고, 관리자의 검토를 거쳐 공통 자료에 반영합니다.</div>
+</div>
+</section>
+<section aria-labelledby="operations-title" class="section" id="operations">
+<div class="wrap">
+<div class="section-heading"><div class="micro">03 / 운영 방식</div><div><h2 id="operations-title">정책은 함께 정리하고,<br/>변경은 검토한 뒤 반영합니다.</h2><p>자료를 작성하는 단계와 현재 질의응답에 사용하는 단계를 나눴습니다. 임직원의 정책 제안은 관리자 검토·승인과 적용일 확인으로 이어집니다.</p></div></div>
+<div class="flow">
+<article class="flow-item"><span>01</span><h3>정책 작성·제안</h3><p>내용과 적용 조건을 정리합니다.</p></article>
+<article class="flow-item"><span>02</span><h3>검토 요청</h3><p>자료를 등록해 승인 대기로 보냅니다.</p></article>
+<article class="flow-item"><span>03</span><h3>관리자 검토</h3><p>근거·범위를 확인하고 승인하거나 수정을 요청합니다.</p></article>
+<article class="flow-item"><span>04</span><h3>적용일 확인</h3><p>승인 상태와 적용 기간을 확인합니다.</p></article>
+<article class="flow-item"><span>05</span><h3>이후 답변 반영</h3><p>적용 시점에 맞춰 검색 근거로 사용합니다.</p></article>
+</div>
+<div aria-labelledby="policy-add-title" class="wiki-subsection" id="policy-add">
+<div class="wiki-subheading"><span class="label blue">정책 추가 · 실제 사용 순서</span><h3 id="policy-add-title">내부 정책을 추가하는 방법</h3><p>상단의 ‘정책 추가’에서 내용을 작성하고, 검토 요청과 관리자 승인을 거쳐 답변 근거로 반영합니다.</p></div>
+<div class="wiki-screen-grid wiki-policy-guide">
+<figure><button aria-label="내부 정책 추가 입력 화면 확대" class="image-frame" data-enlarge="" type="button"><img alt="Wiki-ChatBot 정책 추가 패널. 제목·내용·적용 차종·연식·시행일·종료일 입력과 수정한 파일에서 내용 가져오기 기능." decoding="async" height="1000" loading="lazy" src="../../wiki-chatbot/assets/wiki-policy-add.jpg" width="1440"/></button><figcaption class="caption">정책 추가 · 실제 서비스 원본 화면</figcaption></figure>
+<ol class="wiki-policy-steps">
+<li><strong>‘정책 추가’ 열기</strong><p>로그인 후 상단 버튼을 누르면 오른쪽 작성 패널이 열립니다.</p></li>
+<li><strong>제목·내용과 적용 조건 작성</strong><p>적용 차종·연식·시행일·종료일을 지정하고, 근거와 예외 조건은 내용에 함께 적습니다. 차종과 연식을 비워 두면 전체 범위로 취급하므로 대상이 맞는지 확인합니다.</p></li>
+<li><strong>필요하면 파일에서 내용 가져오기</strong><p>UTF-8 형식의 .md·.txt 파일을 선택해 본문을 채울 수 있습니다. 파일은 200KB 이하, 본문은 50,000자 이하입니다.</p></li>
+<li><strong>‘임시 저장’으로 작성본 보관</strong><p>작성 중인 자료는 임시 저장 상태이며 답변에는 반영되지 않습니다.</p></li>
+<li><strong>‘정보 등록하기’로 검토 요청</strong><p>등록하면 승인 대기 상태로 전환됩니다. 기존 정책의 수정본도 승인 전에는 현재 적용본을 바꾸지 않습니다.</p></li>
+<li><strong>관리자가 검토하고 승인</strong><p>‘정책 관리’에서 내용·범위·기간을 확인합니다. ‘승인하고 반영’ 후 ‘관리자 승인 확정’으로 승인하거나 ‘수정 요청’을 보냅니다.</p></li>
+<li><strong>적용일에 맞춰 새 답변에 반영</strong><p>미래 시행일의 정책은 해당 날짜부터 사용합니다. 기존 대화와 저장 답변의 당시 내용·근거는 유지합니다.</p></li>
+</ol>
+</div>
+<div class="callout"><strong>엑셀 원장 갱신과 정책 파일 가져오기는 별도 경로입니다.</strong>엑셀은 앞의 원장 정리·갱신 절차로 처리합니다. 정책 추가 화면의 파일 선택은 .md·.txt 내용을 입력하는 기능이며 자동 등록·승인을 실행하지 않습니다. 적용 날짜가 ‘알 수 없음’이면 저장·등록은 가능하지만, 날짜를 확인하기 전에는 승인·답변 반영이 차단됩니다.</div>
+</div>
+<div class="wiki-screen-grid">
+<figure><button aria-label="실제 정책 검토·승인 원본 화면 확대" class="image-frame" data-enlarge="" type="button"><img alt="Wiki-ChatBot 실제 정책 검토 화면. 내용·작성자·버전·승인 대기 상태와 적용 범위를 확인하고 승인 또는 수정 요청을 처리합니다." decoding="async" height="1000" loading="lazy" src="../../wiki-chatbot/assets/wiki-policy-review.jpg" width="1440"/></button><figcaption class="caption">정책 검토·승인 · 실제 서비스 원본 화면</figcaption></figure>
+<div class="wiki-screen-copy"><span class="label blue">작성과 답변 반영을 구분</span><h3>무엇이 바뀌었고,<br/>언제부터 쓰는지 관리합니다.</h3><p>신규·수정 정책은 승인 전에 답변에 반영하지 않습니다. 승인됐더라도 시작일이 미래라면 해당 시점부터 사용합니다.</p><p>기존에 가져온 미검토 원본은 상태를 표시하며 사용될 수 있습니다. 원본·현재 적용본·변경 이력을 구분해 검토할 수 있도록 구성했습니다.</p><p>개인 대화와 저장한 답변은 사용자별로 관리하고, 공통 정책의 승인과 변경 관리는 관리자 권한으로 나눴습니다.</p></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="scope-title" class="section" id="scope">
+<div class="wrap">
+<div class="section-heading"><div class="micro">04 / 검증과 다음 과제</div><div><h2 id="scope-title">업무 질문의 품질과<br/>정책 운영의 신뢰를 함께 확인합니다.</h2><p>구현·문서로 확인한 범위와 실제 임직원 사용을 통해 더 검증할 항목을 구분했습니다.</p></div></div>
+<div class="scope-grid">
+<article class="scope"><span class="label blue">구현·문서 확인</span><h3>현재 소개하는 범위</h3><ul><li>차종·연식·기준일을 연결한 사내 정책 질의응답</li><li>관련 자료·검토 상태·수정 버전의 근거 표시</li><li>대화와 저장한 답변의 당시 근거 보존</li><li>정책 제안·검토·승인·적용일·변경 이력 관리</li></ul></article>
+<article class="scope"><span class="label blue">후속 검증</span><h3>더 확인할 내용</h3><ul><li>혜택 오퍼링·프리빌리지·기프트별 실제 질문의 답변 품질</li><li>차종·연식·기간별 자료 누락과 잘못된 근거 선택</li><li>임직원의 추가 확인·정정 빈도와 업무 해결 시간</li><li>인증·백업·복구 및 회사 운영 환경의 배포 검증</li></ul></article>
+</div>
+<p class="source-note">서비스 화면 4장은 2026.10.21 촬영한 마스킹 전 원본 캡처입니다. 이번 개편에서 새로 촬영한 화면은 아닙니다. 기능 설명은 프로젝트 소스와 README·ARCHITECTURE·STATUS를 대조해 정리했으며, 화면 속 정책 내용은 촬영 당시의 상태입니다. 실사용 정확도·시간 절감률이나 전사 도입 완료를 주장하지 않습니다.</p>
+<details id="gallery"><summary>기존 기획·PM 소개 자료 8장 · 2026.10.26 참고 기록</summary>
+<p class="wiki-archive-note">아래는 예시 데이터로 재구성한 과거 설명 자료입니다. 현재 서비스의 대상과 범위는 본문의 사내 질의응답·정책 정리 설명을 기준으로 확인해 주세요.</p>
+<div class="slides">
+<button aria-label="기존 기획 소개 자료 1 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 1 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_01.png"/></button>
+<button aria-label="기존 기획 소개 자료 2 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 2 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_02.png"/></button>
+<button aria-label="기존 기획 소개 자료 3 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 3 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_03.png"/></button>
+<button aria-label="기존 기획 소개 자료 4 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 4 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_04.png"/></button>
+<button aria-label="기존 기획 소개 자료 5 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 5 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_05.png"/></button>
+<button aria-label="기존 기획 소개 자료 6 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 6 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_06.png"/></button>
+<button aria-label="기존 기획 소개 자료 7 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 7 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_07.png"/></button>
+<button aria-label="기존 기획 소개 자료 8 / 8 확대" class="slide" data-enlarge="" type="button"><img alt="기존 기획 소개 자료 8 / 8 · 예시 데이터, 2026.10.26 기록" loading="lazy" src="../../assets/pm-case-study_08.png"/></button>
+</div>
+<p class="wiki-archive-note">자료 속 검증 수치와 날짜는 당시 기록이며, 이번 개편에서 새로 수행한 실사용 평가 결과가 아닙니다.</p>
+</details>
+</div>
+</section>
+<section class="all-cases wrap" id="all-project-cases"><h2>다른 프로젝트도 살펴보세요.</h2><div><a class="case-chip" href="../mailwork/">Mailwork</a><a class="case-chip" href="../visitor-system/">방문자 출입 관리</a><a class="case-chip" href="../mj-dashboard/">MJ Dashboard</a><a class="case-chip" href="../glgym/">GLGYM</a><a class="case-chip" href="../what-the-hatch/">What the Hatch?!</a><a class="case-chip" href="../last-track/">LAST TRACK : PROTOCOL</a></div></section></main><section class="closing"><div class="wrap closing-inner"><div><div class="micro" style="color:#d1e0d5;margin-bottom:8px">PLAN · BUILD · VALIDATE</div><h2>업무를 이해하고, 쓸 수 있는 서비스로.</h2><p>서비스 기획 · 업무 자동화 · AI 프로토타입</p></div><a class="button" href="../../#work">프로젝트 둘러보기 ↗</a></div></section><footer class="wrap footer"><span>© 2026 Jayden Song · 프로젝트 공개 포트폴리오</span><span>서비스 원본 화면 · 설명 보강 2026.11.09</span></footer>
+<dialog aria-labelledby="image-dialog-title" id="image-dialog"><div class="dialog-head"><strong id="image-dialog-title">화면 보기</strong><button id="close-image" type="button">닫기 ✕</button></div><img alt="" id="enlarged-image"/></dialog></body></html>

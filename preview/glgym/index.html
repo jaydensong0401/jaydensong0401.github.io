@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="tools/site/build.mjs">
+<meta name="robots" content="noindex,nofollow">
+<title>GLGYM · 수업 예약부터 운영 기준까지 | Jayden Song</title>
+<meta name="description" content="회원의 주간 예약·대기·수업 시간 변경을 관리자의 회원권·시간표·승인 업무와 같은 기준으로 연결한 체육관 수업 예약 서비스 사례.">
+<meta name="theme-color" content="#2b57a6">
+<meta property="og:title" content="GLGYM · 수업 예약부터 운영 기준까지 | Jayden Song">
+<meta property="og:description" content="회원의 주간 예약·대기·수업 시간 변경을 관리자의 회원권·시간표·승인 업무와 같은 기준으로 연결한 체육관 수업 예약 서비스 사례.">
+<meta property="og:image" content="https://jaydensong0401.github.io/assets/glgym/thumb.webp">
+<link rel="icon" href="../../assets/brands/glgym/favicon.png">
+<link rel="stylesheet" href="../../assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="../../assets/common.css">
+<link rel="stylesheet" href="../preview.css">
+</head>
+<body data-accent="glgym">
+<a class="skip" href="#main">본문으로 이동</a>
+<div class="preview-bar"><div class="wrap">
+  <span><b>시범 페이지</b> · GLGYM</span>
+  <span><span class="ph">노란 표시</span>는 아직 답이 필요한 내용입니다. 번호는 content/site-text/QUESTIONS.md의 질문입니다.</span>
+  <a href="../design-spec/">디자인 규격 보기 →</a>
+</div></div>
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="../../"><span class="brand-mark">JS</span>Jayden Song<small>PORTFOLIO</small></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="../../index.html#work" aria-current="page">AI로 만든 서비스</a><a href="../../work/">업무 역량</a><a href="../../screens/">화면 모음</a><a href="../../work/#contact">연락처</a></nav>
+</div></header>
+<nav class="case-nav" aria-label="사례 안 이동"><div class="wrap">
+  <span class="crumbs"><a href="../../">포트폴리오</a> / GLGYM</span>
+  <span class="toc"><a href="#decisions">결정</a><a href="#problems">문제와 해결</a><a href="#screens">화면</a><a href="#results">결과</a></span>
+  <a class="case-alt" href="../../legacy/glgym/">이전 양식 보기</a>
+</div></nav>
+<main id="main">
+<section class="wrap case-hero" aria-labelledby="title">
+  <div class="case-hero-grid">
+    <div>
+      <div class="source-brand"><img src="../../assets/brands/glgym/logo.jpg" alt="GLGYM 로고"><small>1인 Builder Project · 개인 사용</small></div>
+      <span class="label">서비스 기획 · 수업 예약 · 회원 운영</span>
+      <h1 id="title">수업 예약부터,<br><em>운영 기준까지.</em></h1>
+      <p class="lead">회원의 주간 예약·대기·수업 시간 변경을, 관리자의 회원권·시간표·승인 업무와 같은 기준으로 연결한 체육관 수업 예약 서비스입니다.</p>
+      <div class="actions"><a class="button primary" href="#decisions">예약 규칙 보기 ↓</a><a class="button" href="#screens">화면 보기 ↓</a></div>
+    </div>
+    <figure class="hero-media"><img src="../../assets/glgym/thumb.webp" alt="GLGYM 대표 비주얼. 모바일 회원 시간표와 고정 수업 시간 변경 요청 화면 (가상 데이터)"></figure>
+  </div>
+  <dl class="case-meta"><div><dt>구분</dt><dd>1인 Builder Project · 개인 사용</dd></div><div><dt>형태</dt><dd>모바일 웹 · PWA (웹 푸시)</dd></div><div><dt>기술</dt><dd>Next.js · TypeScript · Prisma · PostgreSQL</dd></div><div><dt>화면</dt><dd>회원 5개 · 관리자 15개 · 로그인·안내 6개</dd></div></dl>
+  <div class="summary-boxes">
+    <div class="sum-box"><h2>예약 규칙</h2><ul><li>정원이 차면 대기로 받고, 대기도 주간 신청 횟수에 포함</li><li>&#39;이번 주만 변경&#39;과 &#39;고정 시간 변경&#39;을 나누고, 고정 시간 변경은 승인 후 다음 주부터 적용</li></ul></div>
+    <div class="sum-box"><h2>결과</h2><ul><li>회원 화면 5개 · 관리자 화면 15개 (구현 규모)</li><li>승인한 변경을 &#39;검토 중 → 승인됨(다음 주 적용) → 반영 완료&#39;로 안내</li></ul></div>
+  </div>
+</section>
+<section class="section" id="background" aria-labelledby="background-title"><div class="wrap"><div class="section-heading"><span class="micro">01 / 배경과 문제</span><div><h2 id="background-title">남은 자리만으로는 <em>예약할 수 있는지</em> 알 수 없었습니다.</h2></div></div><div class="body-col prose"><p>회원은 자리가 보이면 신청할 수 있다고 기대하지만, 체육관은 회원권 기간, 반 구분, 주간 횟수, 하루 1회 조건까지 맞아야 받습니다. 정원이 찬 수업에서 취소가 나오면 누구를 먼저 넣을지도 정해야 했습니다.</p></div><div class="body-col"><div class="flow" style="--steps:5"><div class="flow-item"><span>01</span><h3>주간 시간표 확인</h3><p>날짜를 고르면 수업별 신청 인원과 내 상태</p></div><div class="flow-item"><span>02</span><h3>신청 · 대기</h3><p>정원이 차면 대기, 대기도 주간 횟수에 포함</p></div><div class="flow-item"><span>03</span><h3>변경 요청</h3><p>이번 주만 변경 또는 고정 시간 변경</p></div><div class="flow-item"><span>04</span><h3>관리자 검토</h3><p>회원권·시간표·정원 기준으로 승인</p></div><div class="flow-item"><span>05</span><h3>적용과 안내</h3><p>고정 시간 변경은 다음 주부터 반영</p></div></div></div></div></section>
+<section class="section white" id="criteria" aria-labelledby="criteria-title"><div class="wrap"><div class="section-heading"><span class="micro">02 / 판단 기준</span><div><h2 id="criteria-title">회원에게는 <em>이번 주의 행동</em>을, 관리자에게는 반복할 수 있는 기준을.</h2></div></div><div class="body-col goals"><div class="insight"><h3>회원</h3><p>지금 신청·대기·취소·변경 중 무엇을 할 수 있는지 화면에서 바로 안다.</p></div><div class="insight"><h3>관리자</h3><p>회원권·정원·시간표는 화면에서 바꾸고, 취소 마감 같은 공통 규칙은 고정한다.</p></div></div></div></section>
+<section class="section" id="decisions" aria-labelledby="decisions-title"><div class="wrap"><div class="section-heading"><span class="micro">03 / 설계 결정</span><div><h2 id="decisions-title">결정할 때의 질문과 고른 방향</h2></div></div><div class="body-col"><table class="data-table"><thead><tr><th scope="col">결정할 때의 질문</th><th scope="col">고른 방향</th><th scope="col">결과</th></tr></thead><tbody><tr><th scope="row">정원이 찬 수업은 어떻게 받을까?</th><td data-label="고른 방향">대기로 받고, 취소가 나오면 신청 순서대로 빈 자리만큼 참여로 올린다. 대기도 주간 신청 횟수에 포함</td><td data-label="결과">여러 수업에 대기를 걸어 자리를 맡아 두는 일을 막음</td></tr><tr><th scope="row">수업 시간 변경을 승인하면 바로 바꿀까?</th><td data-label="고른 방향">처음 정하는 시간은 승인 즉시, 이미 있던 시간을 바꾸면 승인 후 다음 주부터. &#39;검토 중 · 승인됨(다음 주 적용) · 반영 완료&#39;로 나눠 안내</td><td data-label="결과">이번 주 예약이 섞이지 않음</td></tr><tr><th scope="row">취소는 언제까지 받을까?</th><td data-label="고른 방향">일반 회원은 수업 시작 90분 전까지, 역할에 따라 예외</td><td data-label="결과">같은 버튼도 시각과 역할에 따라 다르게 동작</td></tr><tr><th scope="row">관리자가 어디까지 바꿀 수 있게 할까?</th><td data-label="고른 방향">회원권 종류·횟수·기간, 시간표·정원은 관리자 화면에서. 취소 마감·대기 제한은 공통 규칙으로 고정</td><td data-label="결과">핵심 규칙을 실수로 바꾸지 않음</td></tr></tbody></table><p class="caption">근거: GLGYM 소스와 운영정책 문서</p><details class="fold"><summary>그 밖의 결정 펼쳐 보기</summary><div class="fold-body"><table class="data-table"><thead><tr><th scope="col">결정할 때의 질문</th><th scope="col">고른 방향</th></tr></thead><tbody><tr><th scope="row">결제를 넣을까?</th><td data-label="고른 방향">넣지 않음. 회원권은 현장 계약 정보를 관리자가 등록</td></tr></tbody></table></div></details></div></div></section>
+<section class="section white" id="problems" aria-labelledby="problems-title"><div class="wrap"><div class="section-heading"><span class="micro">04 / 문제와 해결</span><div><h2 id="problems-title">규칙이 부딪히는 지점</h2></div></div><div class="body-col"><div class="problems"><article class="problem"><div class="problem-top"><span class="micro">문제 1</span><h3>&quot;승인했는데 왜 <em>아직 안 바뀌었죠?</em>&quot;</h3></div><dl><dt>상황</dt><dd>고정 수업 시간 변경을 승인한 즉시 모든 예약에 반영하면, 이미 잡힌 이번 주 수업과 다음 주 시간표가 섞입니다.</dd><dt>원인</dt><dd>수업 한 건의 예약과 매주 반복되는 시간표는 적용 범위가 다르고, 승인한 시점과 실제 수업에 반영되는 시점도 다릅니다.</dd><dt>내가 정한 기준</dt><dd>이번 주 예약은 지키고, 고정 시간 변경은 다음 주부터 적용한다.</dd><dt>바꾼 것</dt><dd>요청 상태를 &#39;검토 중 → 승인됨(다음 주 적용) → 반영 완료&#39; 세 단계로 나누고 화면에 그대로 안내했습니다.</dd><dt>결과</dt><dd>&quot;승인했는데 안 바뀌었다&quot;를 오류가 아닌 예정된 상태로 설명할 수 있게 됐습니다.</dd></dl></article></div><details class="fold"><summary>그 밖의 사례 펼쳐 보기</summary><div class="fold-body"><table class="data-table"><thead><tr><th scope="col">문제</th><th scope="col">바꾼 것</th></tr></thead><tbody><tr><th scope="row">대기를 여러 수업에 걸어 두는 문제</th><td data-label="바꾼 것">대기가 주간 신청 횟수에 들어가지 않으면 한 사람이 여러 수업에 대기를 걸어 기회를 독점할 수 있었습니다. 대기도 횟수에 포함하고, 취소로 자리가 나면 신청 순서대로 빈 자리 수만큼 올리도록 정했습니다</td></tr></tbody></table></div></details></div></div></section>
+<section class="section" id="screens" aria-labelledby="screens-title"><div class="wrap"><div class="section-heading"><span class="micro">05 / 화면</span><div><h2 id="screens-title">회원 화면과 관리자 화면</h2><p>원본 화면을 가상 회원·수업 데이터로 띄워 찍었습니다. PC에서도 휴대폰 화면 폭(약 512px)을 그대로 씁니다.</p></div></div><div class="body-col"><div class="gallery"><figure><div class="image-frame"><img src="../../assets/glgym/member-mo.jpg" alt="GLGYM 모바일 회원 시간표. 날짜 선택, 수업별 신청 인원과 취소하기·예약대기·신청하기 버튼" loading="lazy"></div><figcaption class="caption"><b>모바일 회원 · 예약</b> — 날짜 선택부터 예약 상태까지.</figcaption></figure><figure><div class="image-frame"><img src="../../assets/glgym/member-schedule-change-mo.jpg" alt="GLGYM 모바일 지정 수업시간 수정 요청 화면" loading="lazy"></div><figcaption class="caption"><b>모바일 회원 · 시간 변경</b> — 고정 수업 시간 변경 요청.</figcaption></figure><figure><div class="image-frame"><img src="../../assets/glgym/admin-timetable-pc.jpg" alt="GLGYM 관리자 시간표 관리. 요일별 반복 수업과 참여 인원" loading="lazy"></div><figcaption class="caption"><b>PC 관리자 · 시간표</b> — 요일별 반복 시간표와 정원.</figcaption></figure><figure><div class="image-frame"><img src="../../assets/glgym/admin-member-mo.jpg" alt="GLGYM 모바일 관리자 회원 검색과 회원권·운동 기록 목록" loading="lazy"></div><figcaption class="caption"><b>모바일 관리자 · 회원</b> — 회원 검색과 회원권 상태.</figcaption></figure></div></div></div></section>
+<section class="section white" id="results" aria-labelledby="results-title"><div class="wrap"><div class="section-heading"><span class="micro">06 / 결과</span><div><h2 id="results-title">만든 범위</h2></div></div><div class="body-col"><div class="stats"><div class="stat"><strong>5개</strong><span>회원 화면</span></div><div class="stat"><strong>15개</strong><span>관리자 화면</span></div><div class="stat"><strong>6개</strong><span>로그인·안내 화면</span></div></div></div></div></section>
+<section class="section" id="retro" aria-labelledby="retro-title"><div class="wrap"><div class="section-heading"><span class="micro">07 / 회고</span><div><h2 id="retro-title">확인하지 못한 것과 다음 할 일</h2></div></div><div class="body-col"><div class="retro"><div><b>아쉬운 점</b><span>마지막 한 자리에 두 명이 동시에 신청하거나, 승격 직전에 회원권이 끝나는 경우까지는 확인하지 못했습니다.</span></div><div><b>다음에 할 것</b><span>실제 운영자에게 회원권 등록·시간표 수정·변경 승인을 해 보게 하고, 다시 묻거나 잘못 설정하는 지점을 찾겠습니다.</span></div></div></div></div></section>
+<section class="wrap all-cases" aria-labelledby="more"><h2 id="more">다른 사례도 살펴보세요.</h2><div><a class="case-chip" href="../../visitor-system/">방문자 출입 관리</a><a class="case-chip" href="../../mailwork/">Mailwork</a><a class="case-chip" href="../../wiki-chatbot/">Wiki-ChatBot</a><a class="case-chip" href="../../mj-dashboard/">MJ Dashboard</a><a class="case-chip" href="../../chagog/">차곡 가계부</a><a class="case-chip" href="../../last-track/">LAST TRACK : PROTOCOL</a><a class="case-chip" href="../../what-the-hatch/">What the Hatch?!</a></div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>© 2026 Jayden Song · 업데이트 2026.12.03</span><span>실제 화면이 아닌 경우 가상 예시 데이터입니다.</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "id": "what-the-hatch",
+  "name": "What the Hatch?!",
+  "accent": "hatch",
+  "navKey": "builds",
+  "updated": "2026.12.03",
+  "legacy": "legacy/what-the-hatch/",
+  "sources": {
+    "planning": [
+      "content/planning/what-the-hatch/README.md (행사 이후 공원·궁궐 맵 랩 기록 — Q-T2가 열려 있어 이 페이지에는 넣지 않음)"
+    ],
+    "page": "legacy/what-the-hatch/ (42e04a1 판: 8월 31일 제출 ~ 9월 3일 개인 제작 기록 정리, 화면 캡처 재사용)",
+    "text": "content/site-text/08-what-the-hatch.md",
+    "owner": "사용자 지정 2026-12-03 (게임 > OpenAI Game Builders Seoul 2026 본선 진출 > What the Hatch: One Day Hackathon Challenge)",
+    "published": "2026-12-03 공통 양식으로 생성. 같은 날 Q-T7 답(40팀)으로 참가 규모 추가. 답이 없는 Q-T1(기간·결과·팀원 이름)·Q-T2(맵 랩 반영)·Q-T4(AI 도구 범위)·Q-T6(팀 구성 경위) 줄은 빼고 생성"
+  },
+  "meta": {
+    "title": "What the Hatch?! · 굴리는 여정이 부화할 세계를 바꾼다 | Jayden Song",
+    "description": "OpenAI Game Builders Seoul 2026 본선 진출 40팀이 참가한 현장 One Day Hackathon Challenge에서 만든 3D 게임. 3인 팀에서 속성 시스템과 부화장 경험을 맡은 사례.",
+    "themeColor": "#245f4b",
+    "ogImage": "assets/what-the-hatch/thumb.webp"
+  },
+  "brand": {
+    "logo": "assets/brands/what-the-hatch/logo.png",
+    "logoAlt": "What the Hatch?! 로고",
+    "favicon": "assets/brands/what-the-hatch/favicon.png",
+    "note": "게임 · One Day Hackathon Challenge"
+  },
+  "toc": [
+    ["role", "역할"],
+    ["problems", "문제와 해결"],
+    ["screens", "화면"],
+    ["results", "결과"]
+  ],
+  "summary": {
+    "label": "게임 · OpenAI Game Builders Seoul 2026 · One Day Hackathon Challenge",
+    "title": ["굴리는 여정이,", "부화할 세계를 바꾼다."],
+    "lead": "계란을 굴려 키우고, 지나온 여정과 선택에 따라 생명체를 부화시키는 3D 게임입니다. 3인 팀에서 저는 속성 시스템과 부화장 경험을 맡아, '여정이 결과를 바꾼다'는 콘셉트를 플레이어가 보고 고를 수 있는 동작으로 옮겼습니다.",
+    "actions": [
+      { "text": "게임 플레이 ↗", "href": "https://limitless-egg.pages.dev/", "primary": true },
+      { "text": "담당 작업 보기 ↓", "href": "#role" }
+    ],
+    "hero": {
+      "src": "assets/what-the-hatch/cover.png",
+      "alt": "깨진 알 속 생명체와 냉장고에서 우주로 이어지는 길을 표현한 What the Hatch 게임 커버 (커버 일러스트, 플레이 화면 아님)"
+    },
+    "facts": [
+      ["행사", "OpenAI Game Builders Seoul 2026 본선 현장 · One Day Hackathon Challenge (본선 진출 40팀 참가)"],
+      ["제출", "2026.08.31"],
+      ["팀", "3인"],
+      ["내 역할", "속성 · 작명 · 부화장 UX · 동작 개선"],
+      ["기술", "Godot 4.7 · GDScript · Web"]
+    ],
+    "didTitle": "내가 맡은 것",
+    "did": [
+      "속성 42종과 3칸 장착을 정의하고, 획득 → 장착 → 효과 → 부화 이름까지 연결",
+      "부화장 앞에서 눌러도 반응이 없던 문제를 원인 세 가지로 나눠 해결"
+    ],
+    "results": [
+      "8월 31일 행사 제출",
+      "웹에서 바로 플레이"
+    ]
+  },
+  "sections": [
+    {
+      "type": "background",
+      "id": "background",
+      "num": "01",
+      "label": "게임 소개",
+      "heading": "더 크게 굴릴까, *지금 부화할까?*",
+      "paragraphs": [
+        "계란이 커질수록 같은 통로가 더 좁아집니다. 성장이 보상이자 위험이 되도록 만든 팀의 콘셉트입니다. 부화장에서 멈춰 지금의 여정을 결과로 만들지, 더 굴릴지 고릅니다.",
+        "팀의 기준은 전시장에서 처음 만나는 사람도 설명을 오래 듣지 않고 시작하고, 실패하고, 다시 시도할 수 있게 하는 것이었습니다."
+      ],
+      "flow": [
+        { "title": "굴리기", "text": "계란을 굴려 길을 지나감" },
+        { "title": "성장", "text": "커질수록 통로가 좁아짐" },
+        { "title": "속성 선택", "text": "획득한 속성을 3칸에 장착" },
+        { "title": "부화 결정", "text": "부화장에서 멈출지, 더 굴릴지" },
+        { "title": "결과와 도감", "text": "여정과 속성이 결과 이름에 남음" }
+      ]
+    },
+    {
+      "type": "role",
+      "id": "role",
+      "num": "02",
+      "label": "내 역할",
+      "heading": "게임 전체 콘셉트 안에서, *한 계통을 끝까지* 맡았습니다.",
+      "columns": ["영역", "내가 맡은 것", "팀이 맡은 것"],
+      "rows": [
+        ["속성과 조합", "속성 데이터·장착·물리 효과·획득·조합 판정 설계와 구현", "성장·굴리기·재시작 등 기본 게임 흐름"],
+        ["부화장 경험", "속성 슬롯·획득 알림·색·아이콘, 부화장 접근 표시와 반응", "타이틀·부화·도감 전체 화면"],
+        ["이름과 결과", "조합 등급과 작명 규칙, 획득한 속성이 결과 이름에 남도록", "세계관·월드 진행·생명체 파츠 체계"],
+        ["실패와 회복", "부활 직후 다시 떨어지는 문제 개선", "전체 물리·맵·위험물 설계"]
+      ],
+      "source": "기여율은 계산하지 않았습니다. 확인된 작업 내용으로만 적었습니다."
+    },
+    {
+      "type": "problems",
+      "id": "problems",
+      "num": "03",
+      "label": "문제와 해결",
+      "heading": "플레이어가 *막히는 지점*을 원인별로",
+      "changeLabel": "바꾼 것",
+      "items": [
+        {
+          "title": "부화장 앞에서 *눌러도 반응이 없었다*",
+          "situation": "부화장에 다가가면 안내가 뜨는데, 버튼을 눌러도 아무 일도 일어나지 않았습니다. 판정 범위를 넓혀도 해결되지 않았습니다.",
+          "cause": "세 가지가 겹쳐 있었습니다. 진행도 조건이 첫 부화를 막았고, 다른 화면 요소가 입력을 먼저 가져갔고, 판정 범위가 준비되기 전에 설정돼 실제로 적용되지 않았습니다.",
+          "criteria": "범위를 키우기 전에 조건·입력·준비 시점을 하나씩 나눠 확인한다. 눈에 보이는 범위와 실제로 누를 수 있는 범위는 같아야 한다.",
+          "change": "불필요한 조건과 입력 경로를 정리하고, 부화장이 자기 판정 범위를 직접 관리하게 했습니다. 옆에서 다가가도 되도록 판정 모양을 바꾸고, 실제 판정과 같은 크기의 바닥 고리를 표시했습니다. 위험물(주황·빨강)과 헷갈리지 않게 부화장은 마젠타로 바꿨습니다.",
+          "result": "안내가 뜨는 위치와 실제로 부화할 수 있는 위치가 같아졌습니다."
+        }
+      ],
+      "folds": [
+        {
+          "summary": "그 밖의 사례 2건 펼쳐 보기",
+          "table": {
+            "columns": ["문제", "바꾼 것"],
+            "rows": [
+              [
+                "획득한 속성이 실제로 무엇을 바꾸는지 보이지 않았다",
+                "속성 이름은 화면에 뜨는데, 그게 지금 내 상태와 부화 결과를 어떻게 바꾸는지 알기 어려웠고 일부 속성은 효과가 아직 없었습니다. 바닥의 획득물·화면 슬롯·획득 알림에 같은 색과 아이콘을 쓰고, 효과가 있는 속성과 이름에만 반영되는 속성의 설명을 실제 동작에 맞게 고쳤습니다"
+              ],
+              [
+                "되살아나자마자 다시 떨어졌다",
+                "커진 계란의 크기와 떨어지던 속도가 남아, 부활 직후 다시 추락하거나 바닥에 끼었습니다. 안전한 복귀 지점을 지면·경사·위험 구역으로 판단하고, 계란 크기에 맞춰 복귀 높이를 계산하고, 복귀할 때 물리 상태를 초기화하는 방향으로 고쳤습니다 (당시 일부 변경은 병합 전)"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "screens",
+      "id": "screens",
+      "num": "04",
+      "label": "화면",
+      "heading": "실제 게임 화면",
+      "images": [
+        {
+          "src": "assets/what-the-hatch/hatchery.png",
+          "alt": "부화장 접근 안내와 HUD를 함께 보여 주는 What the Hatch 게임 화면",
+          "title": "부화장 HUD",
+          "caption": "속성 슬롯과 부화장 접근 고리."
+        },
+        {
+          "src": "assets/what-the-hatch/location.png",
+          "alt": "진행 중인 지역과 플레이 상태가 HUD에 표시되는 What the Hatch 게임 화면",
+          "title": "지역 HUD",
+          "caption": "진행 중인 지역과 플레이 상태."
+        }
+      ]
+    },
+    {
+      "type": "results",
+      "id": "results",
+      "num": "05",
+      "label": "결과",
+      "heading": "무엇을 남겼나",
+      "stats": [
+        ["42종", "획득 → 장착 → 효과 → 부화 이름까지 연결한 속성"],
+        ["3칸", "속성 장착 슬롯"],
+        ["8월 31일", "행사 제출, 웹에서 바로 플레이"]
+      ]
+    },
+    {
+      "type": "retro",
+      "id": "retro",
+      "num": "06",
+      "label": "회고",
+      "heading": "배운 점과 아쉬운 점",
+      "rows": [
+        ["배운 점", "상호작용은 '가까워 보이는 것', '범위 안에 들어온 것', '입력이 실행되는 것'이 모두 이어져야 성립합니다."],
+        ["아쉬운 점", "처음 하는 사람이 획득한 속성을 다시 찾고, 바로 효과가 있는 속성과 이름에만 남는 속성을 구분하는지는 관찰하지 못했습니다."]
+      ]
+    }
+  ],
+  "others": [
+    { "text": "LAST TRACK : PROTOCOL", "href": "last-track/" },
+    { "text": "방문자 출입 관리", "href": "visitor-system/" },
+    { "text": "Mailwork", "href": "mailwork/" },
+    { "text": "Wiki-ChatBot", "href": "wiki-chatbot/" },
+    { "text": "MJ Dashboard", "href": "mj-dashboard/" },
+    { "text": "차곡 가계부", "href": "chagog/" },
+    { "text": "GLGYM", "href": "glgym/" }
+  ]
+}

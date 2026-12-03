@@ -183,7 +183,8 @@ ${opts.topBar || ''}
 </div></header>
 <nav class="case-nav" aria-label="사례 안 이동"><div class="wrap">
   <span class="crumbs"><a href="${ctx.root}">포트폴리오</a> / ${esc(page.name)}</span>
-  <span class="toc">${toc}</span>
+  <span class="toc">${toc}</span>${page.legacy ? `
+  <a class="case-alt" href="${esc(url(page.legacy, ctx))}">이전 양식 보기</a>` : ''}
 </div></nav>
 <main id="main">
 ${summary(page, ctx)}
