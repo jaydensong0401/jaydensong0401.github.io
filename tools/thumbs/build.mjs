@@ -2,12 +2,14 @@
 //   node tools/thumbs/build.mjs              → all projects
 //   node tools/thumbs/build.mjs wiki glgym   → only these
 // Needs Node and Playwright with Chromium (not a project dependency: install it where you run this).
-// Layout rules (from the 2026-12-02 comparison, "추천안"):
-//   - same grid as the 차곡 cover: logo + name, title, two-line subtitle on the left, real screen in a rounded panel on the right
-//   - no role line at the bottom left: the card's "가상 데이터 · 실제 구현 화면" badge sits there, and the card body already says the role
-//   - subtitle 40px so it stays ≥ 13px on a 476px card
-//   - the panel shows the decisive part of the real screen, cropped and enlarged, not the whole screen shrunk
-//   - games use their case page's first-screen image (key art) as is, cropped to 16:9
+// Which layout (decided 2026-12-03): sections with a public result number use B, the others use the card layout.
+//   card   (서비스: 차곡·방문자·MJ·GLGYM) — same grid as the 차곡 cover: logo + name, title, two-line subtitle on the left,
+//          the decisive part of the real screen, cropped and enlarged, in a rounded panel on the right; subtitle 40px so it stays ≥ 13px on a 476px card
+//   screen (AX: Wiki-ChatBot·Mailwork) — B: dark brand field, headline, tilted real screen, result number
+//   art    (게임: LAST TRACK·What the Hatch) — B: the case page's first-screen image (key art) cropped to 16:9, subtitle, result number, gameplay inset
+// Bottom left stays empty in every layout: the home card puts its badge ("가상 데이터 · 실제 구현 화면") there.
+// In thumbnail pixels the badge covers y 593–646 on a 496px card and y 560–635, x 40–651 on a 356px phone card,
+// so nothing that has to be read goes below y 540.
 import { createRequire } from 'node:module';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -17,24 +19,26 @@ const { chromium } = require('playwright');
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const f = (p) => `file://${join(ROOT, p)}`;
+const TILT = 'transform:perspective(2200px) rotateY(-14deg) rotateX(5deg) rotateZ(1deg);transform-origin:left center';
 
 // ───────────────────────── data ─────────────────────────
 const P = {
   wiki: {
-    out: 'wiki-chatbot/assets/thumb.webp',
+    out: 'wiki-chatbot/assets/thumb.webp', layout: 'screen',
     brand: 'WIKI-CHATBOT', logo: { src: 'assets/brands/wiki-chatbot/logo.svg' },
     title: 'Wiki-ChatBot', tagline: ['흩어진 혜택 정책 문의를', '근거가 붙은 답변으로'],
-    t: { bg: '#f5f1ea', ink: '#2a2420', ink2: '#55493f', accent: '#8b5c36', panel: '#e9ddcf', device: '#1d1f1f' },
-    // 답변과 회차 표만
-    panel: (s) => s.browser({ src: 'wiki-chatbot/assets/wiki-chat-answer-2026-12.jpg', w: 1861 }, { x: 655, y: 160, w: 770, h: 720, scale: 0.78 }, 'left:36px;top:56px;background:#1d1f1f'),
+    metric: { num: '85문항', label: '답변 검증 통과 · 사내 6명 사용' },
+    t: { dark: '#1d1f1f', dark2: '#2a2d2d', onDark: '#d8b69b' },
+    screen: (s) => s.browser({ src: 'wiki-chatbot/assets/wiki-chat-answer-2026-12.jpg', w: 1861 }, { w: 1861, h: 975, scale: 0.5 }, `left:560px;top:96px;${TILT}`),
   },
   mailwork: {
-    out: 'assets/mailwork-thumb.webp',
+    out: 'assets/mailwork-thumb.webp', layout: 'screen',
     brand: 'MAILWORK', logo: { src: 'assets/brands/mailwork/favicon.svg' },
-    title: 'Mailwork', titleSub: '메일워크', tagline: ['메일 속 요청을', '오늘 해야 할 업무로'],
-    t: { bg: '#f3f1ea', ink: '#141414', ink2: '#4a463e', accent: '#a5672a', panel: '#e5e0d2', device: '#141414' },
-    // 내 할 일 7 · 답장 대기 5 · 첫 업무
-    panel: (s) => s.browser({ src: 'assets/mailwork-overview.png', w: 1440 }, { x: 160, y: 222, w: 1100, h: 700, scale: 0.72 }, 'left:36px;top:56px;background:#fbfaf6'),
+    title: 'Mailwork', tagline: ['메일 속 요청을', '오늘 해야 할 업무로'],
+    metric: { num: '실패 0건', label: '멈춘 자동 갱신 복구 · 17통 · 11대화' },
+    t: { dark: '#141414', dark2: '#22211e', onDark: '#e3ad6f' },
+    // from the logo row down: 내 할 일 7 · 답장 대기 5 · 업무 목록
+    screen: (s) => s.browser({ src: 'assets/mailwork-overview.png', w: 1440 }, { y: 200, w: 1440, h: 1300, scale: 0.62 }, `left:560px;top:96px;${TILT}`),
   },
   visitor: {
     out: 'assets/visitor-thumb.webp',
@@ -70,9 +74,23 @@ const P = {
     t: { bg: '#f6f5ee', ink: '#1f3d2a', ink2: '#3b5a45', accent: '#3b6a48', panel: '#e1ead6', device: '#1f3d2a' },
     panel: (s) => s.phone({ src: 'chagog/assets/home.webp', w: 780 }, 320, 'left:110px;top:56px;transform:rotate(-3deg)'),
   },
-  // games: the case page's first-screen image, cropped to 16:9 around the title
-  lasttrack: { out: 'assets/last-track/thumb.webp', cover: { src: 'assets/last-track/cover.png', w: 1200, h: 630, x: 50 } },
-  hatch: { out: 'assets/what-the-hatch/thumb.webp', cover: { src: 'assets/what-the-hatch/cover.png', w: 1280, h: 720, x: 0 } },
+  // games: the case page's first-screen image, cropped to 16:9 around the title (its own lettering is the title)
+  lasttrack: {
+    out: 'assets/last-track/thumb.webp', layout: 'art',
+    art: { src: 'assets/last-track/cover.png', w: 1200, h: 630, x: 50 },
+    inset: { src: 'last-track/full/assets/play-01-console.webp', w: 1920, h: 1080 },
+    tagline: ['세 행동의 선택을', '하나의 탈출 경험으로'],
+    metric: { num: '본선 진출', label: '약 1,000팀 중 40팀 · OpenAI Game Builders Seoul' },
+    t: { dark: '#070b09', onDark: '#c9d46a' },
+  },
+  hatch: {
+    out: 'assets/what-the-hatch/thumb.webp', layout: 'art',
+    art: { src: 'assets/what-the-hatch/cover.png', w: 1280, h: 720, x: 0 },
+    inset: { src: 'assets/what-the-hatch/hatchery.png', w: 1280, h: 720 },
+    tagline: ['굴리는 여정이,', '부화할 세계를 바꾼다'],
+    metric: { num: '40명', label: '본선 진출자가 참가한 현장 해커톤' },
+    t: { dark: '#0f162c', onDark: '#f7b733' },
+  },
 };
 
 // ───────────────────────── parts ─────────────────────────
@@ -143,13 +161,55 @@ function card(p) {
   </div>`;
 }
 
-function cover({ cover: c }) {
-  const scale = 675 / c.h;
-  return `<div class="c">${shot(c, { x: c.x, y: 0, w: 1200 / scale, h: c.h, scale })}</div>`;
+const metric = (m) => `<div class="metric"><b>${esc(m.num)}</b><span>${esc(m.label)}</span></div>`;
+
+// B · AX: dark brand field, headline, tilted real screen, result number (above the badge zone)
+function screen(p) {
+  const t = p.t;
+  return `<style>
+  .c{background:radial-gradient(900px 600px at 85% 30%,${t.dark2} 0%,${t.dark} 70%);color:#fff}
+  .top{position:absolute;left:60px;top:56px;display:flex;align-items:center;gap:14px;font-size:20px;font-weight:700;letter-spacing:.05em;color:#ffffffb8}
+  .name{position:absolute;left:60px;top:140px;font-size:22px;font-weight:700;color:${t.onDark}}
+  h1{position:absolute;left:60px;top:178px;font-size:52px;line-height:1.28;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+  .metric{position:absolute;left:60px;top:392px}
+  .metric b{display:block;font-size:64px;font-weight:850;letter-spacing:-.03em;line-height:1.1;color:${t.onDark}}
+  .metric span{display:block;margin-top:10px;font-size:22px;line-height:1.4;font-weight:600;color:#ffffffc0}
+  .browser{box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+  </style>
+  <div class="c">
+    ${p.screen(S)}
+    <div class="top">${logo(p, 44)}<span>${esc(p.brand)}</span></div>
+    <div class="name">${esc(p.title)}</div>
+    <h1 class="fit" data-max="480">${lines(p.tagline)}</h1>
+    ${metric(p.metric)}
+  </div>`;
 }
 
-// shrink a title that is too wide for its column
-const FIT_JS = `<script>document.fonts.ready.then(()=>{for(const el of document.querySelectorAll('.fit')){const max=el.parentElement.clientWidth;let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&s>40){s-=2;el.style.fontSize=s+'px'}}document.body.dataset.ready='1'})</script>`;
+// B · 게임: key art as is (its lettering is the title), subtitle and result number (above the badge zone), gameplay inset
+function art(p) {
+  const { art: a, t } = p;
+  const scale = 675 / a.h;
+  return `<style>
+  .c{background:${t.dark};color:#fff}
+  .veil{position:absolute;inset:0;background:linear-gradient(0deg,${t.dark} 0%,${t.dark}f2 30%,${t.dark}cc 45%,${t.dark}66 58%,${t.dark}00 72%)}
+  .tag{position:absolute;left:60px;top:336px;font-size:30px;line-height:1.4;font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .metric{position:absolute;left:60px;top:432px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .metric b{display:block;font-size:52px;font-weight:850;letter-spacing:-.03em;line-height:1.1;color:${t.onDark}}
+  .metric span{display:block;margin-top:8px;font-size:20px;line-height:1.4;font-weight:600;color:#ffffffd0}
+  .inset{position:absolute;right:48px;bottom:48px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #ffffff40,0 24px 48px -12px #000}
+  </style>
+  <div class="c">
+    ${shot(a, { x: a.x, y: 0, w: 1200 / scale, h: a.h, scale })}
+    <div class="veil"></div>
+    <p class="tag">${lines(p.tagline)}</p>
+    ${metric(p.metric)}
+    <div class="inset">${shot(p.inset, { w: p.inset.w, h: p.inset.h, scale: 330 / p.inset.w })}</div>
+  </div>`;
+}
+
+// shrink a title that is too wide for its column (data-max overrides the column width)
+const FIT_JS = `<script>document.fonts.ready.then(()=>{for(const el of document.querySelectorAll('.fit')){const max=el.dataset.max?+el.dataset.max:el.parentElement.clientWidth;let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&s>40){s-=2;el.style.fontSize=s+'px'}}document.body.dataset.ready='1'})</script>`;
+const LAYOUTS = { card, screen, art };
 const page = (body) => `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${BASE_CSS}</style></head><body>${body}${FIT_JS}</body></html>`;
 
 // ───────────────────────── render ─────────────────────────
@@ -165,7 +225,7 @@ const tmp = join(ROOT, 'tools', 'thumbs', '.page.html');
 try {
   for (const id of ids) {
     const p = P[id];
-    await writeFile(tmp, page(p.cover ? cover(p) : card(p)), 'utf8');
+    await writeFile(tmp, page(LAYOUTS[p.layout || 'card'](p)), 'utf8');
     await pg.goto(f('tools/thumbs/.page.html'));
     await pg.waitForSelector('body[data-ready="1"]');
     await pg.waitForLoadState('networkidle');
