@@ -296,12 +296,9 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
 /* Case cards. Each card takes its case accent (data-accent-card) */
 .hc-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 24px; }
 .hc { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
-.hc-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #eceae3; border-bottom: 1px solid var(--line); }
-.hc-media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.hc-media.m-wiki img { object-position: 38% top; }
-.hc-media.m-mailwork img { object-position: 50% 7%; transform: scale(1.32); transform-origin: 50% 0; }
-.hc-media.m-chagog img { object-position: 0 50%; } /* keep the 차곡 title side when the frame gets taller */
-.hc-media.m-lasttrack img, .hc-media.m-hatch img { object-position: center; }
+.hc-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #eceae3; border-bottom: 1px solid var(--line); }
+/* Project thumbnails (1200×675, tools/thumbs/build.mjs): titles sit on the left, so any crop keeps the left edge */
+.hc-media img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
 .hc-badge { position: absolute; left: 10px; bottom: 10px; padding: 2px 9px; border-radius: 4px; background: rgba(20, 28, 24, 0.84); color: #fff; font-size: var(--fs-min); font-weight: 650; line-height: 1.7; }
 .hc-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 20px 22px 22px; }
 .hc-tag { align-self: flex-start; color: var(--accent-strong); }
@@ -328,7 +325,7 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
 .home-band .home-head p { color: #c4d6cb; }
 .hc-grid.is-band { gap: 24px; }
 .hc-grid.is-band .hc { background: #1d4a39; border-color: #2f5e4c; }
-.hc-grid.is-band .hc-media { aspect-ratio: 12 / 5; border-bottom-color: #2f5e4c; background: #10251c; }
+.hc-grid.is-band .hc-media { border-bottom-color: #2f5e4c; background: #10251c; }
 .hc-grid.is-band .hc-tag { color: #d6efe0; background: #2a5a47; }
 .hc-grid.is-band h3 { color: #fff; }
 .hc-grid.is-band .hc-line { color: #d5e3da; }
@@ -355,12 +352,14 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
   .home-hero-grid { column-gap: 48px; }
   .shot-phone { left: -28px; }
   .hc-grid.is-main { grid-template-columns: 1fr 1fr; }
-  /* 3 main cards on 2 columns: the last one runs full width, image on the left */
-  .hc-grid.is-main .hc:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hc-grid.is-main .hc:last-child:nth-child(odd) .hc-media { aspect-ratio: auto; min-height: 260px; border-bottom: 0; border-right: 1px solid var(--line); }
   .hc-grid.is-compact { grid-template-columns: 1fr; gap: 16px; }
   .hc-grid.is-compact .hc { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
   .hc-grid.is-compact .hc-media { aspect-ratio: auto; min-height: 200px; border-bottom: 0; border-right: 1px solid var(--line); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  /* 3 main cards on 2 columns: the last one runs full width, image on the left */
+  .hc-grid.is-main .hc:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hc-grid.is-main .hc:last-child:nth-child(odd) .hc-media { aspect-ratio: auto; min-height: 260px; border-bottom: 0; border-right: 1px solid var(--line); }
 }
 @media (max-width: 900px) {
   .home-hero-grid { grid-template-columns: 1fr; grid-template-areas: "top" "shot" "bottom"; }
@@ -374,17 +373,17 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
   .home-hero { padding: 32px 0 44px; }
   .home-head { margin-bottom: 22px; }
   .hc-grid.is-main { grid-template-columns: 1fr; gap: 18px; }
-  /* compact + band: small thumbnail beside the title, text full width below */
-  .hc-grid.is-compact .hc, .hc-grid.is-band .hc { grid-template-columns: 136px minmax(0, 1fr); grid-template-areas: "media tag" "media head" "body body"; }
-  .hc-grid.is-compact .hc-body, .hc-grid.is-band .hc-body { display: contents; }
-  .hc-grid.is-compact .hc-media, .hc-grid.is-band .hc-media { grid-area: media; aspect-ratio: 16 / 10; min-height: 0; margin: 16px 0 0 16px; border: 1px solid var(--line); border-radius: 6px; }
-  .hc-grid.is-band .hc-media { aspect-ratio: 1200 / 630; border-color: #2f5e4c; }
-  .hc-grid.is-compact .hc-tag, .hc-grid.is-band .hc-tag { grid-area: tag; align-self: end; justify-self: start; margin: 16px 16px 4px 12px; }
-  .hc-grid.is-compact h3, .hc-grid.is-band h3 { grid-area: head; align-self: start; margin: 0 16px 0 12px; font-size: 18px; }
-  .hc-grid.is-compact .hc-line, .hc-grid.is-band .hc-line, .hc-grid.is-compact .hc-meta, .hc-grid.is-compact .actions, .hc-grid.is-band .actions { grid-column: 1 / -1; margin-inline: 16px; }
-  .hc-grid.is-compact .hc-line, .hc-grid.is-band .hc-line { margin-top: 12px; }
+  .hc-grid.is-band { grid-template-columns: 1fr; gap: 16px; }
+  /* compact: small thumbnail beside the title, text full width below (game cards stay full width) */
+  .hc-grid.is-compact .hc { grid-template-columns: 136px minmax(0, 1fr); grid-template-areas: "media tag" "media head" "body body"; }
+  .hc-grid.is-compact .hc-body { display: contents; }
+  .hc-grid.is-compact .hc-media { grid-area: media; aspect-ratio: 16 / 9; min-height: 0; margin: 16px 0 0 16px; border: 1px solid var(--line); border-radius: 6px; }
+  .hc-grid.is-compact .hc-tag { grid-area: tag; align-self: end; justify-self: start; margin: 16px 16px 4px 12px; }
+  .hc-grid.is-compact h3 { grid-area: head; align-self: start; margin: 0 16px 0 12px; font-size: 18px; }
+  .hc-grid.is-compact .hc-line, .hc-grid.is-compact .hc-meta, .hc-grid.is-compact .actions { grid-column: 1 / -1; margin-inline: 16px; }
+  .hc-grid.is-compact .hc-line { margin-top: 12px; }
   .hc-grid.is-compact .hc-meta { margin-top: 10px; margin-bottom: 0; }
-  .hc-grid.is-compact .actions, .hc-grid.is-band .actions { margin-top: 12px; margin-bottom: 16px; }
+  .hc-grid.is-compact .actions { margin-top: 12px; margin-bottom: 16px; }
   .hc-badge { left: 6px; bottom: 6px; padding: 0 7px; }
   .docs-grid, .doc-panel.is-wide .doc-list { grid-template-columns: 1fr; }
   .docs-grid, .docs-col { gap: 16px; }
