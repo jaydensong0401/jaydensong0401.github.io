@@ -12,11 +12,11 @@
     "page": "legacy/what-the-hatch/ (42e04a1 판: 8월 31일 제출 ~ 9월 3일 개인 제작 기록 정리, 화면 캡처 재사용)",
     "text": "content/site-text/08-what-the-hatch.md",
     "owner": "사용자 지정 2026-12-03 (게임 > OpenAI Game Builders Seoul 2026 본선 진출 > What the Hatch: One Day Hackathon Challenge)",
-    "published": "2026-12-03 공통 양식으로 생성. 답이 없는 Q-T1(기간·결과·팀원 이름)·Q-T2(맵 랩 반영)·Q-T4(AI 도구 범위)·Q-T6(팀 구성 경위) 줄은 빼고 생성"
+    "published": "2026-12-03 공통 양식으로 생성. 같은 날 Q-T7 답(40팀)으로 참가 규모 추가. 답이 없는 Q-T1(기간·결과·팀원 이름)·Q-T2(맵 랩 반영)·Q-T4(AI 도구 범위)·Q-T6(팀 구성 경위) 줄은 빼고 생성"
   },
   "meta": {
     "title": "What the Hatch?! · 굴리는 여정이 부화할 세계를 바꾼다 | Jayden Song",
-    "description": "OpenAI Game Builders Seoul 2026 본선 현장 One Day Hackathon Challenge에서 만든 3D 게임. 3인 팀에서 속성 시스템과 부화장 경험을 맡은 사례.",
+    "description": "OpenAI Game Builders Seoul 2026 본선 진출 40팀이 참가한 현장 One Day Hackathon Challenge에서 만든 3D 게임. 3인 팀에서 속성 시스템과 부화장 경험을 맡은 사례.",
     "themeColor": "#245f4b",
     "ogImage": "assets/what-the-hatch/thumb.webp"
   },
@@ -45,7 +45,7 @@
       "alt": "깨진 알 속 생명체와 냉장고에서 우주로 이어지는 길을 표현한 What the Hatch 게임 커버 (커버 일러스트, 플레이 화면 아님)"
     },
     "facts": [
-      ["행사", "OpenAI Game Builders Seoul 2026 본선 현장 · One Day Hackathon Challenge"],
+      ["행사", "OpenAI Game Builders Seoul 2026 본선 현장 · One Day Hackathon Challenge (본선 진출 40팀 참가)"],
       ["제출", "2026.08.31"],
       ["팀", "3인"],
       ["내 역할", "속성 · 작명 · 부화장 UX · 동작 개선"],
