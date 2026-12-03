@@ -71,14 +71,79 @@ function card(c, ctx, extra = '') {
 </article>`;
 }
 
-function moreItem(m, ctx) {
-  const links = m.links.map((l) => `<li><a href="${esc(url(l.href, ctx))}"${ext(l.href)}>${esc(l.text)}</a>${l.note ? ` <small>${esc(l.note)}</small>` : ''}</li>`).join('');
-  return `<article class="more-item">
-  <h3>${icon(m.icon, ctx)}${esc(m.name)}</h3>
-  <p>${inline(m.line, ctx)}</p>
-  <ul class="more-links">${links}</ul>
+// ---------- "그 외": projects with thumbnails, documents in their own area (docs/plan.md 대화 25) ----------
+// Everything comes from content/home.json more.items. Interview notes, planning documents and the screen
+// archive move to the documents area. The two demo links in "공통 양식 사례의 추가 자료" are already on the
+// featured cards, so they are not repeated (the build stops if one is not).
+// Thumbnails are light crops of each case's existing public images (preview/home-designs/thumbs/, made from
+// assets/visitor-dashboard.jpg, mj-dashboard/assets/home-desktop.jpg, assets/glgym/member-pc.jpg and the two
+// game covers). Badges follow README ("게임 커버·콘셉트 이미지와 실제 플레이 화면은 각각 표시").
+const THUMBS = {
+  '방문자 출입 관리': { image: `${OUT}/thumbs/visitor-dashboard.webp`, alt: '방문자 출입 관리의 방문자 목록 화면 (가상 방문 기록)', badge: '가상 데이터', crop: 'screen' },
+  'MJ Dashboard': { image: `${OUT}/thumbs/mj-dashboard.webp`, alt: 'MJ Dashboard PC 홈의 확인할 것, 다가오는 일정, 뉴스 (가상 데이터)', badge: '가상 데이터', crop: 'screen' },
+  GLGYM: { image: `${OUT}/thumbs/glgym-member.webp`, alt: 'GLGYM PC 회원 화면의 주간 달력과 현재 수업 (원본 UI · 가상 데이터)', badge: '가상 데이터', crop: 'screen' },
+  'LAST TRACK : PROTOCOL': { image: `${OUT}/thumbs/last-track-cover.webp`, alt: 'LAST TRACK : PROTOCOL 공식 대표 비주얼. 적색과 녹색 조명의 열차 복도', badge: '대표 비주얼', crop: 'cover' },
+  'What the Hatch?!': { image: `${OUT}/thumbs/what-the-hatch-cover.webp`, alt: '깨진 알 속 생명체와 냉장고에서 우주로 이어지는 길을 표현한 What the Hatch 게임 커버', badge: '게임 커버', crop: 'cover' },
+};
+// Groups follow the site's categories (README: AX·AI / 서비스·운영 / 게임).
+const PROJECT_GROUPS = [['서비스·운영', ['방문자 출입 관리', 'MJ Dashboard', 'GLGYM']], ['게임', ['LAST TRACK : PROTOCOL', 'What the Hatch?!']]];
+
+const moreByName = Object.fromEntries(home.more.items.map((m) => [m.name, m]));
+const isDoc = (l) => /^면접 노트|기획 포트폴리오 전문|기획서|^화면 모음$/.test(l.text);
+const featuredHrefs = new Set(home.featured.cards.flatMap((c) => c.links.map((l) => l.href)));
+const fail = (msg) => { console.error(msg); process.exit(1); };
+for (const [, names] of PROJECT_GROUPS) for (const n of names) if (!moreByName[n]) fail(`"${n}" is not in content/home.json more.items.`);
+for (const m of home.more.items) {
+  if (THUMBS[m.name]) continue;
+  for (const l of m.links) if (!isDoc(l) && !featuredHrefs.has(l.href)) fail(`"${l.text}" would disappear from the home page: not a document and not on a featured card.`);
+}
+const moreHeading = home.more.heading.replace(/와 자료$/, '');
+const moreNote = home.more.note.split('. ').find((x) => x.includes('이전 양식'));
+if (moreHeading === home.more.heading || !moreNote) fail('content/home.json more.heading / more.note changed: update the "그 외" split.');
+
+const docLinks = home.more.items.flatMap((m) => m.links.filter(isDoc).map((l) => ({ ...l, from: m.name })));
+const featuredOrder = home.featured.cards.map((c) => c.name);
+const projectOrder = PROJECT_GROUPS.flatMap(([, n]) => n);
+const DOCS = {
+  plan: docLinks.filter((l) => /기획/.test(l.text)).map((l) => ({ text: THUMBS[l.from] ? `${l.from} ${l.text}` : l.text, href: l.href })),
+  screens: docLinks.filter((l) => l.text === '화면 모음').map((l) => ({ text: l.text, href: l.href })),
+  interview: docLinks.filter((l) => l.text.startsWith('면접 노트'))
+    .map((l) => ({ text: l.text === '면접 노트' ? l.from : l.text === '면접 노트 모음' ? '전체 모음' : l.text.replace(/^면접 노트: /, ''), href: l.href }))
+    .sort((x, y) => {
+      const rank = (d) => (d.text === '전체 모음' ? 99 : featuredOrder.includes(d.text) ? featuredOrder.indexOf(d.text) : 10 + projectOrder.indexOf(d.text));
+      return rank(x) - rank(y);
+    }),
+};
+const DOC_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.75h5.5L12.25 4.5v9.75H4z"/><path d="M9.25 1.75V4.75h3M6 8h4.5M6 10.75h4.5"/></svg>';
+
+function pjCard(name, ctx, pair) {
+  const m = moreByName[name];
+  const t = THUMBS[name];
+  const links = m.links.filter((l) => !isDoc(l));
+  return `<article class="pj-card${pair ? ' is-pair' : ''}">
+  <a class="pj-media pj-${t.crop}" href="${esc(url(links[0].href, ctx))}" aria-label="${esc(name)} 사례 보기"><img src="${esc(url(t.image, ctx))}" alt="${esc(t.alt)}" loading="lazy"><span class="pj-badge">${esc(t.badge)}</span></a>
+  <h3>${icon(m.icon, ctx)}${esc(name)}</h3>
+  <p class="pj-line">${inline(m.line, ctx)}</p>
+  <div class="pj-actions">${links.map((l, i) => `<a class="button${i === 0 ? ' primary' : ''}" href="${esc(url(l.href, ctx))}"${ext(l.href)}>${esc(l.text)}${l.note ? ` <small>${esc(l.note)}</small>` : ''}</a>`).join('')}</div>
 </article>`;
 }
+const moreSection = (ctx, cls = 'section white') => `<section class="${cls}" id="more-work" aria-labelledby="more-title"><div class="wrap">
+  <div class="section-heading"><span class="micro">${esc(home.more.label)}</span><div><h2 id="more-title">${esc(moreHeading)}</h2><p>${esc(moreNote)}</p></div></div>
+  ${PROJECT_GROUPS.map(([g, names]) => `<div class="pj-group"><p class="pj-group-label">${esc(g)}</p><div class="pj-grid" style="--n:${names.length}">${names.map((n) => pjCard(n, ctx, names.length === 2)).join('\n')}</div></div>`).join('\n  ')}
+</div></section>`;
+
+const docPanel = (title, note, list, ctx, wide = false) => `<section class="doc-panel${wide ? ' is-wide' : ''}" aria-label="${esc(title)}">
+    <h3>${esc(title)}</h3>${note ? `<p>${esc(note)}</p>` : ''}
+    <ul class="doc-list">${list.map((d) => `<li><a class="doc-link" href="${esc(url(d.href, ctx))}"${ext(d.href)}><span class="doc-icon" aria-hidden="true">${DOC_SVG}</span><span class="doc-text">${esc(d.text)}</span></a></li>`).join('')}</ul>
+  </section>`;
+// Panel notes quote README's page table (/interview/<project>/, /screens/).
+const docsSection = (ctx, cls = 'section') => `<section class="${cls}" id="docs" aria-labelledby="docs-title"><div class="wrap">
+  <div class="section-heading"><span class="micro">문서</span><div><h2 id="docs-title">기획 문서 · 면접 노트 · 화면 모음</h2></div></div>
+  <div class="docs-grid">
+    <div class="docs-col">${docPanel('기획 문서', '', DOCS.plan, ctx)}${docPanel('화면 모음', '프로젝트별 화면·자료 전체 모음', DOCS.screens, ctx)}</div>
+    ${docPanel('면접 노트', '프로젝트별 1분 소개 · 3분 설명 · 예상 질문과 답변', DOCS.interview, ctx, true)}
+  </div>
+</div></section>`;
 
 const kpi = (k, ctx, cls) => `<div class="${cls}"><b>${esc(k.value)}</b><span>${esc(k.label)}</span><a href="${esc(url(k.href, ctx))}">${esc(k.who)}</a></div>`;
 const sectionHead = (sec, id, ctx, withNote = true) => `<div class="section-heading"><span class="micro">${esc(sec.label)}</span><div><h2 id="${id}">${inline(sec.heading, ctx)}</h2>${withNote && sec.note ? `<p>${inline(sec.note, ctx)}</p>` : ''}</div></div>`;
@@ -95,10 +160,6 @@ const casesGrid = (ctx) => `<section class="section" id="work" aria-labelledby="
   ${sectionHead(home.featured, 'work-title', ctx)}
   <div class="dz-cards">${home.featured.cards.map((c) => card(c, ctx)).join('\n')}</div>
 </div></section>`;
-const moreGrid = (ctx) => `<section class="section white" id="more-work" aria-labelledby="more-title"><div class="wrap">
-  ${sectionHead(home.more, 'more-title', ctx)}
-  <div class="more-grid">${home.more.items.map((m) => moreItem(m, ctx)).join('\n')}</div>
-</div></section>`;
 
 const BODIES = {
   // A · 제품 화면형: current frame, product photo on the right of the first screen, 3 cases in one row.
@@ -109,7 +170,8 @@ const BODIES = {
 </div></section>
 ${waysPlain(ctx)}
 ${casesGrid(ctx)}
-${moreGrid(ctx)}`,
+${moreSection(ctx)}
+${docsSection(ctx)}`,
 
   // B · 문서형: large type, photo plates under the intro, cases and the rest as numbered rows.
   b: (ctx) => `<section class="b-hero"><div class="wrap">
@@ -143,10 +205,8 @@ ${moreGrid(ctx)}`,
     ${media(c, ctx)}
   </article>`).join('\n')}</div>
 </div></section>
-<section class="section white" id="more-work" aria-labelledby="more-title"><div class="wrap">
-  ${sectionHead(home.more, 'more-title', ctx)}
-  <div class="b-more">${home.more.items.map((m) => moreItem(m, ctx)).join('\n')}</div>
-</div></section>`,
+${moreSection(ctx)}
+${docsSection(ctx)}`,
 
   // C · 대시보드형: dark hero panel, number tiles, bento tiles for cases, ways and the rest.
   c: (ctx) => `<section class="c-hero"><div class="wrap">
@@ -165,10 +225,8 @@ ${moreGrid(ctx)}`,
   ${sectionHead(home.featured, 'work-title', ctx)}
   <div class="c-bento">${home.featured.cards.map((c, i) => card(c, ctx, i === 0 ? ' c-big' : ' c-wide')).join('\n')}</div>
 </div></section>
-<section class="section c-sec" id="more-work" aria-labelledby="more-title"><div class="wrap">
-  ${sectionHead(home.more, 'more-title', ctx)}
-  <div class="c-more">${home.more.items.map((m) => moreItem(m, ctx)).join('\n')}</div>
-</div></section>`,
+${moreSection(ctx, 'section c-sec')}
+${docsSection(ctx, 'section c-sec')}`,
 
   // R · 추천안: A + a light number strip under the first screen (from C). Same section order as now.
   r: (ctx) => `<section class="split-hero"><div class="wrap">
@@ -181,7 +239,8 @@ ${moreGrid(ctx)}`,
 </div></section>
 ${waysPlain(ctx)}
 ${casesGrid(ctx)}
-${moreGrid(ctx)}`,
+${moreSection(ctx)}
+${docsSection(ctx)}`,
 };
 
 const DRAFTS = [
@@ -235,32 +294,40 @@ ${main}
 // Re-measure after layout changes and update these numbers (docs/plan.md 대화 24).
 const MEASURE = {
   now: { pcImg: 1303, moImg: 1733, pcH: 3971, moH: 5459, num: '사례 카드 안 · 1,302px', orphan: '있음 (2열에 3장)' },
-  a: { pcImg: 177, moImg: 494, pcH: 2835, moH: 5655, num: '사례 카드 안 · 1,282px', orphan: '없음' },
-  b: { pcImg: 629, moImg: 749, pcH: 4513, moH: 5790, num: '사례 행 안 · 2,111px', orphan: '없음 (한 줄에 1건)' },
-  c: { pcImg: 241, moImg: 494, pcH: 3146, moH: 6300, num: '첫 화면 안 · 687px', orphan: '없음' },
-  r: { pcImg: 177, moImg: 494, pcH: 3028, moH: 5954, num: '첫 화면 안 · 664px', orphan: '없음' },
+  a: { pcImg: 177, moImg: 494, pcH: 3795, moH: 6536, num: '사례 카드 안 · 1,282px', orphan: '없음' },
+  b: { pcImg: 629, moImg: 749, pcH: 5361, moH: 7061, num: '사례 행 안 · 2,111px', orphan: '없음 (한 줄에 1건)' },
+  c: { pcImg: 241, moImg: 494, pcH: 4028, moH: 7029, num: '첫 화면 안 · 687px', orphan: '없음' },
+  r: { pcImg: 177, moImg: 494, pcH: 3988, moH: 6835, num: '첫 화면 안 · 664px', orphan: '없음' },
+};
+// Before the "그 외" thumbnails and documents area were added (12-03, 대화 24 → 25).
+const BEFORE_MORE = { a: { pcH: 2835, moH: 5655 }, b: { pcH: 4513, moH: 5790 }, c: { pcH: 3146, moH: 6300 }, r: { pcH: 3028, moH: 5954 } };
+const px = (n) => `${n.toLocaleString('en-US')}px`;
+const vsNow = (key, k) => {
+  const d = Math.round((MEASURE[key][k] / MEASURE.now[k] - 1) * 100);
+  return d === 0 ? '지금과 비슷' : `지금보다 ${Math.abs(d)}% ${d > 0 ? '김' : '짧음'}`;
 };
 
+const M = MEASURE;
 const DETAIL = {
   a: {
     idea: '지금 틀(배경·헤더·글씨 규격)은 그대로 두고, 첫 화면 오른쪽에 MJ Dashboard PC·모바일 화면을 놓습니다. 사례 3개는 한 줄에 같은 높이로 놓습니다.',
     good: ['첫 화면에 실제 서비스 화면이 보임', '홈 전용 스타일만 바뀌어 다른 페이지 영향 없음', '사례 카드 3장이 한 줄로 정리되어 빈칸이 없음'],
-    bad: ['결과 숫자는 여전히 사례 카드 안(PC 1,282px)에서만 보임', '카드 폭이 384px로 좁아져 사례 사진 속 글자는 읽기 어려움', '모바일은 첫 화면 사진만큼 길어짐 (5,459 → 5,655px)'],
+    bad: [`결과 숫자는 여전히 사례 카드 안(PC ${M.a.num.split(' · ')[1]})에서만 보임`, '카드 폭이 384px로 좁아져 사례 사진 속 글자는 읽기 어려움', `모바일은 ${vsNow('a', 'moH')} (${px(M.now.moH)} → ${px(M.a.moH)})`],
   },
   b: {
-    idea: '보고서처럼 큰 제목과 굵은 줄로 구획합니다. 소개 아래에 MJ Dashboard 화면을 넓게 놓고, 사례와 그 외 자료는 번호가 붙은 행으로 읽게 합니다.',
-    good: ['사례마다 사진이 크고 역할·결과 표가 잘 읽힘', '그 외 자료가 표처럼 정리되어 찾기 쉬움'],
-    bad: ['PC 페이지가 가장 김 (4,513px, 지금보다 14% 김)', '사진은 PC 첫 화면 아래쪽(629px부터)에 일부만 보임', '제목 크기(최대 64px)가 사례 페이지 규격(34~46px)보다 큼'],
+    idea: '보고서처럼 큰 제목과 굵은 줄로 구획합니다. 소개 아래에 MJ Dashboard 화면을 넓게 놓고, 사례와 그 외 프로젝트는 번호가 붙은 행으로 읽게 합니다.',
+    good: ['사례마다 사진이 크고 역할·결과 표가 잘 읽힘', '그 외 프로젝트와 문서가 표처럼 정리되어 찾기 쉬움'],
+    bad: [`PC·모바일 모두 가장 김 (PC ${px(M.b.pcH)}, ${vsNow('b', 'pcH')})`, `사진은 PC 첫 화면 아래쪽(${px(M.b.pcImg)}부터)에 일부만 보임`, '제목 크기(최대 64px)가 사례 페이지 규격(34~46px)보다 큼'],
   },
   c: {
     idea: '어두운 첫 화면 패널에 MJ Dashboard 화면을 넣고, 결과 숫자 5개를 타일로 바로 아래 둡니다. 사례·일하는 방식·그 외도 모두 타일로 묶습니다.',
     good: ['결과 숫자 5개가 첫 화면 바로 아래에 보임', '"업무 도구를 만드는 사람"이라는 인상이 가장 강함'],
-    bad: ['어두운 첫 화면이 밝은 사례 페이지들과 달라 공통 틀 결정(11-30)과 어긋남', 'Wiki-ChatBot 숫자가 5개 중 3개로 한 사례에 치우침', '타일 크기가 달라 사례 간 비중이 달라 보임', '모바일이 가장 김 (6,300px)'],
+    bad: ['어두운 첫 화면이 밝은 사례 페이지들과 달라 공통 틀 결정(11-30)과 어긋남', 'Wiki-ChatBot 숫자가 5개 중 3개로 한 사례에 치우침', '타일 크기가 달라 사례 간 비중이 달라 보임'],
   },
   r: {
     idea: '시안 A를 바탕으로, 첫 화면 아래에 결과 숫자 띠(사례별 대표 숫자 4개)를 밝은 색으로 넣었습니다. 섹션 순서와 글은 지금과 같습니다.',
-    good: ['첫 화면에서 누구인지·실제 화면·결과 숫자를 함께 봄', '지금 틀을 유지해 홈 전용 스타일만 바꾸면 됨', '숫자는 모두 지금 홈에 이미 있는 문장에서 가져옴(생성 시 자동 확인)'],
-    bad: ['모바일은 지금보다 9% 김 (5,459 → 5,954px), 숫자 띠는 모바일 두 번째 화면(996px)에서 보임', '첫 화면 사진이 이전 양식 페이지(MJ Dashboard)로 연결됨 → 아래 "남는 문제" 참고'],
+    good: ['첫 화면에서 누구인지·실제 화면·결과 숫자를 함께 봄', `PC 길이는 ${vsNow('r', 'pcH')} (${px(M.r.pcH)})`, '숫자는 모두 지금 홈에 이미 있는 문장에서 가져옴(생성 시 자동 확인)'],
+    bad: [`모바일은 ${vsNow('r', 'moH')} (${px(M.now.moH)} → ${px(M.r.moH)}), 숫자 띠는 모바일 두 번째 화면(996px)에서 보임`, '첫 화면 사진이 이전 양식 페이지(MJ Dashboard)로 연결됨 → 아래 "남는 문제" 참고'],
   },
 };
 
@@ -292,7 +359,7 @@ function comparePage() {
   const main = `<section class="cmp-intro"><div class="wrap">
   <span class="label">메인 디자인 시안 · 2026-12-03</span>
   <h1>메인 페이지 시안 3개와 <em>추천안 1개</em></h1>
-  <p class="lead">첫 화면 사진은 요청대로 MJ Dashboard 공개 샘플 화면(PC·모바일, 가상 데이터)을 썼습니다. 네 안 모두 글은 지금 메인(content/home.json)과 같고, 바뀐 것은 배치와 모양입니다. 사례 카드의 사진은 각 사례의 실제 화면을 그대로 둡니다. 다른 서비스의 화면을 넣으면 사례를 잘못 보여 주기 때문입니다.</p>
+  <p class="lead">첫 화면 사진은 요청대로 MJ Dashboard 공개 샘플 화면(PC·모바일, 가상 데이터)을 썼습니다. 네 안 모두 글은 지금 메인(content/home.json)과 같고, 바뀐 것은 배치와 모양입니다. 사례 카드의 사진은 각 사례의 실제 화면을 그대로 둡니다. 다른 서비스의 화면을 넣으면 사례를 잘못 보여 주기 때문입니다. 네 안 모두 '그 외 프로젝트'는 썸네일 카드(서비스·운영 3 · 게임 2)로, 기획 문서·면접 노트·화면 모음은 '문서' 영역으로 따로 모았습니다.</p>
 </div></section>
 <section class="section white" aria-labelledby="why-title"><div class="wrap">
   <div class="section-heading"><span class="micro">지금 메인</span><div><h2 id="why-title">측정으로 본 지금 메인의 문제</h2><p>PC 1440×900, 모바일 390×844 화면에서 자동으로 쟀습니다.</p></div></div>
@@ -308,7 +375,7 @@ function comparePage() {
   <div class="cmp-list">${cardsHtml}</div>
 </div></section>
 <section class="section white" aria-labelledby="num-title"><div class="wrap">
-  <div class="section-heading"><span class="micro">측정</span><div><h2 id="num-title">숫자로 비교</h2><p>같은 조건(Pretendard 적용, 상단 시안 막대 제외)에서 쟀습니다. 네 안 모두 13px 미만 글씨 0, 대비 미달 0, 모바일 가로 스크롤 없음, 외부 요청 0입니다. 모바일은 첫 화면에 사진을 넣은 만큼 네 안 모두 지금보다 깁니다.</p></div></div>
+  <div class="section-heading"><span class="micro">측정</span><div><h2 id="num-title">숫자로 비교</h2><p>같은 조건(Pretendard 적용, 상단 시안 막대 제외)에서 쟀습니다. 네 안 모두 13px 미만 글씨 0, 대비 미달 0, 모바일 가로 스크롤 없음, 외부 요청 0입니다. 모바일은 첫 화면 사진과 '그 외' 썸네일·문서 영역이 더해져 네 안 모두 지금보다 깁니다. 썸네일·문서 영역을 넣기 전과 비교하면 추천안은 PC ${px(BEFORE_MORE.r.pcH)} → ${px(M.r.pcH)}, 모바일 ${px(BEFORE_MORE.r.moH)} → ${px(M.r.moH)}입니다.</p></div></div>
   <div class="cmp-table-wrap"><table class="data-table cmp-table"><thead><tr><th scope="col">안</th><th scope="col">첫 사진 위치 PC</th><th scope="col">첫 사진 위치 모바일</th><th scope="col">페이지 길이 PC</th><th scope="col">페이지 길이 모바일</th><th scope="col">결과 숫자 PC</th><th scope="col">사례 줄 빈칸</th></tr></thead><tbody>
   ${row('now', '지금 메인')}${row('a', '시안 A 제품 화면형')}${row('b', '시안 B 문서형')}${row('c', '시안 C 대시보드형')}${row('r', '추천안')}
   </tbody></table></div>
@@ -327,6 +394,7 @@ function comparePage() {
   <div class="body-col cmp-facts">
     <div><b>사진은 이전 양식 페이지로 연결됨</b><span>MJ Dashboard는 지금 '그 외'에 있는 이전 양식 사례입니다. 14번 점검에서 13px 미만 글씨가 179/296개였습니다. 첫 화면 사진을 보고 들어간 사람이 가장 오래된 양식을 먼저 보게 됩니다.</span></div>
     <div><b>대표 사례 3개와 첫 화면 사진이 다름</b><span>첫 화면 사진은 MJ Dashboard인데 바로 아래 사례는 Wiki-ChatBot·Mailwork·차곡입니다. 사진 설명에 서비스 이름과 '가상 데이터'를 적어 혼동을 줄였습니다.</span></div>
+    <div><b>면접 노트가 더 잘 보이게 됨</b><span>문서 영역에 면접 노트 8개 링크가 한곳에 모입니다. 11-30 검토(portfolio-review.md 3-7)는 답변 초안·"역할 확정 필요" 같은 문구가 있는 면접 노트 공개를 감점 위험으로 보고 비공개를 권했고, 결정 B2는 아직 미정입니다. B2를 정하기 전에는 이 영역에서 면접 노트를 빼고 기획 문서·화면 모음만 두는 방법도 있습니다.</span></div>
     <div><b>제안</b><span>추천안을 실제 메인에 적용한다면 MJ Dashboard를 공통 양식으로 옮기는 작업(시안 D 있음)을 다음 순서로 당기는 것을 권합니다. 옮기기 전에는 사진 링크를 그대로 두되 사진 설명에 '이전 양식'을 표시하는 방법도 있습니다.</span></div>
   </div>
 </div></section>`;
