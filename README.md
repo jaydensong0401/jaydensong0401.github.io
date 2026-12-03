@@ -32,6 +32,7 @@ https://jaydensong0401.github.io/
 - 프로젝트별 페이지: 각 폴더의 `index.html`.
 - `/resume/`는 로컬 이력 편집 앱(career-page)의 내용을 정적 HTML로 내보낸 페이지입니다. 편집 앱과 원본 데이터는 공개 저장소에 넣지 않으며, 전화번호는 빼고 이메일만 공개합니다.
 - 프로젝트의 실제 사용 로고·파비콘: `assets/brands/`.
+- 프로젝트 썸네일(1200×675 webp, 홈 카드·링크 미리보기용): `node tools/thumbs/build.mjs`로 만듭니다. Playwright(Chromium)가 필요합니다. 차곡 구조에 맞춘 추천안이고, 게임 두 개는 사례 페이지 첫 화면 이미지를 16:9로 맞춘 것입니다. 차곡의 `chagog/assets/cover.webp`는 사례 페이지 첫 화면용으로 그대로 둡니다.
 - 순위나 확정 프로젝트 순서를 부여하지 않고 AX·AI / 서비스·운영 / 게임으로 구분합니다.
 - 새 프로젝트는 폴더를 만들고 메인 페이지에 링크를 추가하면 됩니다.
 - 문제·해결 설명과 면접 노트 원문은 `content/explanations/`에 프로젝트별 JSON으로 나눠 관리합니다.
