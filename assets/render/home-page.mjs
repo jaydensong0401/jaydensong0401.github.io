@@ -25,7 +25,8 @@ function card(c, ctx) {
     <h3>${icon(c.icon, ctx)}${esc(c.name)}</h3>
     <p class="hc-line">${inline(c.line, ctx)}</p>
     ${meta}
-    <div class="actions">${buttons(c.links, ctx)}</div>
+    <div class="actions">${buttons(c.links, ctx)}</div>${c.legacy ? `
+    <a class="hc-old" href="${esc(url(c.legacy, ctx))}">이전 양식 보기</a>` : ''}
   </div>
 </article>`;
 }

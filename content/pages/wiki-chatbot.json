@@ -4,6 +4,7 @@
   "accent": "wiki",
   "navKey": "builds",
   "updated": "2026.12.01",
+  "legacy": "legacy/wiki-chatbot/",
   "sources": {
     "planning": [
       "content/planning/wiki-chatbot/README.md",

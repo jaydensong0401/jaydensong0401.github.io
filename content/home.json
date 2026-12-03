@@ -121,10 +121,10 @@
           "links": [
             {
               "text": "사례 보기 →",
-              "href": "visitor-system/",
-              "note": "이전 양식"
+              "href": "visitor-system/"
             }
-          ]
+          ],
+          "legacy": "legacy/visitor-system/"
         },
         {
           "name": "Mailwork",
@@ -159,7 +159,8 @@
               "text": "공개 데모 ↗",
               "href": "https://jaydensong0401.github.io/emailtask-dashboard/"
             }
-          ]
+          ],
+          "legacy": "legacy/mailwork/"
         },
         {
           "name": "Wiki-ChatBot",
@@ -189,7 +190,8 @@
               "text": "사례 보기 →",
               "href": "wiki-chatbot/"
             }
-          ]
+          ],
+          "legacy": "legacy/wiki-chatbot/"
         }
       ]
     },
@@ -218,10 +220,10 @@
           "links": [
             {
               "text": "사례 보기 →",
-              "href": "mj-dashboard/",
-              "note": "이전 양식"
+              "href": "mj-dashboard/"
             }
-          ]
+          ],
+          "legacy": "legacy/mj-dashboard/"
         },
         {
           "name": "차곡 가계부",
@@ -248,7 +250,8 @@
               "text": "차곡 열기 ↗",
               "href": "https://chagog.site/"
             }
-          ]
+          ],
+          "legacy": "legacy/chagog/"
         },
         {
           "name": "GLGYM",
@@ -269,10 +272,10 @@
           "links": [
             {
               "text": "사례 보기 →",
-              "href": "glgym/",
-              "note": "이전 양식"
+              "href": "glgym/"
             }
-          ]
+          ],
+          "legacy": "legacy/glgym/"
         }
       ]
     },
@@ -296,14 +299,14 @@
           "links": [
             {
               "text": "사례 보기 →",
-              "href": "last-track/",
-              "note": "이전 양식"
+              "href": "last-track/"
             },
             {
               "text": "플레이 ↗",
               "href": "https://last-track-protocol.ehwlfk2.workers.dev/"
             }
-          ]
+          ],
+          "legacy": "legacy/last-track/"
         },
         {
           "name": "What the Hatch?!",
@@ -318,21 +321,21 @@
           "links": [
             {
               "text": "사례 보기 →",
-              "href": "what-the-hatch/",
-              "note": "이전 양식"
+              "href": "what-the-hatch/"
             },
             {
               "text": "플레이 ↗",
               "href": "https://limitless-egg.pages.dev/"
             }
-          ]
+          ],
+          "legacy": "legacy/what-the-hatch/"
         }
       ]
     }
   ],
   "docs": {
     "label": "문서",
-    "heading": "기획 문서 · 면접 노트 · 화면 모음",
+    "heading": "기획 문서 · 면접 노트 · 화면 모음 · 이전 양식",
     "panels": [
       {
         "title": "기획 문서",
@@ -354,6 +357,20 @@
           {
             "text": "화면 모음",
             "href": "screens/"
+          }
+        ]
+      },
+      {
+        "title": "이전 양식",
+        "note": "2026.12.03 개편 전 메인과 사례 페이지 보관본",
+        "links": [
+          {
+            "text": "개편 전 메인 보기",
+            "href": "legacy/home/"
+          },
+          {
+            "text": "이전 양식 모아 보기 (사례 8개)",
+            "href": "legacy/"
           }
         ]
       },

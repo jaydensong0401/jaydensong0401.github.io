@@ -4,6 +4,7 @@
   "accent": "chagog",
   "navKey": "builds",
   "updated": "2026.12.02",
+  "legacy": "legacy/chagog/",
   "sources": {
     "planning": [
       "content/planning/chagog/README.md",
