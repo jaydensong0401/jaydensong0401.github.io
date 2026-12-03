@@ -41,7 +41,7 @@ https://jaydensong0401.github.io/
 - 개편 입력 양식과 페이지별 변경안(텍스트 초안): `docs/input-form.md`, `docs/page-changes/`.
 - 면접 노트 공부용 텍스트: `docs/interview-notes/` (원본은 `content/explanations/*.json`).
 - **개편 기획안(기준 문서): `docs/plan.md`.**
-- 디자인 규격 페이지 `preview/design-spec/`, 공통 스타일 `assets/common.css`, 내장 글꼴 `assets/fonts/pretendard/`(SIL OFL 1.1). Wiki-ChatBot 시범 페이지 `preview/wiki-chatbot/`. `preview/`는 검색 제외.
+- 디자인 규격 페이지 `preview/design-spec/`, 공통 스타일 `assets/common.css`, 내장 글꼴 `assets/fonts/pretendard/`(SIL OFL 1.1). Wiki-ChatBot 시범 페이지 `preview/wiki-chatbot/`. 메인 디자인 시안 `preview/home-designs/`(`node tools/site/home-designs.mjs`로 생성). `preview/`는 검색 제외.
 
 ## 프로젝트별 기획 기록
 

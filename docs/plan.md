@@ -1,6 +1,6 @@
 # 포트폴리오 개편 기획안
 
-- 최종 수정: 2026-12-02
+- 최종 수정: 2026-12-03
 - 작업 브랜치: `claude/sharp-shannon-wdi8ml` (배포 중인 `main`과 실제 사이트는 아직 바뀌지 않음)
 - 이 문서가 기준입니다. 다른 문서는 이 기획안의 세부 자료입니다 ([문서 목록](#10-문서-목록)).
 
@@ -62,6 +62,7 @@
 | 21 | 이력은 잘 봤는지 · 다른 페이지 점검과 반영 방안 · 프로젝트별로 여러 페이지인 것은 홈의 '그 외'로, 양식에 맞춘 것은 메인에 · 한 번에 PR 만들고 main에 합치기 | 전 페이지 점검(14번). Wiki-ChatBot을 공통 양식 실제 페이지로 생성(남은 확인 2개는 받은 답 기준 기본값으로). 메인을 공통 틀로 새로 생성: 위 '공통 양식으로 정리한 사례'(Wiki-ChatBot·차곡), 아래 '그 외 프로젝트와 자료'(이전 양식 사례, 기획 포트폴리오 전문·데모·기획서·면접 노트). 이전 설명 도구가 새 페이지를 덮어쓰지 않게 수정. robots.txt에 preview·docs·content·tools 제외. PR 생성 후 main 병합 | [14. 점검](#14-전-페이지-점검과-반영-방안-12-02) |
 | 22 | `/work/` 이력 페이지 진행 + 앞으로 할 작업 목록 | `content/pages/work.json`으로 공통 틀 `/work/` 생성(❓ 줄은 빼고). 메뉴 '업무 역량'·'연락처'(→ `/work/#contact`) 다시 켬, 메인 첫 화면에 '업무 역량·이력' 버튼. 작업 목록을 15번에 정리 | [work/index.html](../work/index.html), [15. 작업 목록](#15-작업-목록-12-02) |
 | 23 | Mailwork까지 옮긴 뒤 한 번에 main에 합치기 | `content/pages/mailwork.json`으로 공통 양식 `/mailwork/` 생성(❓ 줄 빼고, 회사 메일 서비스 이름은 쓰지 않음). 메인 '공통 양식 사례'에 Mailwork 추가, 데모·상세 기획서·면접 노트는 '그 외 › 공통 양식 사례의 추가 자료'로. `/work/`와 함께 PR → main 병합 | [mailwork/index.html](../mailwork/index.html) |
+| 24 | 메인(`/`) 디자인 시안 3개 + 추천안 1개, 사진은 MJ Dashboard 사진으로 (12-03) | 11-30 결정(지금 모양 유지)을 넘는 요청이라 실제 메인은 바꾸지 않고 `preview/`에 시안만 만듦. 지금 메인을 측정: 첫 사진이 PC 1,303px(1.4화면)·모바일 1,733px(2.1화면) 아래, 사례 3장을 2열에 놓아 빈칸, 사례 사진 인상이 제각각. 네 안 모두 글은 `content/home.json` 그대로, 13px·대비·내장 글꼴·공통 헤더 유지(측정 0건). MJ Dashboard 사진은 첫 화면에만 쓰고, 사례 카드는 각 사례의 실제 화면 유지(다른 서비스 화면을 넣으면 사례를 잘못 보여 줌). 추천안 = A + 결과 숫자 띠 | [시안 비교](../preview/home-designs/index.html) |
 
 ---
 
@@ -69,6 +70,10 @@
 
 | 날짜 | 결정 | 상태 |
 |---|---|---|
+| 12-03 | 메인 디자인 시안: A 제품 화면형 · B 문서형 · C 대시보드형 · **추천안(A + 결과 숫자 띠)**. 시안은 `preview/home-designs/`, 실제 메인은 고르기 전까지 그대로 | **확인 필요** — 8번 |
+| 12-03 | 메인 첫 화면 사진 = MJ Dashboard 공개 샘플 화면(PC·모바일, 가상 데이터). 사진 설명에 서비스 이름·'가상 데이터' 표시 | 요청 반영(시안) |
+| 12-03 | 메인 사례 카드 사진은 각 사례의 실제 화면을 유지하고, 같은 16:10 틀에 읽히는 부분만 잘라 보여 준다 | 제안(시안) |
+| 12-03 | 결과 숫자 띠는 지금 홈에 있는 문장만 인용한다. 문장이 바뀌면 시안 생성이 멈춘다(`tools/site/home-designs.mjs`) | 적용(시안) |
 | 11-30 | 디자인은 **지금 사이트 모양을 유지**하고 다섯 가지만 바꾼다: ① 사례 섹션 구조 ② 최소 13px ③ 대비 4.5:1 ④ Pretendard 내장 ⑤ 헤더 통일 | 확정 |
 | 11-30 | **공통 틀은 하나, 사례별 차이는 강조색 하나**. 브랜드 색과 로고는 유지. 헤더·메뉴·글씨 규격·섹션 모양은 모든 페이지 동일 | 확정 |
 | 11-30 | **부품 단위 설계**: 헤더, 요약 카드, 역할 표, 문제 카드, 결과 숫자, 화면 갤러리, 흐름도, 푸터 | 확정 |
@@ -211,6 +216,15 @@
 
 작성 위치는 [input-form.md](input-form.md)입니다. 메모 형태로 주셔도 됩니다.
 
+### 12-03 최신: 메인 디자인 시안 고르기
+
+[시안 비교 페이지](../preview/home-designs/index.html)에서 보고 골라 주세요. 고르시면 `assets/render/home-page.mjs`와 홈 전용 스타일만 바꿔 실제 메인을 다시 만듭니다(사례 페이지·공통 헤더는 그대로).
+
+| # | 고를 것 | 권장 |
+|---|---|---|
+| M1 | 시안 A · B · C · 추천안 중 하나 (섞어도 됨: 예 "추천안 + B의 그 외 목록") | 추천안 |
+| M2 | 첫 화면 사진이 연결되는 MJ Dashboard는 이전 양식 페이지(13px 미만 179/296). ① MJ Dashboard 공통 양식 전환을 다음 순서로 당기기 ② 전환 전까지 사진 설명에 '이전 양식' 표시 ③ 그대로 | ① (Q-D1~D3 답 필요) |
+
 ### 12-02 최신: 남은 질문은 [QUESTIONS.md](../content/site-text/QUESTIONS.md)에 있습니다
 
 > 1순위: Q-H1 직무 한 줄 · Q-R1 이력 페이지 위치 · Q-R2 공개 범위(회사명·연락처) · Q-H3 이력서 PDF · Q-C11 차곡 "AI 제안 → 내 결정" 장면 · Q-C1~C3 · Q-V1~V3 · Q-V5
@@ -317,6 +331,8 @@
 | [docs/interview-notes/](interview-notes/) | 면접 노트 공부용 텍스트 |
 | [preview/design-spec/](../preview/design-spec/index.html) | 디자인 규격 페이지 |
 | [preview/wiki-chatbot/](../preview/wiki-chatbot/index.html) | Wiki-ChatBot 시범 페이지 |
+| [preview/home-designs/](../preview/home-designs/index.html) | 메인 디자인 시안 3개 + 추천안, 측정 비교 (12-03) |
+| [tools/site/home-designs.mjs](../tools/site/home-designs.mjs) | 메인 시안 생성: `node tools/site/home-designs.mjs` |
 | [assets/common.css](../assets/common.css) | 공통 스타일 |
 | [content/site.json](../content/site.json) | 공통 글 (이름·메뉴·푸터) |
 | [content/pages/wiki-chatbot.json](../content/pages/wiki-chatbot.json) | Wiki-ChatBot 글 (내용 파일) |
@@ -357,6 +373,7 @@
 | 12-01 | 대화 16 반영: G2 변경("AI 에이전트"), 전 페이지 텍스트 시안 11개(`content/site-text/`), 작업 규칙 6번 추가, 질문 37개 정리 |
 | 12-02 | 대화 17·18 반영: main 병합, 시안 6개 재작성, 질문 분리, 13번 작업 계획 추가 |
 | 12-02 | 대화 19 반영: 13번 B~E 완료 |
+| 12-03 | 대화 24 반영: 메인 디자인 시안 3개 + 추천안 (`preview/home-designs/`), 결정 12-03·전달 M1·M2 추가 |
 
 ---
 
@@ -459,6 +476,7 @@
 ### C. 정리와 결정
 | | 작업 | 메모 |
 |---|---|---|
+| ⏳ | 메인 디자인 시안 선택 → 실제 메인 반영 | M1·M2 (8번) |
 | ⏳ | 면접 노트 `/interview/`: 사이트에 둘지(공통 틀로) / 뺄지 | 결정 B2 |
 | | 404 페이지 공통 틀 | 짧음 |
 | | 모든 사례 전환 후 이전 양식 전용 파일 정리 (`assets/portfolio.css`·`site.css`·`explanations.css`·`brand-system.css`, `tools/render-explanations.py`) | A 완료 후 |
