@@ -3,7 +3,7 @@
   "accent": "home",
   "sources": {
     "text": "content/site-text/01-home.md (H1-3 안 1, H1-4, H2, H4·H5·H6 12-03 개편), 11-career.md (경력 한 줄)",
-    "decision": "12-03: 추천안 적용. 숫자 띠 삭제. 사례 순서는 사내 활용 프로덕트(방문자·Mailwork·Wiki-ChatBot) → 1인 Builder Project(MJ Dashboard·차곡·GLGYM) → 게임(사용자 지정). 카드 설명은 사용자가 준 특징 설명"
+    "decision": "12-03: 추천안 적용. 숫자 띠 삭제. 사례 순서는 사내 활용 프로덕트(방문자·Mailwork·Wiki-ChatBot) → 1인 Builder Project(MJ Dashboard·차곡·GLGYM, 차곡 태그는 1인 운영) → 게임(사용자 지정). 카드 설명은 사용자가 준 특징 설명"
   },
   "meta": {
     "title": "Jayden Song | 서비스 기획 · AX · PM 포트폴리오",
@@ -159,7 +159,7 @@
           "imageAlt": "차곡 가계부 홈의 예시 장부",
           "badge": "예시 장부",
           "icon": "chagog/assets/symbol.svg",
-          "tag": "개인 사용",
+          "tag": "1인 운영",
           "line": "금융권 거래 내역 스크린샷을 자동으로 등록해 주는 가계부 서비스입니다.",
           "meta": [
             ["결과", "사용처 정확 일치 12 → 27건 / 37"]
