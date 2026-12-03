@@ -62,11 +62,14 @@
 | [09-last-track.md](09-last-track.md) | `/last-track/` | 게임 | L | 시안 · 질문 3 |
 | [10-screens.md](10-screens.md) | `/screens/` | 화면 모음 | S | 시안 |
 | [11-career.md](11-career.md) | `/work/` | 업무 역량·이력 | R | **실제 페이지 (12-02)** · 질문 4 |
+| [12-boutique-membership.md](12-boutique-membership.md) | `/boutique-membership/` | 업무 사례 1 | B | **빈칸 시안 (12-03)** · 시범 페이지, 빈칸 62 |
+| [13-genesis-lounge.md](13-genesis-lounge.md) | `/genesis-lounge/` | 업무 사례 2 | N | **빈칸 시안 (12-03)** · 시범 페이지, 빈칸 66 |
 | [QUESTIONS.md](QUESTIONS.md) | — | 남은 질문 | — | 12-02 |
 
 - 대표 사례는 섹션 9개(0 요약 ~ 8 회고), 기타·게임 사례는 판단 기준·회고를 줄인 짧은 구성입니다.
 
 - `/work/`(업무 역량)는 별도 준비 중이라 메뉴 자리만 잡아 두었습니다(00-common.md).
+- 업무 사례 12·13은 다른 시안과 달리 **빈칸(❓)을 노란 표시로 페이지에 넣어 둔 채** 시범 페이지를 만들었습니다(사용자가 채우는 양식, 12-03 요청). 노란 표시가 남아 있으면 실제 페이지 생성이 거부됩니다.
 - 사이트의 `/interview/` 면접 노트 페이지는 이 시안에 넣지 않았습니다. 공부용 텍스트는 `docs/interview-notes/`에 있습니다.
 
 ---
