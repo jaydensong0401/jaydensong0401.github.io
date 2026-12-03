@@ -17,7 +17,8 @@
   "meta": {
     "title": "Wiki-ChatBot · 사내 정책 질의응답 | Jayden Song",
     "description": "제네시스 전 차종의 혜택 정책을 사내 임직원이 질문하고 근거를 확인하는 챗봇. 기준을 정하고 승인하는 기획자와 조사·구현·대조를 맡은 AI 에이전트로 만들었습니다.",
-    "themeColor": "#8b5c36"
+    "themeColor": "#8b5c36",
+    "ogImage": "wiki-chatbot/assets/thumb.webp"
   },
   "brand": {
     "logo": "assets/brands/wiki-chatbot/logo.svg",

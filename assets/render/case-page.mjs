@@ -167,7 +167,10 @@ export function renderCasePage(site, page, opts = {}) {
 ${opts.noindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<title>${esc(page.meta.title)}</title>
 <meta name="description" content="${esc(page.meta.description)}">
 <meta name="theme-color" content="${esc(page.meta.themeColor)}">
-<link rel="icon" href="${esc(url(page.brand.favicon, ctx))}">
+${page.meta.ogImage ? `<meta property="og:title" content="${esc(page.meta.title)}">
+<meta property="og:description" content="${esc(page.meta.description)}">
+<meta property="og:image" content="https://jaydensong0401.github.io/${esc(page.meta.ogImage)}">
+` : ''}<link rel="icon" href="${esc(url(page.brand.favicon, ctx))}">
 <link rel="stylesheet" href="${ctx.root}assets/fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="${ctx.root}assets/common.css">
 ${opts.extraHead || ''}</head>
