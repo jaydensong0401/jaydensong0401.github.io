@@ -1,0 +1,165 @@
+// Resume page renderer (/resume/): same header, footer and type scale as the case pages.
+// Content: content/pages/resume.json. Its "content" key comes from the local career editor export
+// (python tools/site/resume-import.py); everything else is page settings kept in this repository.
+//
+// Projects that have a case page link to it with an absolute address (https://jaydensong0401.github.io/…)
+// so the link keeps working in a saved PDF too.
+//   cases[id].kind "case"    → same project: the whole item opens the case page
+//   cases[id].kind "related" → a case that grew out of this work: only the small link opens it
+import { esc, inline } from './case-page.mjs';
+
+const url = (href, ctx) => (/^(https?:|mailto:|#)/.test(href) ? href : ctx.root + href);
+const ext = (href) => (/^https?:/.test(href) ? ' rel="noopener noreferrer" target="_blank"' : '');
+const two = (n) => String(n).padStart(2, '0');
+const list = (arr, cls, ctx) => (arr?.length ? `<ul class="${cls}">${arr.map((x) => `<li>${inline(x, ctx)}</li>`).join('')}</ul>` : '');
+
+function caseLink(c, ctx, labels) {
+  const href = ctx.base + c.href;
+  const shown = href.replace(/^https?:\/\//, '');
+  const icon = c.icon ? `<img src="${esc(url(c.icon, ctx))}" alt="" width="18" height="18">` : '';
+  const words = c.kind === 'related'
+    ? `<span>${esc(labels.related)} <b>${esc(c.text)}</b></span>`
+    : `<span><b>${esc(c.text)}</b> ${esc(labels.caseVerb)}</span>`;
+  // A "case" item is already one big link (the title), so this copy is skipped by keyboard and screen readers.
+  const hide = c.kind === 'related' ? '' : ' tabindex="-1" aria-hidden="true"';
+  return `<a class="rs-case${c.kind === 'related' ? ' is-related' : ''}" data-accent-card="${esc(c.accent)}" href="${esc(href)}"${hide}>${icon}${words}<span class="rs-arrow" aria-hidden="true">→</span><span class="rs-url">${esc(shown)}</span></a>`;
+}
+
+function item(p, i, ctx, page) {
+  const c = page.cases?.[p.id];
+  const linked = c && c.kind !== 'related';
+  const title = linked
+    ? `<a class="rs-title" href="${esc(ctx.base + c.href)}">${inline(p.title, ctx)}<span class="sr-only"> · ${esc(c.text)} ${esc(page.labels.caseVerb)}</span></a>`
+    : inline(p.title, ctx);
+  const roles = p.roles?.length ? `<ul class="rs-roles" aria-label="역할">${p.roles.map((r) => `<li>${inline(r, ctx)}</li>`).join('')}</ul>` : '';
+  return `<article class="rs-item${linked ? ' is-linked' : ''}" id="${esc(p.id)}">
+  <div class="rs-side"><span class="rs-num">${two(i + 1)}</span><span class="rs-when">${inline(p.when, ctx)}</span></div>
+  <div class="rs-main">
+    ${p.category ? `<span class="rs-cat">${esc(p.category)}</span>` : ''}
+    <h3>${title}</h3>
+    ${p.client ? `<p class="rs-client">${inline(p.client, ctx)}</p>` : ''}
+    ${roles}
+    ${list(p.items, 'rs-points', ctx)}
+    ${c ? caseLink(c, ctx, page.labels) : ''}
+  </div>
+</article>`;
+}
+
+const items = (arr, ctx, page) => `<div class="rs-list">${arr.map((p, i) => item(p, i, ctx, page)).join('\n')}</div>`;
+
+const renderers = {
+  projects(sec, ctx, page) {
+    const award = sec.award ? `<p class="callout rs-award"><strong>✦ ${inline(sec.award.title, ctx)}</strong>${inline(sec.award.text, ctx)}</p>` : '';
+    return `${award}${items(sec.projects, ctx, page)}`;
+  },
+  career(sec, ctx, page) {
+    return sec.employers.map((e) => `<div class="rs-employer">
+  <div class="rs-employer-head">
+    <span class="rs-when">${inline(e.when, ctx)}</span>
+    <div>
+      <h3>${inline(e.name, ctx)}${e.role ? ` <small>${inline(e.role, ctx)}</small>` : ''}</h3>
+      ${e.overview ? `<p>${inline(e.overview, ctx)}</p>` : ''}
+      ${list(e.items, 'rs-points', ctx)}
+    </div>
+  </div>
+  ${items(e.projects, ctx, page)}
+</div>`).join('\n');
+  },
+  operations(sec, ctx) {
+    return `<div class="rs-ops">${sec.items.map((o) => `<article class="rs-op"><span class="label">${inline(o.cadence, ctx)}</span><h3>${inline(o.title, ctx)}</h3><p>${inline(o.text, ctx)}</p></article>`).join('')}</div>`;
+  },
+  education(sec, ctx) {
+    const rows = sec.items.map((e) => `<article class="rs-item"><div class="rs-side"><span class="rs-when">${inline(e.when, ctx)}</span></div><div class="rs-main"><h3>${inline(e.title, ctx)}</h3><p class="rs-client">${inline(e.text, ctx)}</p></div></article>`).join('');
+    const tools = sec.toolkit?.length ? `<div class="rs-toolkit">${sec.toolkit.map(([t, d]) => `<div><h3>${inline(t, ctx)}</h3><p>${inline(d, ctx)}</p></div>`).join('')}</div>` : '';
+    const q = sec.qualifications?.text ? `<p class="rs-qual"><b>${inline(sec.qualifications.title, ctx)}</b>${inline(sec.qualifications.text, ctx)}</p>` : '';
+    return `<div class="rs-list">${rows}</div>${tools}${q}`;
+  },
+};
+
+function hero(page, ctx) {
+  const pr = page.content.profile;
+  const L = page.labels;
+  const [line1, ...rest] = pr.title;
+  const skills = pr.expertise.map((s, i) => `<li><span class="rs-num">${two(i + 1)}</span><div><h3>${inline(s.title, ctx)}</h3><p>${inline(s.text, ctx)}</p></div></li>`).join('');
+  // facts: [label, text] or [label, text, href]. {email} / {material} come from the editor export.
+  const fill = (s) => String(s ?? '').replace('{email}', pr.email || '').replace('{material}', pr.material || '');
+  const facts = page.facts
+    .filter(([, v, href]) => fill(v) && (href === undefined || fill(href)))
+    .map(([k, v, href]) => {
+      const text = inline(fill(v), ctx);
+      const value = href ? `<a href="${esc(url(fill(href), ctx))}"${ext(fill(href))}>${text}</a>` : text;
+      return `<div><dt>${esc(k)}</dt><dd>${value}</dd></div>`;
+    }).join('');
+  const actions = [
+    `<button class="button primary" type="button" onclick="window.print()">${esc(L.print)}</button>`,
+    pr.email ? `<a class="button" href="mailto:${esc(pr.email)}">${esc(L.email)}</a>` : '',
+  ].join('');
+  return `<section class="wrap case-hero rs-hero" aria-labelledby="title">
+  <div class="case-hero-grid">
+    <div>
+      <p class="rs-person"><span class="brand-mark" aria-hidden="true">JS</span><b>${esc(pr.name)}</b><span>Jayden Song</span></p>
+      <span class="label">${inline(pr.role, ctx)}</span>
+      <h1 id="title">${inline(line1, ctx)}<br><em>${inline(rest.join(' '), ctx)}</em></h1>
+      <p class="lead">${inline(pr.lead, ctx)}</p>
+      <div class="actions">${actions}</div>
+    </div>
+    <aside class="hero-panel rs-skills" aria-labelledby="skills-title">
+      <b id="skills-title">${esc(L.expertise)}</b>
+      <ol>${skills}</ol>
+      ${pr.domains?.length ? `<p class="rs-domains">${pr.domains.map(esc).join('<span aria-hidden="true"> / </span>')}</p>` : ''}
+    </aside>
+  </div>
+  <dl class="case-meta rs-facts">${facts}</dl>
+  <div class="sum-box rs-highlights"><h2>${esc(L.highlights)}</h2>${list(page.content.highlights, '', ctx)}</div>
+</section>`;
+}
+
+export function renderResumePage(site, page, opts = {}) {
+  const ctx = { root: opts.root ?? '../', base: site.url, mode: opts.mode ?? 'preview', missing: [] };
+  const nav = site.nav.filter((n) => !n.hidden).map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
+  const toc = page.toc.map(([id, text]) => `<a href="#${esc(id)}">${esc(text)}</a>`).join('');
+  const names = Object.fromEntries(page.toc);
+  const sections = page.content.sections.map((sec, i) => {
+    const render = renderers[sec.type];
+    if (!render) throw new Error(`Unknown resume section type "${sec.type}"`);
+    const head = `<div class="section-heading"><span class="micro">${two(i + 1)} / ${esc(names[sec.id] || sec.eyebrow)}</span><div><h2 id="${esc(sec.id)}-title">${inline(sec.heading, ctx)}</h2>${sec.note ? `<p>${inline(sec.note, ctx)}</p>` : ''}</div></div>`;
+    return `<section class="section rs-section${i % 2 === 1 ? ' white' : ''}" id="${esc(sec.id)}" aria-labelledby="${esc(sec.id)}-title"><div class="wrap">${head}<div class="body-col">${render(sec, ctx, page)}</div></div></section>`;
+  }).join('\n');
+  const others = page.others.map((o) => `<a class="case-chip" href="${esc(url(o.href, ctx))}">${esc(o.text)}</a>`).join('');
+  const pr = page.content.profile;
+
+  const html = `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="tools/site/build.mjs">
+${opts.noindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<title>${esc(page.meta.title)}</title>
+<meta name="description" content="${esc(page.meta.description)}">
+<meta name="theme-color" content="${esc(page.meta.themeColor)}">
+${page.meta.canonical && !opts.noindex ? `<link rel="canonical" href="${esc(page.meta.canonical)}">\n` : ''}<link rel="icon" href="${esc(url(page.brand.favicon, ctx))}">
+<link rel="stylesheet" href="${ctx.root}assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="${ctx.root}assets/common.css">
+${opts.extraHead || ''}</head>
+<body data-accent="${esc(page.accent)}" class="resume">
+<a class="skip" href="#main">본문으로 이동</a>
+${opts.topBar || ''}
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="${ctx.root}"><span class="brand-mark">${esc(site.mark)}</span>${esc(site.name)}<small>${esc(site.tagline)}</small></a>
+  <nav class="nav" aria-label="주 메뉴">${nav}</nav>
+</div></header>
+<nav class="case-nav" aria-label="이력서 안 이동"><div class="wrap">
+  <span class="crumbs"><a href="${ctx.root}">포트폴리오</a> / <a href="${ctx.root}work/">업무 역량</a> / ${esc(page.name)}</span>
+  <span class="toc">${toc}</span>
+</div></nav>
+<main id="main">
+${hero(page, ctx)}
+${sections}
+<section class="wrap all-cases" aria-labelledby="more"><h2 id="more">${esc(page.othersTitle)}</h2><div>${others}</div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>${esc(site.footer.left.replace('{updated}', page.updated))}</span><span class="rs-footer-contact">${esc(pr.name)} · ${esc(pr.email)} · ${esc(ctx.base.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></div></footer>
+</body>
+</html>
+`;
+  return { html, missing: ctx.missing };
+}

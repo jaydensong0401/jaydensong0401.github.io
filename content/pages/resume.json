@@ -1,0 +1,755 @@
+{
+  "id": "resume",
+  "name": "이력서",
+  "accent": "home",
+  "navKey": "work",
+  "updated": "2026.12.03",
+  "sources": {
+    "content": "로컬 이력 편집 앱(career-page)에서 내보낸 이력서(2026-12-03 00:35 게시분). 'content'는 python tools/site/resume-import.py <내보낸 html>로만 바꿉니다. 전화번호는 넣지 않습니다.",
+    "cases": "프로젝트 id → 포트폴리오 사례 페이지. kind 'case' = 같은 프로젝트(항목 전체를 누르면 이동), 'related' = 업무에서 이어진 사례(링크만). 차곡 = 이력서의 모아 가계부, MJ Dashboard = 개인 대시보드, Mailwork = 메일 기반 업무 비서로 연결. 방문자 출입 관리 연결은 Q-V3 확인 전"
+  },
+  "meta": {
+    "title": "이력서 · 송민제 | Jayden Song",
+    "description": "제네시스 부티크와 제네시스 라운지의 서비스 기획·PM. 요구사항 정의부터 운영 반영까지, 기획·운영 경험에 데이터 분석과 AI·자동화를 연결하는 AX 기획자의 이력서.",
+    "themeColor": "#245f4b",
+    "canonical": "https://jaydensong0401.github.io/resume/"
+  },
+  "brand": {
+    "favicon": "assets/favicon.svg"
+  },
+  "toc": [
+    [
+      "ax",
+      "AX 프로젝트"
+    ],
+    [
+      "hackathon",
+      "해커톤"
+    ],
+    [
+      "personal",
+      "기타 프로젝트"
+    ],
+    [
+      "career",
+      "경력"
+    ],
+    [
+      "operations",
+      "정기 운영"
+    ],
+    [
+      "education",
+      "교육·스킬"
+    ]
+  ],
+  "labels": {
+    "expertise": "핵심 역량",
+    "highlights": "주요 성과",
+    "print": "인쇄 / PDF 저장",
+    "email": "이메일 보내기",
+    "caseVerb": "사례 보기",
+    "related": "관련 사례"
+  },
+  "facts": [
+    [
+      "경력",
+      "서비스 기획·PM · 2022.12 – 현재"
+    ],
+    [
+      "지금",
+      "(주)애피 · 주임 · 2024.03 – 재직 중"
+    ],
+    [
+      "이메일",
+      "{email}",
+      "mailto:{email}"
+    ],
+    [
+      "포트폴리오",
+      "jaydensong0401.github.io",
+      "https://jaydensong0401.github.io/"
+    ],
+    [
+      "자료",
+      "포트폴리오 자료 ↗",
+      "{material}"
+    ]
+  ],
+  "cases": {
+    "mail-assistant": {
+      "kind": "case",
+      "text": "Mailwork",
+      "href": "mailwork/",
+      "icon": "assets/brands/mailwork/favicon.svg",
+      "accent": "mailwork"
+    },
+    "moa": {
+      "kind": "case",
+      "text": "차곡 가계부",
+      "href": "chagog/",
+      "icon": "chagog/assets/symbol.svg",
+      "accent": "chagog"
+    },
+    "personal-dashboard": {
+      "kind": "case",
+      "text": "MJ Dashboard",
+      "href": "mj-dashboard/",
+      "icon": "assets/brands/mj-dashboard/favicon.svg",
+      "accent": "mj"
+    },
+    "last-track": {
+      "kind": "case",
+      "text": "LAST TRACK : PROTOCOL",
+      "href": "last-track/",
+      "icon": "assets/brands/last-track/favicon.png",
+      "accent": "lasttrack"
+    },
+    "what-the-hatch": {
+      "kind": "case",
+      "text": "What the Hatch?!",
+      "href": "what-the-hatch/",
+      "icon": "assets/brands/what-the-hatch/favicon.png",
+      "accent": "hatch"
+    },
+    "glgym": {
+      "kind": "case",
+      "text": "GLGYM",
+      "href": "glgym/",
+      "icon": "assets/brands/glgym/favicon.png",
+      "accent": "glgym"
+    },
+    "membership": {
+      "kind": "related",
+      "text": "Wiki-ChatBot",
+      "href": "wiki-chatbot/",
+      "icon": "assets/brands/wiki-chatbot/favicon.svg",
+      "accent": "wiki"
+    },
+    "privacy": {
+      "kind": "related",
+      "text": "방문자 출입 관리",
+      "href": "visitor-system/",
+      "icon": "assets/brands/visitor-system/favicon.png",
+      "accent": "visitor"
+    }
+  },
+  "othersTitle": "포트폴리오 사례 전체",
+  "others": [
+    {
+      "text": "방문자 출입 관리",
+      "href": "visitor-system/"
+    },
+    {
+      "text": "Mailwork",
+      "href": "mailwork/"
+    },
+    {
+      "text": "Wiki-ChatBot",
+      "href": "wiki-chatbot/"
+    },
+    {
+      "text": "MJ Dashboard",
+      "href": "mj-dashboard/"
+    },
+    {
+      "text": "차곡 가계부",
+      "href": "chagog/"
+    },
+    {
+      "text": "GLGYM",
+      "href": "glgym/"
+    },
+    {
+      "text": "LAST TRACK : PROTOCOL",
+      "href": "last-track/"
+    },
+    {
+      "text": "What the Hatch?!",
+      "href": "what-the-hatch/"
+    }
+  ],
+  "content": {
+    "profile": {
+      "role": "AX 기획자 · 서비스 기획 · PM (5년 차)",
+      "name": "송민제",
+      "title": [
+        "업무 프로세스를",
+        "데이터와 AI로 다시 설계합니다."
+      ],
+      "lead": "제네시스 부티크와 제네시스 라운지의 서비스 기획·PM의 역할로 요구사항 정의부터 운영 반영까지 진행했습니다. 현장에서 쌓은 기획·운영 경험에 데이터 분석과 AI·자동화를 연결하며 AX 기획으로 영역을 넓히고 있습니다.",
+      "email": "mjsong0401@gmail.com",
+      "material": "https://drive.google.com/file/d/1C6IxeSoM1cX-ndVsJhTUne_Yu1zWmWlc/view?usp=drive_link",
+      "domains": [
+        "AI TRANSFORMATION",
+        "SERVICE PLANNING",
+        "DATA"
+      ],
+      "expertise": [
+        {
+          "title": "서비스·운영 기획",
+          "text": "요구사항 정의 · 화면설계 · CRM · 운영 정책"
+        },
+        {
+          "title": "AI·업무 자동화",
+          "text": "메일 업무 비서 · AI 협업 · OCR · 자동화 흐름"
+        },
+        {
+          "title": "데이터 분석",
+          "text": "고객 세분화 · KPI · 퍼널 분석 · 시각화"
+        },
+        {
+          "title": "QA·프로젝트 관리",
+          "text": "테스트 케이스 · 일정 조율 · 검수 · 운영 반영"
+        }
+      ]
+    },
+    "highlights": [
+      "OpenAI Game Builders Seoul 2026 본선 진출 : 지원 1,000팀 중 40팀",
+      "제네시스 라운지 예약 시스템 신규 기능 4건 기획부터 반영까지 진행 (단체 대관·코스 다이닝, 이용시간 조율, 예약 취소 알림, 예약 차단 기능UI 기획)",
+      "제네시스 멤버십 전 차종 개편(2026. 6.): 전 차종 차급별 오퍼링 개편으로 FRONT, CRM 기획",
+      "노션 업무 보고 템플릿·운영 매뉴얼·QA 양식을 정비해 팀의 보고·검수 기준 표준화",
+      "데이터 분석 팀 프로젝트에서 카드사 데이터 분석 고객 세분화·VIP 스코어링 모델 설계",
+      "애피 벤처기업 등록 대응: PCT 출원, 공공기관 기술이전 2건 대응"
+    ],
+    "sections": [
+      {
+        "id": "ax",
+        "eyebrow": "AI TRANSFORMATION",
+        "heading": "업무의 흐름을 바꾸는 AX",
+        "note": "핵심 프로젝트 5개",
+        "type": "projects",
+        "projects": [
+          {
+            "id": "mail-assistant",
+            "when": "개인 프로젝트",
+            "category": "WORKFLOW AX",
+            "title": "메일 기반 업무 비서",
+            "client": "AI_Agent_dashboard",
+            "roles": [
+              "기획",
+              "구축"
+            ],
+            "items": [
+              "업무 메일에서 할 일·결정사항·담당자·기한을 추출해 프로젝트별로 정리하는 AI 대시보드.",
+              "메일 수집부터 업무 구조화, 진행 상태 확인, 완료·제외 피드백까지 연결해 반복적인 업무 정리를 지원."
+            ]
+          },
+          {
+            "id": "teamchat",
+            "when": "개인 프로젝트",
+            "category": "AGENT COLLABORATION",
+            "title": "LLM TeamChat",
+            "client": "AI 협업 플랫폼",
+            "roles": [
+              "기획",
+              "구축"
+            ],
+            "items": [
+              "역할별 AI가 기획·개발·검토 업무를 분담하고, 작업 기록과 결과물을 관리하는 협업 플랫폼.",
+              "목표 설정 → 업무 배정 → 실행 → 독립 검토 → 보고 흐름을 구성하고, 결정사항·담당자별 기여·토큰 사용량을 연결."
+            ]
+          },
+          {
+            "id": "moa",
+            "when": "개인 프로젝트",
+            "category": "FINANCE AX",
+            "title": "모아 가계부",
+            "client": "개인 재무관리 서비스",
+            "roles": [
+              "기획",
+              "구축"
+            ],
+            "items": [
+              "OCR 기반 금융 정보 입력과 소비·예산·투자·예금 관리를 통합한 개인 재무관리 서비스.",
+              "사진 입력 → 사용자 확인 → 기록·분석 흐름과 관리자 OCR 검수 기능을 설계하고, AI 설명·피드백 기능을 접목 중."
+            ]
+          },
+          {
+            "id": "personal-dashboard",
+            "when": "2026.08 – 현재",
+            "category": "PERSONAL PRODUCTIVITY",
+            "title": "개인 대시보드",
+            "client": "개인 업무·정보 통합 대시보드",
+            "roles": [
+              "기획",
+              "구축"
+            ],
+            "items": [
+              "AX 뉴스, 주식·공시 일정, 이메일, 블로그, 해커톤, 일정 등 6개 영역을 한곳에서 관리하도록 설계.",
+              "n8n 기반 뉴스 수집 자동화와 메일 AI 분석·블로그 초안 생성 기능을 연결해 정보 확인과 업무 정리를 지원."
+            ]
+          },
+          {
+            "id": "idea-service",
+            "when": "기획 단계",
+            "category": "IDEA DEVELOPMENT",
+            "title": "아이디어 메모·분류·확장 서비스",
+            "client": "개인 지식·아이디어 관리",
+            "roles": [
+              "서비스 기획"
+            ],
+            "items": [
+              "메모한 생각을 AI가 분류하고 관련 아이디어를 연결해, 구체적인 서비스 기획과 실행 과제로 발전시키는 서비스 구상.",
+              "사용자 문제·대상·핵심 기능·검증할 가설을 구조화하고, 메모의 재발견과 실행을 돕는 흐름을 기획."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hackathon",
+        "eyebrow": "HACKATHON",
+        "heading": "게임으로 확장한 기획 경험",
+        "note": "기획자로 참여",
+        "type": "projects",
+        "projects": [
+          {
+            "id": "last-track",
+            "when": "2026",
+            "category": "STRATEGY & PSYCHOLOGY",
+            "title": "LAST TRACK : PROTOCOL",
+            "client": "3D 심리전 게임",
+            "roles": [
+              "게임 기획"
+            ],
+            "items": [
+              "상대의 행동을 예측하고 전략적으로 선택하는 3D 심리전 게임.",
+              "게임의 분위기·시나리오·연출과 플레이 경험을 중심으로 기획에 참여."
+            ]
+          },
+          {
+            "id": "what-the-hatch",
+            "when": "2026",
+            "category": "GROWTH & COLLECTION",
+            "title": "What the Hatch?!",
+            "client": "성장·탈출·부화 게임",
+            "roles": [
+              "게임 기획"
+            ],
+            "items": [
+              "알을 성장시키며 탈출을 시도하고, 플레이 기록에 따라 다양한 생명체를 부화·수집하는 게임.",
+              "성장·탈출·부화·도감 수집으로 이어지는 플레이 흐름과 콘텐츠를 기획."
+            ]
+          }
+        ],
+        "award": {
+          "title": "OpenAI Game Builders Seoul 2026 본선 진출",
+          "text": "약 1,000팀 중 본선 40팀 선정. 게임의 콘셉트와 플레이 경험을 구체화했습니다."
+        }
+      },
+      {
+        "id": "personal",
+        "eyebrow": "SIDE PROJECTS & DATA",
+        "heading": "만들고, 분석하고, 운영한 경험",
+        "note": "콘텐츠 · 서비스 · 자동화 · 데이터",
+        "type": "projects",
+        "projects": [
+          {
+            "id": "ax-cardnews",
+            "when": "개인 프로젝트",
+            "category": "CONTENT",
+            "title": "직장인 AX 카드뉴스",
+            "client": "Instagram · @ax.ai.song",
+            "roles": [
+              "기획",
+              "제작",
+              "운영"
+            ],
+            "items": [
+              "AI 전환(AX) 개념을 직장인 눈높이로 설명하는 인스타그램 카드뉴스 시리즈 운영",
+              "1080×1350 규격의 일관된 에디토리얼 디자인 시스템으로 제작"
+            ]
+          },
+          {
+            "id": "glgym",
+            "when": "개인 프로젝트",
+            "category": "SERVICE & OPERATIONS",
+            "title": "GLGYM 체육관 관리 웹앱",
+            "client": "예약·회원권·시간표 운영",
+            "roles": [
+              "기획",
+              "구축"
+            ],
+            "items": [
+              "Next.js·PostgreSQL 기반 웹앱을 기획하고 Vercel에 배포",
+              "이용약관·개인정보처리방침과 운영 정책 문서 작성",
+              "CLI 개발 요구사항을 24단계 빌드 계획으로 구조화"
+            ]
+          },
+          {
+            "id": "slack-bot",
+            "when": "개인 프로젝트",
+            "category": "AUTOMATION",
+            "title": "Slack 업무 자동화 봇",
+            "client": "뉴스·날씨 브리핑",
+            "roles": [
+              "기획",
+              "구축"
+            ],
+            "items": [
+              "GitHub Actions 기반 Slack 봇 제작: 데일리 뉴스 브리핑, 날씨 기반 옷차림 추천"
+            ]
+          },
+          {
+            "id": "vip-scoring",
+            "when": "팀 프로젝트",
+            "category": "DATA ANALYSIS",
+            "title": "신용카드 고객 세분화·VIP 스코어링",
+            "client": "고객 행동 데이터 분석",
+            "roles": [
+              "데이터 분석"
+            ],
+            "items": [
+              "통합 점수(Doc Score) 기반 VIP 고객 스코어링 모델 설계",
+              "K-means 군집화와 여러 분류 기준을 통합해 9개 세그먼트(G0–G7, GR) 분류 체계 도출",
+              "카드론·리볼빙·현금서비스 추이 시각화 대시보드 제작"
+            ]
+          },
+          {
+            "id": "sns-commerce",
+            "when": "팀 프로젝트",
+            "category": "DATA ANALYSIS",
+            "title": "SNS → 이커머스 트렌드 분석",
+            "client": "콘텐츠 화제성과 판매 흐름 분석",
+            "roles": [
+              "데이터 분석"
+            ],
+            "items": [
+              "불닭볶음면·두쫀쿠·소금빵·탕후루의 SNS 화제성과 이커머스 판매 흐름 비교 분석"
+            ]
+          },
+          {
+            "id": "next-neighborhood",
+            "when": "2024.01 · 2주",
+            "category": "NO-CODE",
+            "title": "옆동네 — 지인 소개팅 서비스",
+            "client": "노코드 서비스",
+            "roles": [
+              "기획",
+              "운영"
+            ],
+            "items": [
+              "노션 템플릿과 구글 폼만으로 개발 없이 서비스 출시"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "career",
+        "eyebrow": "PROFESSIONAL EXPERIENCE",
+        "heading": "서비스 기획 경력",
+        "note": "요구사항 정의부터 운영 반영까지",
+        "type": "career",
+        "employers": [
+          {
+            "when": "2024.03 – 재직 중",
+            "name": "(주)애피",
+            "role": "주임",
+            "overview": "현대자동차 1차 협력사. 제네시스 부티크(B2C·B2B) 운영 기획·PM, 신라호텔 제네시스 라운지 예약 서비스 기획, 개인정보보호 담당",
+            "items": [
+              "일일·월간 업무 보고 노션 템플릿과 매뉴얼을 만들어 팀 보고 체계 정비",
+              "QA 양식을 만들어 검수 기준 표준화",
+              "청주 POS·이카운트 물류·라운지 운영사 매뉴얼 작성",
+              "제네시스 챔피언십(2024·2025)·HMG 드라이빙센터 현장 지원: 부스 운영, 재고 관리, 고객 응대"
+            ],
+            "projects": [
+              {
+                "id": "membership",
+                "when": "2025 – 현재",
+                "category": "MEMBERSHIP",
+                "title": "제네시스 부티크 멤버십 개편·신규 서비스",
+                "client": "현대자동차 제네시스",
+                "roles": [
+                  "서비스 기획",
+                  "CRM·FRONT 기획",
+                  "QA",
+                  "매뉴얼"
+                ],
+                "items": [
+                  "2026 제네시스 멤버십 전 차종 개편: 차급별(90·80) 오퍼링 정리, EV 차종 목록 와이어프레임, QR 랜딩·올인원 케어 페이지 UI 기획, 6월 운영 반영",
+                  "익스클루시브(G90급 오너 VIP 혜택) 신규 서비스 3종(제네시스 프라이빗 다이닝·제주 시그니처 스테이·컬트 와인 셀렉션 정기구독) 화면설계서(CRM·FRONT)·정산 탭·TC·QA·매뉴얼",
+                  "익스클루시브 취소 시 상태 변경·연장 이력 관리 CRM 기능 기획 및 테스트",
+                  "프리빌리지: GV60 EV 카케어·마그마 기프트, 세스코 공간케어 오퍼링·정책 v2.0 정비",
+                  "멤버십 혜택 통합과제(G80·G70 신규 차종), 현대카드 PLCC 2.0 멤버십 페이지 PC/MO UI 기획, GV90 신규 서비스 요구사항 분석·매뉴얼 제작"
+                ]
+              },
+              {
+                "id": "lounge",
+                "when": "2025 – 현재",
+                "category": "RESERVATION",
+                "title": "신라호텔 제네시스 라운지 예약 시스템",
+                "client": "현대자동차 제네시스",
+                "roles": [
+                  "기능 정의",
+                  "화면설계",
+                  "TC·QA"
+                ],
+                "items": [
+                  "단체 대관·일요일 한정 4코스(런치·디너) 프로그램 추가: 슬롯 일괄 차단, 1~30명 제한, 30분 간격 예약 규칙 정의, 화면설계서·TC 작성",
+                  "예약 이용시간 조율(체크아웃 후 확보·연장), 관리자 예약 블락, 다이닝 코스·단품 동시간대 예약 기능 기획 및 테스트",
+                  "예약 취소 알림: 컨시어지·라운지 현장·공급사 등 주체별 수신 분기 정의, TC 작성 및 테스트",
+                  "민감정보(알레르기 등) 열람 권한 제한 및 동의 영역 UI 기획, UX Writing"
+                ]
+              },
+              {
+                "id": "commerce",
+                "when": "2025.12 – 현재",
+                "category": "COMMERCE",
+                "title": "제네시스 부티크 커머스 기능 개선·프로모션",
+                "client": "현대자동차 제네시스",
+                "roles": [
+                  "UI 기획",
+                  "QA",
+                  "UX Writing",
+                  "운영 반영"
+                ],
+                "items": [
+                  "워런티플러스 판매 개선 프로모션: 주문완료·상품상세·이벤트·앱 검색 4개 지점 배너 UI 기획 및 반영",
+                  "카드사 무이자 할부 등록 CRM 기획, 상품 옵션 세션 유지, 타이어장착점 지도 UI 개선",
+                  "알림톡 신규 템플릿 UX Writing 및 카카오 심사 등록",
+                  "공급가·정산 데이터·가격 변동 모니터링, 시즌 이벤트 페이지 반영 관리"
+                ]
+              },
+              {
+                "id": "boutique-operations",
+                "when": "2024.03 – 2025",
+                "category": "OPERATIONS",
+                "title": "제네시스 부티크 운영·약관 기획",
+                "client": "현대자동차 제네시스",
+                "roles": [
+                  "서비스 기획",
+                  "B2B 운영"
+                ],
+                "items": [
+                  "B2C·B2B몰 개인정보 처리방침·이용약관 개정 및 페이지 기획",
+                  "회원가입 약관동의 페이지 개선, 견적 신청 페이지 약관동의 기획",
+                  "B2C CRM 필요 항목 개선 및 '다운로드 사유' 팝업 기획",
+                  "제네시스 마그마 컬렉션(현대자동차 투자 상품) 물류 관리, B2B 재고·배송 관리, 현대자동차·계열사 임직원 요청 물품 대응"
+                ]
+              },
+              {
+                "id": "privacy",
+                "when": "2024 – 현재",
+                "category": "PRIVACY & SECURITY",
+                "title": "개인정보보호·정보보안 실무",
+                "client": "제네시스 부티크 · 애피",
+                "roles": [
+                  "개인정보보호 담당",
+                  "동의 항목 개정",
+                  "월별 점검"
+                ],
+                "items": [
+                  "구매 페이지 개인정보 처리방침·제3자 제공 동의 개정: 상품군별 수집 항목 정리, 동의서 증적 관리",
+                  "ISMS 사후 관리: 개인정보 월별 점검, 공급사 계정 관리 프로세스 과제 도출",
+                  "사무실 방문자 출입기록 전자결재 시스템 기획·운영 반영",
+                  "입·퇴사자 보호서약서 관리, 월별 정기 점검 회의"
+                ]
+              },
+              {
+                "id": "admin",
+                "when": "2025.09 – 2026.07",
+                "category": "ADMINISTRATION",
+                "title": "현정협 사무국 관리자·CRM 기능",
+                "client": "현대정비가맹점 협동조합연합회",
+                "roles": [
+                  "기능 정의",
+                  "테스트"
+                ],
+                "items": [
+                  "사무국 관리자 회원 검색·비밀번호 초기화 권한 기능 정의, 개발계 테스트, 운영 반영",
+                  "CRM 연합회 소식·배너 기능 기획"
+                ]
+              },
+              {
+                "id": "business",
+                "when": "2025 – 2026",
+                "category": "BUSINESS SUPPORT",
+                "title": "애피 사업·인증 대응",
+                "client": "애피(자사)",
+                "roles": [
+                  "대외 인증·계약 대응",
+                  "회사 홈페이지 기획"
+                ],
+                "items": [
+                  "벤처기업 등록 승인: 제네시스 부티크 기능 PCT 출원, 기술보증기금 실사 대응",
+                  "에너지 공기업(서부·동부발전)·한국지역난방공사 기술이전 대응, 공공기관 기술이전 2건 승인·계약",
+                  "기업부설연구소 실사, ISO 인증 심사 지원(시큐케어), 이노비즈·수출의탑 지원 서류 작성",
+                  "회사 홈페이지(corp.eeppii.com) 전체 기획·구축, 물류·IT 컨셉 리뉴얼"
+                ]
+              }
+            ]
+          },
+          {
+            "when": "2023.03 – 2024.02",
+            "name": "(주)키베이스",
+            "role": "사원",
+            "overview": "서비스 기획·PM. Cetaphil Pro 쇼핑몰 구축·운영, The Cares 기획, 고객사 서비스 QA",
+            "items": [],
+            "projects": [
+              {
+                "id": "cetaphil",
+                "when": "2023.08 – 2023.09",
+                "category": "COMMERCE",
+                "title": "Cetaphil Pro 쇼핑몰 (의사 전용)",
+                "client": "갈더마",
+                "roles": [
+                  "서비스 기획·PM (기획 100%)"
+                ],
+                "items": [
+                  "고객 요구사항 수렴 및 구축 기획: 메인·판매처 찾기·브랜드·무료 샘플 신청 페이지 스토리보드 작성",
+                  "의사 커뮤니티 KEYMEDI SSO 로그인 연동(키메디 API) 기획 및 QA",
+                  "개발 일정 조율, 오픈·시즌 판매 촉진 이벤트 기획, 매출 보고 양식 제작",
+                  "제품 발주·물류센터 입출고 관리, 영업용 사용자 매뉴얼 브로슈어·FAQ 작성"
+                ]
+              },
+              {
+                "id": "the-cares",
+                "when": "2023.11 – 2024.01",
+                "category": "SERVICE PLANNING",
+                "title": "The Cares (임상·생동성시험 모집 서비스)",
+                "client": "키베이스",
+                "roles": [
+                  "PM(서브)·서비스 기획"
+                ],
+                "items": [
+                  "시험 등록·신청 플로우와 모집공고 검색·필터링 기능 기획",
+                  "모집공고·이벤트·공지사항·1:1 문의 페이지 PC/MO 스토리보드 작성",
+                  "이용약관·개인정보처리방침 작성"
+                ]
+              },
+              {
+                "id": "client-qa",
+                "when": "2023.04 – 2023.12",
+                "category": "QUALITY ASSURANCE",
+                "title": "고객사 서비스 QA 4건",
+                "client": "키베이스 고객사",
+                "roles": [
+                  "TC 작성·QA"
+                ],
+                "items": [
+                  "SELTA SQUARE(약물 감시 플랫폼) TC 1,000개 이상 작성",
+                  "KEYCAST(라이브 방송)·KEYMATCH(HR 솔루션) TC 작성·QA, UI 수정 제안",
+                  "보물온다(중고거래 플랫폼) TC 작성·QA"
+                ]
+              }
+            ]
+          },
+          {
+            "when": "2022.12 – 2023.02",
+            "name": "NHN AD(주)",
+            "role": "인턴",
+            "overview": "광고 솔루션 NABUS 신규 기능 기획",
+            "items": [],
+            "projects": [
+              {
+                "id": "nabus",
+                "when": "2022.12 – 2023.02",
+                "category": "AD TECH",
+                "title": "NABUS 광고 솔루션 신규 기능",
+                "client": "NHN AD",
+                "roles": [
+                  "서비스 기획 (참여율 90%)"
+                ],
+                "items": [
+                  "'쇼핑 인기 검색어'·'네이버 쇼핑 실시간 키워드' 추출 기능 기획: 고객 요청 수렴, 화면설계서 작성, QA",
+                  "NABUS 2.0 고도화 준비: 광고 솔루션 레퍼런스 조사 및 MVP 설정",
+                  "2.0 알림 문구 UX Writing, 신규 기능 소개 DM 이미지 기획"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "eyebrow": "CONTINUOUS OPERATIONS",
+        "heading": "정기 운영 업무",
+        "note": "서비스를 지속하는 일",
+        "type": "operations",
+        "items": [
+          {
+            "cadence": "주 2회 · 목·금",
+            "title": "매출·이용 통계 보고",
+            "text": "제네시스 부티크 월간 매출과 기프트·프리빌리지 이용 통계 확인·보고."
+          },
+          {
+            "cadence": "매주 월요일",
+            "title": "호텔 라운지 주간보고",
+            "text": "Google Analytics로 라운지 유입을 분석하고 주간보고 자료 작성."
+          },
+          {
+            "cadence": "매월",
+            "title": "카드사별 무이자 할부 안내",
+            "text": "개발계·운영계 공지 작성과 상품 구매 결제 혜택 CRM 등록."
+          },
+          {
+            "cadence": "수시",
+            "title": "신규 프로그램 모니터링",
+            "text": "단체 대관·코스 다이닝 오픈 후 운영 상태 점검."
+          },
+          {
+            "cadence": "수시",
+            "title": "익스클루시브 혜택 연장 대응",
+            "text": "혜택 연장 요청 확인과 메일 회신."
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "eyebrow": "LEARNING & TOOLKIT",
+        "heading": "교육 · 스킬 · 자격",
+        "note": "기획의 실행 범위를 넓히는 학습",
+        "type": "education",
+        "items": [
+          {
+            "when": "2026",
+            "title": "InnerCircle 데이터 분석가 과정",
+            "text": "퍼널·세그먼트 분석, 인과관계 추론, 핀테크 데이터 분석, API 데이터 수집, RAG 챗봇 실습"
+          },
+          {
+            "when": "2022.08 – 2023.02",
+            "title": "패스트캠퍼스 한번에 끝내는 서비스 기획의 모든 것 초격차 패키지",
+            "text": "목표·로드맵·요구사항·WBS, IA·와이어프레임·스토리보드, 이커머스 역기획"
+          },
+          {
+            "when": "2022.07 – 2022.08",
+            "title": "코멘토 서비스 기획 실무체험 직무부트캠프",
+            "text": "시장·서비스 분석, MVP 설정, 기능 정의, 와이어프레임·스토리보드"
+          },
+          {
+            "when": "2021.05 – 2021.11",
+            "title": "쌍용교육센터 Java & JavaScript 반응형 웹개발자 양성 과정 수료",
+            "text": "유기견 입양 서비스 프로젝트 PM·프론트 개발, Oracle SQL 데이터 추출"
+          },
+          {
+            "when": "2014.04 – 2019.02",
+            "title": "대구대학교",
+            "text": "경제학과 졸업."
+          }
+        ],
+        "toolkit": [
+          [
+            "AI·자동화",
+            "Claude Code · MCP · n8n · GitHub Actions"
+          ],
+          [
+            "데이터",
+            "SQL · BigQuery · pandas · Google Analytics · Excel"
+          ],
+          [
+            "기획·협업",
+            "Figma · PowerPoint · Notion · Word · ClickUp · Slack"
+          ],
+          [
+            "개발 기초",
+            "HTML · CSS · JavaScript · Java"
+          ]
+        ],
+        "qualifications": {
+          "title": "자격",
+          "text": "ITQ 정보기술자격 엑셀(B)·워드(A)·파워포인트(A)"
+        }
+      }
+    ]
+  }
+}

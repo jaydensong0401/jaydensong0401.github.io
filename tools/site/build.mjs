@@ -2,12 +2,14 @@
 //   node tools/site/build.mjs wiki-chatbot            → preview/wiki-chatbot/index.html (placeholders allowed)
 //   node tools/site/build.mjs wiki-chatbot --publish  → wiki-chatbot/index.html (fails if any placeholder is left)
 //   node tools/site/build.mjs home [--publish]         → preview/home/ or index.html (content/home.json)
-// Content: content/site.json + content/pages/<id>.json · Renderer: assets/render/case-page.mjs
+//   node tools/site/build.mjs resume [--publish]       → preview/resume/ or resume/index.html (content/pages/resume.json)
+// Content: content/site.json + content/pages/<id>.json · Renderer: assets/render/case-page.mjs (resume: resume-page.mjs)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderCasePage } from '../../assets/render/case-page.mjs';
 import { renderHomePage } from '../../assets/render/home-page.mjs';
+import { renderResumePage } from '../../assets/render/resume-page.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [id, flag] = process.argv.slice(2);
@@ -28,7 +30,7 @@ const previewBar = `<div class="preview-bar"><div class="wrap">
   <a href="../design-spec/">디자인 규격 보기 →</a>
 </div></div>`;
 
-const render = isHome ? renderHomePage : renderCasePage;
+const render = isHome ? renderHomePage : id === 'resume' ? renderResumePage : renderCasePage;
 const { html, missing } = render(site, page, publish
   ? { root: isHome ? '' : '../', mode: 'publish' }
   : { root: '../../', mode: 'preview', noindex: true, extraHead: '<link rel="stylesheet" href="../preview.css">\n', topBar: previewBar });

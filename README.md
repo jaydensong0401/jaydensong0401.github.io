@@ -10,7 +10,7 @@ https://jaydensong0401.github.io/
 | --- | --- |
 | `/` | 소개·프로젝트 목록·작업 방식 |
 | `/work/` | 업무 역량·이력 (공통 양식) |
-| `/resume/` | 이력서 한 장 보기 · 인쇄/PDF 저장 |
+| `/resume/` | 이력서 (공통 틀) · 프로젝트 → 사례 페이지 연결 · 인쇄/PDF 저장 |
 | `/mailwork/` | 메일 요청을 업무로 연결하는 AI 업무 도구 |
 | `/wiki-chatbot/` | 제네시스 전 차종의 혜택 오퍼링·프리빌리지·기프트를 위한 사내 질의응답·정책 정리 |
 | `/chagog/` | 사진 기록·기기 내 OCR 품질 검증·관리자 지표·SNS 회원 모집을 설계한 가계부 |
@@ -30,7 +30,10 @@ https://jaydensong0401.github.io/
 - `.nojekyll`을 사용합니다.
 - 공통 스타일과 동작: `assets/site.css`, `assets/site.js`.
 - 프로젝트별 페이지: 각 폴더의 `index.html`.
-- `/resume/`는 로컬 이력 편집 앱(career-page)의 내용을 정적 HTML로 내보낸 페이지입니다. 편집 앱과 원본 데이터는 공개 저장소에 넣지 않으며, 전화번호는 빼고 이메일만 공개합니다.
+- `/resume/`는 로컬 이력 편집 앱(career-page)의 내용을 공통 틀로 보여 주는 페이지입니다. 편집 앱과 원본 데이터는 공개 저장소에 넣지 않으며, 전화번호는 빼고 이메일만 공개합니다.
+  - 내용: `content/pages/resume.json`의 `content`. 편집 앱에서 내보낸 HTML을 `python tools/site/resume-import.py <내보낸 html>`로 가져옵니다. 내보낸 파일을 `resume/index.html`에 그대로 덮어쓰지 않습니다(공통 틀과 링크가 사라짐).
+  - 생성: `node tools/site/build.mjs resume --publish` → `resume/index.html`.
+  - 프로젝트 → 사례 페이지 연결은 `resume.json`의 `cases`(프로젝트 id 기준)에 있어 다시 가져와도 유지됩니다. `case`는 항목 전체가 링크, `related`는 '관련 사례' 링크만. 주소는 `https://jaydensong0401.github.io/…` 절대 주소라 PDF로 저장해도 눌립니다.
 - 프로젝트의 실제 사용 로고·파비콘: `assets/brands/`.
 - 프로젝트 썸네일(1200×675 webp, 홈 카드·링크 미리보기용): `node tools/thumbs/build.mjs`로 만듭니다. Playwright(Chromium)가 필요합니다. 공개 결과 수치가 있는 AX(Wiki-ChatBot·Mailwork)와 게임은 어두운 바탕에 수치를 넣은 B안, 서비스(차곡·방문자·MJ·GLGYM)는 차곡 구조의 추천안입니다. 게임은 사례 페이지 첫 화면 이미지를 16:9로 맞춰 바탕으로 씁니다. 홈 카드 왼쪽 아래 배지 자리(썸네일 세로 540px 아래)에는 읽어야 할 내용을 두지 않습니다. 차곡의 `chagog/assets/cover.webp`는 사례 페이지 첫 화면용으로 그대로 둡니다.
 - 순위나 확정 프로젝트 순서를 부여하지 않고 AX·AI / 서비스·운영 / 게임으로 구분합니다.
