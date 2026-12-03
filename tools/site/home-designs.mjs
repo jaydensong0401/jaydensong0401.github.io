@@ -12,7 +12,9 @@ import { esc, inline } from '../../assets/render/case-page.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readJSON = async (p) => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
 const site = await readJSON('content/site.json');
-const home = await readJSON('content/home.json');
+// Drafts were made from content/home.json as of 2026-12-03 (commit 8e41706); the 추천안 now lives in content/home.json
+// with a new structure, so the drafts read this frozen copy and stay reproducible.
+const home = await readJSON('preview/home-designs/source-home.json');
 const OUT = 'preview/home-designs';
 
 const url = (href, ctx) => (/^(https?:|mailto:|#)/.test(href) ? href : ctx.root + href);
@@ -75,15 +77,15 @@ function card(c, ctx, extra = '') {
 // Everything comes from content/home.json more.items. Interview notes, planning documents and the screen
 // archive move to the documents area. The two demo links in "공통 양식 사례의 추가 자료" are already on the
 // featured cards, so they are not repeated (the build stops if one is not).
-// Thumbnails are light crops of each case's existing public images (preview/home-designs/thumbs/, made from
+// Thumbnails are light crops of each case's existing public images (assets/home/, made from
 // assets/visitor-dashboard.jpg, mj-dashboard/assets/home-desktop.jpg, assets/glgym/member-pc.jpg and the two
 // game covers). Badges follow README ("게임 커버·콘셉트 이미지와 실제 플레이 화면은 각각 표시").
 const THUMBS = {
-  '방문자 출입 관리': { image: `${OUT}/thumbs/visitor-dashboard.webp`, alt: '방문자 출입 관리의 방문자 목록 화면 (가상 방문 기록)', badge: '가상 데이터', crop: 'screen' },
-  'MJ Dashboard': { image: `${OUT}/thumbs/mj-dashboard.webp`, alt: 'MJ Dashboard PC 홈의 확인할 것, 다가오는 일정, 뉴스 (가상 데이터)', badge: '가상 데이터', crop: 'screen' },
-  GLGYM: { image: `${OUT}/thumbs/glgym-member.webp`, alt: 'GLGYM PC 회원 화면의 주간 달력과 현재 수업 (원본 UI · 가상 데이터)', badge: '가상 데이터', crop: 'screen' },
-  'LAST TRACK : PROTOCOL': { image: `${OUT}/thumbs/last-track-cover.webp`, alt: 'LAST TRACK : PROTOCOL 공식 대표 비주얼. 적색과 녹색 조명의 열차 복도', badge: '대표 비주얼', crop: 'cover' },
-  'What the Hatch?!': { image: `${OUT}/thumbs/what-the-hatch-cover.webp`, alt: '깨진 알 속 생명체와 냉장고에서 우주로 이어지는 길을 표현한 What the Hatch 게임 커버', badge: '게임 커버', crop: 'cover' },
+  '방문자 출입 관리': { image: `assets/home/visitor-dashboard.webp`, alt: '방문자 출입 관리의 방문자 목록 화면 (가상 방문 기록)', badge: '가상 데이터', crop: 'screen' },
+  'MJ Dashboard': { image: `assets/home/mj-dashboard.webp`, alt: 'MJ Dashboard PC 홈의 확인할 것, 다가오는 일정, 뉴스 (가상 데이터)', badge: '가상 데이터', crop: 'screen' },
+  GLGYM: { image: `assets/home/glgym-member.webp`, alt: 'GLGYM PC 회원 화면의 주간 달력과 현재 수업 (원본 UI · 가상 데이터)', badge: '가상 데이터', crop: 'screen' },
+  'LAST TRACK : PROTOCOL': { image: `assets/home/last-track-cover.webp`, alt: 'LAST TRACK : PROTOCOL 공식 대표 비주얼. 적색과 녹색 조명의 열차 복도', badge: '대표 비주얼', crop: 'cover' },
+  'What the Hatch?!': { image: `assets/home/what-the-hatch-cover.webp`, alt: '깨진 알 속 생명체와 냉장고에서 우주로 이어지는 길을 표현한 What the Hatch 게임 커버', badge: '게임 커버', crop: 'cover' },
 };
 // Groups follow the site's categories (README: AX·AI / 서비스·운영 / 게임).
 const PROJECT_GROUPS = [['서비스·운영', ['방문자 출입 관리', 'MJ Dashboard', 'GLGYM']], ['게임', ['LAST TRACK : PROTOCOL', 'What the Hatch?!']]];
