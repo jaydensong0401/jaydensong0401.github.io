@@ -85,6 +85,9 @@ function item(p, i, ctx, page) {
 const items = (arr, ctx, page) => `<div class="rs-list">${arr.map((p, i) => item(p, i, ctx, page)).join('\n')}</div>`;
 
 const renderers = {
+  ways(sec, ctx) {
+    return `<div class="goals">${sec.items.map((w) => `<div class="insight"><h3>${inline(w.title, ctx)}</h3><p>${inline(w.text, ctx)}</p></div>`).join('')}</div>`;
+  },
   projects(sec, ctx, page) {
     const award = sec.award ? `<p class="callout rs-award"><strong>✦ ${inline(sec.award.title, ctx)}</strong>${inline(sec.award.text, ctx)}</p>` : '';
     return `${award}${items(sec.projects, ctx, page)}`;
@@ -146,7 +149,7 @@ function hero(page, ctx) {
       ${pr.domains?.length ? `<p class="rs-domains">${pr.domains.map(esc).join('<span aria-hidden="true"> / </span>')}</p>` : ''}
     </aside>
   </div>
-  <dl class="case-meta rs-facts">${facts}</dl>
+  <dl class="case-meta rs-facts" id="contact">${facts}</dl>
   <div class="sum-box rs-highlights"><h2>${esc(L.highlights)}</h2>${list(page.content.highlights, '', ctx)}</div>
 </section>`;
 }
@@ -166,6 +169,8 @@ export function renderResumePage(site, page, opts = {}) {
     sec.projects.splice(at > 0 ? at : (a.after ? before : 0), 0, { id: a.id });
     if (sec.note) sec.note = sec.note.replace(new RegExp(`${before}(?=개)`), String(sec.projects.length));
   }
+  // Optional sections kept in this repository, not in the editor export (e.g. page.ways from /work/).
+  if (page.ways) content.sections.unshift({ id: page.ways.id || 'strengths', type: 'ways', ...page.ways });
   const sections = content.sections.map((sec, i) => {
     const render = renderers[sec.type];
     if (!render) throw new Error(`Unknown resume section type "${sec.type}"`);
@@ -196,7 +201,7 @@ ${opts.topBar || ''}
   <nav class="nav" aria-label="주 메뉴">${nav}</nav>
 </div></header>
 <nav class="case-nav" aria-label="이력서 안 이동"><div class="wrap">
-  <span class="crumbs"><a href="${ctx.root}">포트폴리오</a> / <a href="${ctx.root}work/">업무 역량</a> / ${esc(page.name)}</span>
+  <span class="crumbs">${(page.crumbs || [['포트폴리오', ''], ['업무 역량', 'work/']]).map(([t, h]) => `<a href="${esc(ctx.root + h)}">${esc(t)}</a> / `).join('')}${esc(page.name)}</span>
   <span class="toc">${toc}</span>
 </div></nav>
 <main id="main">

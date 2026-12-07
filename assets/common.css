@@ -589,3 +589,18 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
   .resume .rs-qual { margin-top: 10pt; padding: 6pt 0; font-size: 9pt; }
   .resume .footer .wrap { padding: 10pt 0 0; font-size: 8pt; }
 }
+
+/* Home career band (home.career, 12-07 merge mockup B): resume employers + highlights, link to the full resume */
+.career-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; }
+.career-line { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--accent); }
+.career-line li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.career-line .micro { padding-top: 3px; color: var(--accent); font-weight: 700; }
+.career-line h3 { font-size: 19px; }
+.career-line h3 small { margin-left: 6px; font-size: var(--fs-small); font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.career-line p { margin-top: 4px; font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+.career-side { background: var(--paper); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 0 0 var(--radius-card) var(--radius-card); padding: 22px 24px; }
+.career-side h3 { font: 700 var(--fs-min)/1.5 var(--mono); color: var(--accent); letter-spacing: 0.02em; }
+.career-side ul { margin: 12px 0 20px; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
+@media (max-width: 900px) { .career-grid { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 760px) { .career-line li { grid-template-columns: 1fr; gap: 2px; } }
+@media print { .resume .goals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12pt; break-inside: avoid; } .resume .insight h3 { font-size: 10.5pt; } .resume .insight p { font-size: 9pt; } }
