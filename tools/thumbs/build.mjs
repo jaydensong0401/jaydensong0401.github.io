@@ -88,7 +88,7 @@ const P = {
     art: { src: 'assets/what-the-hatch/cover.png', w: 1280, h: 720, x: 0 },
     inset: { src: 'assets/what-the-hatch/hatchery.png', w: 1280, h: 720 },
     tagline: ['굴리는 여정이,', '부화할 세계를 바꾼다'],
-    metric: { num: '40명', label: '본선 진출자가 참가한 현장 해커톤' },
+    metric: { num: '40팀', label: '본선 진출팀이 참가한 현장 해커톤' },
     t: { dark: '#0f162c', onDark: '#f7b733' },
   },
 };

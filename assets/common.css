@@ -33,7 +33,7 @@
    except Wiki-ChatBot, which follows its logo (tan #d8b69b on charcoal #292c2c). */
 body[data-accent="home"], body[data-accent="mailwork"], [data-accent-card="mailwork"] { --accent: #245f4b; --accent-soft: #e8eee6; --accent-strong: #174331; }
 body[data-accent="wiki"], [data-accent-card="wiki"]      { --accent: #8b5c36; --accent-soft: #f5ece5; --accent-strong: #6e492b; } /* logo tan #d8b69b, darkened to 5.2:1 */
-body[data-accent="visitor"], [data-accent-card="visitor"]   { --accent: #2563eb; --accent-soft: #e8effd; --accent-strong: #1d4ec0; }
+body[data-accent="visitor"], [data-accent-card="visitor"]   { --accent: #235fe2; --accent-soft: #e8effd; --accent-strong: #1d4ec0; }
 body[data-accent="mj"], [data-accent-card="mj"]        { --accent: #2457eb; --accent-soft: #e8eefd; --accent-strong: #173db0; }
 body[data-accent="glgym"], [data-accent-card="glgym"]     { --accent: #2b57a6; --accent-soft: #e9eff8; --accent-strong: #1f4180; }
 body[data-accent="hatch"], [data-accent-card="hatch"]     { --accent: #245f4b; --accent-soft: #e8eee6; --accent-strong: #174331; }
@@ -104,6 +104,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .case-nav .toc a { color: var(--accent); border-bottom: 1px solid transparent; }
 .case-nav .toc a:hover { border-bottom-color: currentColor; }
 .toc { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.case-alt { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.case-alt:hover { color: var(--ink); }
 
 /* ② Summary card (current .case-hero + .case-meta, plus "내가 한 일 / 결과") */
 .case-hero { padding: 44px 0 56px; }
@@ -313,6 +315,13 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
 .hc .actions { margin-top: auto; gap: 8px; }
 .hc .button { padding: 10px 14px; font-size: var(--fs-small); }
 .hc .button small { font-size: var(--fs-min); font-weight: 500; }
+/* One button color on every card (site green), whatever the card accent */
+.hc .button:hover { background: #e8eee6; }
+.hc .button.primary { background: #245f4b; border-color: #245f4b; color: #fff; }
+.hc .button.primary:hover { background: #174331; border-color: #174331; }
+/* Previous format of the same case (legacy/<id>/): a quiet text link under the buttons */
+.hc-old { align-self: flex-start; font-size: var(--fs-small); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.hc-old:hover { color: var(--ink); }
 /* compact (1인 Builder Project): same card, a little smaller */
 .hc-grid.is-compact .hc-body { padding: 18px 20px 20px; gap: 8px; }
 .hc-grid.is-compact h3 { font-size: 19px; }
@@ -331,8 +340,10 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
 .hc-grid.is-band .hc-line { color: #d5e3da; }
 .hc-grid.is-band .button { color: #fff; border-color: #5b8573; }
 .hc-grid.is-band .button:hover { background: #24543f; }
-.hc-grid.is-band .button.primary { background: #9ed9b5; border-color: #9ed9b5; color: #0e1a15; }
-.hc-grid.is-band .button.primary:hover { background: #b8e5c9; }
+.hc-grid.is-band .button.primary { background: #245f4b; border-color: #8fc4a8; color: #fff; }
+.hc-grid.is-band .button.primary:hover { background: #2d7359; }
+.hc-grid.is-band .hc-old { color: #c4d6cb; }
+.hc-grid.is-band .hc-old:hover { color: #fff; }
 
 /* Documents area */
 .docs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
@@ -383,7 +394,8 @@ details.fold ol { padding-left: 22px; display: grid; gap: 6px; }
   .hc-grid.is-compact .hc-line, .hc-grid.is-compact .hc-meta, .hc-grid.is-compact .actions { grid-column: 1 / -1; margin-inline: 16px; }
   .hc-grid.is-compact .hc-line { margin-top: 12px; }
   .hc-grid.is-compact .hc-meta { margin-top: 10px; margin-bottom: 0; }
-  .hc-grid.is-compact .actions { margin-top: 12px; margin-bottom: 16px; }
+  .hc-grid.is-compact .actions { margin-top: 12px; }
+  .hc-grid.is-compact .hc-old { grid-column: 1 / -1; justify-self: start; margin: 10px 16px 16px; }
   .hc-badge { left: 6px; bottom: 6px; padding: 0 7px; }
   .docs-grid, .doc-panel.is-wide .doc-list { grid-template-columns: 1fr; }
   .docs-grid, .docs-col { gap: 16px; }

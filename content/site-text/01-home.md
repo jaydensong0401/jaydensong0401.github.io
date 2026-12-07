@@ -157,7 +157,7 @@
 
 - `H6-0` **(필수)** 라벨·제목·설명: 게임 / OpenAI Game Builders Seoul 2026 본선 진출 / 약 1,000팀 중 40팀이 오른 본선에 진출했고, 본선 현장 해커톤에서 한 편을 더 만들었습니다.
 - `H6-1` **(필수)** LAST TRACK : PROTOCOL · 본선 진출작: 분위기·시나리오·연출을 기획하고 AI 도구로 프로토타입을 만들었습니다.
-- `H6-2` **(필수)** What the Hatch?! · One Day Hackathon Challenge: 본선 진출자 40명이 참가한 현장 해커톤 작품. 속성 시스템과 부화장 경험을 맡았습니다.
+- `H6-2` **(필수)** What the Hatch?! · One Day Hackathon Challenge: 본선 진출 40팀이 참가한 현장 해커톤 작품. 속성 시스템과 부화장 경험을 맡았습니다.
 - `H6-3` **(선택)** What the Hatch?!: 부화가 되지 않던 문제를 원인 3개로 나눠 해결했습니다.
 
 ---
