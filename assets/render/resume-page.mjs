@@ -30,7 +30,9 @@ function caseLink(c, ctx, labels) {
 }
 
 // Portfolio format: the same facts the case page shows, so the resume and the portfolio cannot drift apart.
-const PERIOD_KEYS = ['기간', '기획·검증', '작업 기록'];
+// A case page with no date or status keeps the editor's own "when" (e.g. "2026", "개인 프로젝트").
+// A case page that states no role (GLGYM: role still unconfirmed) shows its 구분 instead, never a guessed role.
+const PERIOD_KEYS = ['기간', '기획·검증', '작업 기록', '제출'];
 function portfolioItem(p, i, ctx, page, c, src) {
   const { card, page: cp } = src;
   const s = cp.summary;
@@ -38,9 +40,10 @@ function portfolioItem(p, i, ctx, page, c, src) {
   const period = s.facts.find(([key]) => PERIOD_KEYS.includes(key));
   const side = period
     ? `<span class="rs-when">${inline(period[1], ctx)}</span>${period[0] !== '기간' ? `<span class="rs-when-note">${esc(period[0])}</span>` : ''}`
-    : `<span class="rs-when">${inline(fact('상태') || '', ctx)}</span>`;
+    : `<span class="rs-when">${inline(fact('상태') || p.when || '', ctx)}</span>`;
+  const role = fact('내 역할') ? ['역할', fact('내 역할')] : ['구분', fact('구분')];
   const rows = [
-    ['역할', fact('내 역할')],
+    role,
     ['팀', fact('팀')],
     [s.didTitle || '내가 한 일', s.did],
     [s.resultsTitle || '결과', s.results, 'is-result'],
@@ -116,8 +119,8 @@ const renderers = {
   },
 };
 
-function hero(page, ctx) {
-  const pr = page.content.profile;
+function hero(page, content, ctx) {
+  const pr = content.profile;
   const L = page.labels;
   const [line1, ...rest] = pr.title;
   const skills = pr.expertise.map((s, i) => `<li><span class="rs-num">${two(i + 1)}</span><div><h3>${inline(s.title, ctx)}</h3><p>${inline(s.text, ctx)}</p></div></li>`).join('');
@@ -150,17 +153,25 @@ function hero(page, ctx) {
     </aside>
   </div>
   <dl class="case-meta rs-facts" id="contact">${facts}</dl>
-  <div class="sum-box rs-highlights"><h2>${esc(L.highlights)}</h2>${list(page.content.highlights, '', ctx)}</div>
+  <div class="sum-box rs-highlights"><h2>${esc(L.highlights)}</h2>${list(content.highlights, '', ctx)}</div>
 </section>`;
 }
 
-export function renderResumePage(site, page, opts = {}) {
-  const ctx = { root: opts.root ?? '../', base: site.url, mode: opts.mode ?? 'preview', missing: [] };
-  const nav = site.nav.filter((n) => !n.hidden).map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
-  const toc = page.toc.map(([id, text]) => `<a href="#${esc(id)}">${esc(text)}</a>`).join('');
-  const names = Object.fromEntries(page.toc);
-  // Projects that exist only in the portfolio (page.add) go into their section; the "N개" note follows the count.
-  const content = structuredClone(page.content);
+// The editor content with this repository's settings applied. Also used by the home page's career band.
+//   fixes[]       → [from, to]: text replaced wherever it appears (e.g. a number the portfolio states differently)
+//   override[id]  → fields that replace an editor project's own (title, client, roles, items, …)
+//   add[]         → projects that exist only in the portfolio go into their section; the "N개" note follows the count
+// All three live outside "content", so re-importing the editor export does not undo them.
+export function resumeContent(page) {
+  const fix = (v) => (typeof v === 'string' ? (page.fixes || []).reduce((s, [a, b]) => s.split(a).join(b), v)
+    : Array.isArray(v) ? v.map(fix)
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x)])) : v);
+  const content = page.fixes?.length ? fix(page.content) : structuredClone(page.content);
+  for (const s of content.sections) {
+    for (const p of [...(s.projects || []), ...(s.employers || []).flatMap((e) => e.projects)]) {
+      if (page.override?.[p.id]) Object.assign(p, page.override[p.id]);
+    }
+  }
   for (const a of page.add || []) {
     const sec = content.sections.find((x) => x.id === a.section);
     if (!sec?.projects || sec.projects.some((x) => x.id === a.id)) continue;
@@ -169,6 +180,15 @@ export function renderResumePage(site, page, opts = {}) {
     sec.projects.splice(at > 0 ? at : (a.after ? before : 0), 0, { id: a.id });
     if (sec.note) sec.note = sec.note.replace(new RegExp(`${before}(?=개)`), String(sec.projects.length));
   }
+  return content;
+}
+
+export function renderResumePage(site, page, opts = {}) {
+  const ctx = { root: opts.root ?? '../', base: site.url, mode: opts.mode ?? 'preview', missing: [] };
+  const nav = site.nav.filter((n) => !n.hidden).map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
+  const toc = page.toc.map(([id, text]) => `<a href="#${esc(id)}">${esc(text)}</a>`).join('');
+  const names = Object.fromEntries(page.toc);
+  const content = resumeContent(page);
   // Optional sections kept in this repository, not in the editor export (e.g. page.ways from /work/).
   if (page.ways) content.sections.unshift({ id: page.ways.id || 'strengths', type: 'ways', ...page.ways });
   const sections = content.sections.map((sec, i) => {
@@ -178,7 +198,7 @@ export function renderResumePage(site, page, opts = {}) {
     return `<section class="section rs-section${i % 2 === 1 ? ' white' : ''}" id="${esc(sec.id)}" aria-labelledby="${esc(sec.id)}-title"><div class="wrap">${head}<div class="body-col">${render(sec, ctx, page)}</div></div></section>`;
   }).join('\n');
   const others = page.others.map((o) => `<a class="case-chip" href="${esc(url(o.href, ctx))}">${esc(o.text)}</a>`).join('');
-  const pr = page.content.profile;
+  const pr = content.profile;
 
   const html = `<!doctype html>
 <html lang="ko">
@@ -205,7 +225,7 @@ ${opts.topBar || ''}
   <span class="toc">${toc}</span>
 </div></nav>
 <main id="main">
-${hero(page, ctx)}
+${hero(page, content, ctx)}
 ${sections}
 <section class="wrap all-cases" aria-labelledby="more"><h2 id="more">${esc(page.othersTitle)}</h2><div>${others}</div></section>
 </main>
