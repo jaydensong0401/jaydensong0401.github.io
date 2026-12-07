@@ -5,7 +5,8 @@
 #   node tools/site/build.mjs resume --publish  → resume/index.html
 #
 # Only the "content" key of resume.json is replaced. Page settings that do not come from the editor
-# (section names, facts, links to the case pages in "cases", other cases) stay as they are.
+# (section names, facts, links to the case pages in "cases", projects added from the portfolio in "add",
+# other cases) stay as they are. Projects with "sync": true are drawn from the portfolio, not the editor text.
 # The parser follows the editor's export markup (class names such as project, employer, operation).
 # If the editor changes that markup, the counts printed at the end will show it.
 import html as H
@@ -135,8 +136,9 @@ def main():
     for s in content['sections']:
         n = len(s.get('projects') or s.get('employers') or s.get('items') or [])
         print(f"  {s['id']}: {n}")
-    linked = [k for k in page.get('cases', {}) if k in ids]
-    lost = [k for k in page.get('cases', {}) if k not in ids]
+    added = {a['id'] for a in page.get('add', [])}
+    linked = [k for k in page.get('cases', {}) if k in ids or k in added]
+    lost = [k for k in page.get('cases', {}) if k not in ids and k not in added]
     print(f'  case links kept: {len(linked)}')
     if lost:
         print('  case links whose project id is gone (fix "cases" in resume.json): ' + ', '.join(lost))

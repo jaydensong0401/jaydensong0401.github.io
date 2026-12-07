@@ -6,6 +6,10 @@
 // so the link keeps working in a saved PDF too.
 //   cases[id].kind "case"    → same project: the whole item opens the case page
 //   cases[id].kind "related" → a case that grew out of this work: only the small link opens it
+//   cases[id].sync true       → the item is drawn from the portfolio itself (home card + case page JSON,
+//                               loaded by tools/site/build.mjs into page.portfolio), in the portfolio's format:
+//                               tag · name · one line · 역할 / 팀 / 내가 정한 것 / 결과. The editor's text is not used.
+//   add[]                     → projects that are only in the portfolio, inserted into a resume section
 import { esc, inline } from './case-page.mjs';
 
 const url = (href, ctx) => (/^(https?:|mailto:|#)/.test(href) ? href : ctx.root + href);
@@ -25,8 +29,41 @@ function caseLink(c, ctx, labels) {
   return `<a class="rs-case${c.kind === 'related' ? ' is-related' : ''}" data-accent-card="${esc(c.accent)}" href="${esc(href)}"${hide}>${icon}${words}<span class="rs-arrow" aria-hidden="true">→</span><span class="rs-url">${esc(shown)}</span></a>`;
 }
 
+// Portfolio format: the same facts the case page shows, so the resume and the portfolio cannot drift apart.
+const PERIOD_KEYS = ['기간', '기획·검증', '작업 기록'];
+function portfolioItem(p, i, ctx, page, c, src) {
+  const { card, page: cp } = src;
+  const s = cp.summary;
+  const fact = (k) => s.facts.find(([key]) => key === k)?.[1];
+  const period = s.facts.find(([key]) => PERIOD_KEYS.includes(key));
+  const side = period
+    ? `<span class="rs-when">${inline(period[1], ctx)}</span>${period[0] !== '기간' ? `<span class="rs-when-note">${esc(period[0])}</span>` : ''}`
+    : `<span class="rs-when">${inline(fact('상태') || '', ctx)}</span>`;
+  const rows = [
+    ['역할', fact('내 역할')],
+    ['팀', fact('팀')],
+    [s.didTitle || '내가 한 일', s.did],
+    [s.resultsTitle || '결과', s.results, 'is-result'],
+  ].filter(([, v]) => v && v.length)
+    .map(([k, v, cls]) => `<dt>${esc(k)}</dt><dd>${Array.isArray(v) ? list(v, cls || '', ctx) : inline(v, ctx)}</dd>`).join('');
+  const name = card?.name || c.text;
+  const icon = c.icon ? `<img class="rs-icon" src="${esc(url(c.icon, ctx))}" alt="" width="24" height="24">` : '';
+  return `<article class="rs-item is-linked is-portfolio" id="${esc(p.id)}" data-accent-card="${esc(c.accent)}">
+  <div class="rs-side"><span class="rs-num">${two(i + 1)}</span>${side}</div>
+  <div class="rs-main">
+    <div class="rs-top">${card?.tag ? `<span class="label">${esc(card.tag)}</span>` : ''}<span class="rs-cat">${inline(s.label, ctx)}</span></div>
+    <h3>${icon}<a class="rs-title" href="${esc(ctx.base + c.href)}">${esc(name)}<span class="sr-only"> · ${esc(page.labels.caseVerb)}</span></a></h3>
+    ${card?.line ? `<p class="rs-line">${inline(card.line, ctx)}</p>` : ''}
+    <dl class="rs-rows">${rows}</dl>
+    ${caseLink(c, ctx, page.labels)}
+  </div>
+</article>`;
+}
+
 function item(p, i, ctx, page) {
   const c = page.cases?.[p.id];
+  const src = c?.sync && page.portfolio?.[p.id];
+  if (src) return portfolioItem(p, i, ctx, page, c, src);
   const linked = c && c.kind !== 'related';
   const title = linked
     ? `<a class="rs-title" href="${esc(ctx.base + c.href)}">${inline(p.title, ctx)}<span class="sr-only"> · ${esc(c.text)} ${esc(page.labels.caseVerb)}</span></a>`
@@ -97,7 +134,7 @@ function hero(page, ctx) {
   return `<section class="wrap case-hero rs-hero" aria-labelledby="title">
   <div class="case-hero-grid">
     <div>
-      <p class="rs-person"><span class="brand-mark" aria-hidden="true">JS</span><b>${esc(pr.name)}</b><span>Jayden Song</span></p>
+      <p class="rs-person">${esc(pr.name)}</p>
       <span class="label">${inline(pr.role, ctx)}</span>
       <h1 id="title">${inline(line1, ctx)}<br><em>${inline(rest.join(' '), ctx)}</em></h1>
       <p class="lead">${inline(pr.lead, ctx)}</p>
@@ -119,7 +156,17 @@ export function renderResumePage(site, page, opts = {}) {
   const nav = site.nav.filter((n) => !n.hidden).map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
   const toc = page.toc.map(([id, text]) => `<a href="#${esc(id)}">${esc(text)}</a>`).join('');
   const names = Object.fromEntries(page.toc);
-  const sections = page.content.sections.map((sec, i) => {
+  // Projects that exist only in the portfolio (page.add) go into their section; the "N개" note follows the count.
+  const content = structuredClone(page.content);
+  for (const a of page.add || []) {
+    const sec = content.sections.find((x) => x.id === a.section);
+    if (!sec?.projects || sec.projects.some((x) => x.id === a.id)) continue;
+    const before = sec.projects.length;
+    const at = a.after ? sec.projects.findIndex((x) => x.id === a.after) + 1 : 0;
+    sec.projects.splice(at > 0 ? at : (a.after ? before : 0), 0, { id: a.id });
+    if (sec.note) sec.note = sec.note.replace(new RegExp(`${before}(?=개)`), String(sec.projects.length));
+  }
+  const sections = content.sections.map((sec, i) => {
     const render = renderers[sec.type];
     if (!render) throw new Error(`Unknown resume section type "${sec.type}"`);
     const head = `<div class="section-heading"><span class="micro">${two(i + 1)} / ${esc(names[sec.id] || sec.eyebrow)}</span><div><h2 id="${esc(sec.id)}-title">${inline(sec.heading, ctx)}</h2>${sec.note ? `<p>${inline(sec.note, ctx)}</p>` : ''}</div></div>`;
@@ -157,7 +204,7 @@ ${hero(page, ctx)}
 ${sections}
 <section class="wrap all-cases" aria-labelledby="more"><h2 id="more">${esc(page.othersTitle)}</h2><div>${others}</div></section>
 </main>
-<footer class="footer"><div class="wrap"><span>${esc(site.footer.left.replace('{updated}', page.updated))}</span><span class="rs-footer-contact">${esc(pr.name)} · ${esc(pr.email)} · ${esc(ctx.base.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></div></footer>
+<footer class="footer"><div class="wrap"><span>${esc((page.footerLeft || site.footer.left).replace('{updated}', page.updated))}</span><span class="rs-footer-contact">${esc(pr.name)} · ${esc(pr.email)} · ${esc(ctx.base.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></div></footer>
 </body>
 </html>
 `;

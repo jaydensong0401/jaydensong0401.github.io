@@ -3,13 +3,14 @@
   "name": "이력서",
   "accent": "home",
   "navKey": "work",
-  "updated": "2026.12.03",
+  "updated": "2026.12.07",
   "sources": {
     "content": "로컬 이력 편집 앱(career-page)에서 내보낸 이력서(2026-12-03 00:35 게시분). 'content'는 python tools/site/resume-import.py <내보낸 html>로만 바꿉니다. 전화번호는 넣지 않습니다.",
-    "cases": "프로젝트 id → 포트폴리오 사례 페이지. kind 'case' = 같은 프로젝트(항목 전체를 누르면 이동), 'related' = 업무에서 이어진 사례(링크만). 차곡 = 이력서의 모아 가계부, MJ Dashboard = 개인 대시보드, Mailwork = 메일 기반 업무 비서로 연결. 방문자 출입 관리 연결은 Q-V3 확인 전"
+    "cases": "프로젝트 id → 포트폴리오 사례 페이지. kind 'case' = 같은 프로젝트(항목 전체를 누르면 이동), 'related' = 업무에서 이어진 사례(링크만). sync true = 이력서 문구 대신 포트폴리오(content/home.json 카드 + content/pages/<사례>.json 요약)에서 그대로 가져와 포트폴리오 양식으로 표시(12-07: Mailwork·Wiki-ChatBot·MJ Dashboard·차곡, 포트폴리오가 최신). add = 이력서 편집 앱에는 없고 포트폴리오에만 있는 프로젝트를 끼워 넣음. 방문자 출입 관리 연결은 Q-V3 확인 전",
+    "name": "12-07: 이력서 이름은 송민제 (R7 답). 사이트 공통 헤더의 Jayden Song은 별도 결정 전까지 그대로"
   },
   "meta": {
-    "title": "이력서 · 송민제 | Jayden Song",
+    "title": "송민제 이력서 · AX 기획자 · 서비스 기획 · PM",
     "description": "제네시스 부티크와 제네시스 라운지의 서비스 기획·PM. 요구사항 정의부터 운영 반영까지, 기획·운영 경험에 데이터 분석과 AI·자동화를 연결하는 AX 기획자의 이력서.",
     "themeColor": "#245f4b",
     "canonical": "https://jaydensong0401.github.io/resume/"
@@ -82,21 +83,32 @@
       "text": "Mailwork",
       "href": "mailwork/",
       "icon": "assets/brands/mailwork/favicon.svg",
-      "accent": "mailwork"
+      "accent": "mailwork",
+      "sync": true
+    },
+    "wiki-chatbot": {
+      "kind": "case",
+      "sync": true,
+      "text": "Wiki-ChatBot",
+      "href": "wiki-chatbot/",
+      "icon": "assets/brands/wiki-chatbot/favicon.svg",
+      "accent": "wiki"
     },
     "moa": {
       "kind": "case",
       "text": "차곡 가계부",
       "href": "chagog/",
       "icon": "chagog/assets/symbol.svg",
-      "accent": "chagog"
+      "accent": "chagog",
+      "sync": true
     },
     "personal-dashboard": {
       "kind": "case",
       "text": "MJ Dashboard",
       "href": "mj-dashboard/",
       "icon": "assets/brands/mj-dashboard/favicon.svg",
-      "accent": "mj"
+      "accent": "mj",
+      "sync": true
     },
     "last-track": {
       "kind": "case",
@@ -134,6 +146,13 @@
       "accent": "visitor"
     }
   },
+  "add": [
+    {
+      "section": "ax",
+      "after": "mail-assistant",
+      "id": "wiki-chatbot"
+    }
+  ],
   "othersTitle": "포트폴리오 사례 전체",
   "others": [
     {
@@ -751,5 +770,6 @@
         }
       }
     ]
-  }
+  },
+  "footerLeft": "© 2026 송민제 · 업데이트 {updated}"
 }

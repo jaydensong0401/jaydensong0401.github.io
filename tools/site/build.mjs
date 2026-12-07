@@ -23,6 +23,15 @@ const site = await readJSON('content/site.json');
 const isHome = id === 'home';
 const page = await readJSON(isHome ? 'content/home.json' : `content/pages/${id}.json`);
 if (isHome) page.name = '메인';
+// Resume: projects marked "sync" in resume.json are drawn from the portfolio (home card + case page JSON).
+if (id === 'resume') {
+  const home = await readJSON('content/home.json');
+  const cards = Object.fromEntries(home.groups.flatMap((g) => g.cards).map((c) => [c.href, c]));
+  page.portfolio = {};
+  for (const [pid, c] of Object.entries(page.cases || {})) {
+    if (c.sync) page.portfolio[pid] = { card: cards[c.href], page: await readJSON(`content/pages/${c.href.replace(/\/$/, '')}.json`) };
+  }
+}
 
 const previewBar = `<div class="preview-bar"><div class="wrap">
   <span><b>시범 페이지</b> · ${page.name}</span>
