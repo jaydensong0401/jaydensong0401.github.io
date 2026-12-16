@@ -2,7 +2,7 @@
 
 `/resume/`와 지금 포트폴리오(홈 `/`, 업무 역량 `/work/`)를 합칠 때의 문제와 방안. 수치는 12-07 이 브랜치 기준, PC 1440×900 · 모바일 390×844에서 자동 측정.
 
-시안: [홈 + 이력 요약](../preview/merge/home/index.html) · [통합 이력서](../preview/merge/resume/index.html) — `node tools/site/merge-designs.mjs`로 생성. 공개 페이지는 바꾸지 않음.
+**12-16 반영 완료 (B안).** 시안(`preview/merge/`, `tools/site/merge-designs.mjs`)은 실제 페이지와 같아져서 지웠습니다(git 기록에 있음). 아래는 12-07 검토 당시 기록입니다.
 
 ## 1. 지금 상태
 
@@ -70,7 +70,7 @@ B를 권하는 이유: 합치려는 이유가 "한곳에서 보이게"라면 홈
 ### 12-07 결정 반영 시안 (실제 페이지 반영 전)
 
 - 결정: B안 · 이름 사이트 전체 송민제 · GLGYM·LAST TRACK·What the Hatch도 포트폴리오에서 가져오기.
-- 시안에 들어간 이력서 설정은 `tools/site/merge-designs.mjs`의 `RESUME_NEXT`. 승인되면 `content/pages/resume.json`으로 옮깁니다.
+- 12-16 "대출 파트 기준으로 반영" 답을 받고 `content/pages/resume.json`(`sync`·`fixes`·`override`·`ways`), `content/site.json`(이름·메뉴), `content/home.json`(이력 띠)에 반영. `/work/`는 `/resume/`로 이동 페이지.
   - `fixes`: 편집 앱 문장 중 포트폴리오와 다른 값 고치기('지원 1,000팀' → '약 1,000팀', 데이터 분석 성과 문장). 다시 가져와도 유지됩니다.
   - `override`: 데이터 분석 프로젝트를 최종 발표(2026.07.14, 6인 팀) 중 본인 담당인 대출 파트(PART 03-03) 기준으로 다시 씀.
 - GLGYM은 포트폴리오에 역할이 없어서(Q-G1·G2) '역할' 대신 '구분'(1인 Builder Project · 개인 사용)을 보여 줍니다.

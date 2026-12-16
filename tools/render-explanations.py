@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'content'/'explanations'
 BASE='https://jaydensong0401.github.io/'
 GENERATED='<meta name="generator" content="tools/site/build.mjs">'
+NAME=json.loads((ROOT/'content'/'site.json').read_text(encoding='utf-8'))['name']  # shared with the rest of the site
 
 def text(value):
     if value is None:return ''
@@ -62,7 +63,7 @@ def prep_head(title,description,url,icon,prefix):
     return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><link rel="canonical" href="'+url+'"><meta name="theme-color" content="#245f4b"><link rel="icon" href="'+icon+'?v=20261109"><link rel="apple-touch-icon" href="'+apple+'?v=20261109"><link rel="stylesheet" href="'+prefix+'assets/explanations.css"><script src="'+prefix+'assets/interview.js" defer></script></head>'
 
 def prep_footer(prefix):
-    return '<footer class="prep-footer ex-wrap"><a href="'+prefix+'">Jayden Song · 전체 포트폴리오</a><span>설명 기록 · 확인한 근거를 기준으로 계속 보완합니다.</span></footer>'
+    return '<footer class="prep-footer ex-wrap"><a href="'+prefix+'">'+escape(NAME)+' · 전체 포트폴리오</a><span>설명 기록 · 확인한 근거를 기준으로 계속 보완합니다.</span></footer>'
 
 def interview_page(p):
     n=p['interview'];prefix='../../';icon=prefix+'assets/brands/'+p['favicon'];logo=prefix+'assets/brands/'+p['logo']
@@ -82,8 +83,8 @@ def interview_page(p):
     return h
 
 def hub(projects):
-    h=prep_head('프로젝트별 면접 설명 노트 | Jayden Song',str(len(projects))+'개 프로젝트의 문제 정의·설계 선택·검증 범위와 면접 질문을 준비하는 설명 노트.',BASE+'interview/','../assets/favicon.svg','../')
-    h+='<body class="prep-page"><a class="ex-skip" href="#main">본문으로 이동</a><header class="prep-header ex-wrap"><a class="prep-brand" href="../">Jayden Song <small>PORTFOLIO</small></a><nav><a href="../">전체 프로젝트</a><a href="../screens/">전체 화면</a></nav></header><main class="ex-wrap" id="main"><section class="prep-hero"><span class="ex-kicker">EXPLAIN THE WORK</span><h1>프로젝트를,<br><em>나의 판단으로 설명하기.</em></h1><p>기능 소개를 넘어 문제의 원인, 선택한 이유, 감수한 점과 확인한 근거를 정리했습니다.</p><p class="prep-note">짧게 소개하기 → 작업 과정 설명 → 예상 질문 연습 → 담당 역할·증빙 확인 순서로 준비할 수 있습니다.</p></section><div class="prep-projects">'
+    h=prep_head('프로젝트별 면접 설명 노트 | '+NAME,str(len(projects))+'개 프로젝트의 문제 정의·설계 선택·검증 범위와 면접 질문을 준비하는 설명 노트.',BASE+'interview/','../assets/favicon.svg','../')
+    h+='<body class="prep-page"><a class="ex-skip" href="#main">본문으로 이동</a><header class="prep-header ex-wrap"><a class="prep-brand" href="../">'+escape(NAME)+' <small>PORTFOLIO</small></a><nav><a href="../">전체 프로젝트</a><a href="../screens/">전체 화면</a></nav></header><main class="ex-wrap" id="main"><section class="prep-hero"><span class="ex-kicker">EXPLAIN THE WORK</span><h1>프로젝트를,<br><em>나의 판단으로 설명하기.</em></h1><p>기능 소개를 넘어 문제의 원인, 선택한 이유, 감수한 점과 확인한 근거를 정리했습니다.</p><p class="prep-note">짧게 소개하기 → 작업 과정 설명 → 예상 질문 연습 → 담당 역할·증빙 확인 순서로 준비할 수 있습니다.</p></section><div class="prep-projects">'
     for p in projects:
         h+='<article><div class="prep-project-label">'+escape(p['group'])+'</div><h2><img src="../assets/brands/'+p['favicon']+'" alt="" aria-hidden="true">'+escape(p['name'])+'</h2><p>'+escape(p['summary'])+'</p><small>문제·해결 '+str(len(p['publicSections']))+'건 · 예상 질문 '+str(len(p['interview']['questions']))+'개</small><div class="prep-links"><a href="'+p['id']+'/">면접 설명 준비 ↗</a><a href="../'+p['id']+'/#problems">문제·해결 사례 ↗</a></div></article>'
     h+='</div></main>'+prep_footer('../')+'</body></html>'
@@ -120,7 +121,7 @@ def main():
     for route,date in modified.items():
         loc='<loc>'+BASE+route+'</loc>'
         if loc not in xml:xml=xml.replace('</urlset>','<url>'+loc+'<lastmod>'+date+'</lastmod></url></urlset>')
-        else:xml=re.sub('(<url>\\s*'+re.escape(loc)+r'\s*<lastmod>)[^<]*(</lastmod>)',lambda m:m.group(1)+date+m.group(2),xml)
+        else:xml=re.sub('(<url>\\s*'+re.escape(loc)+r'\s*<lastmod>)([^<]*)(</lastmod>)',lambda m:m.group(1)+max(m.group(2),date)+m.group(3),xml)  # never move a newer date back
     sitemap.write_text(xml,encoding='utf-8')
     print('Rendered',len(projects),'reasoning sections and',len(projects)+1,'interview pages.')
 

@@ -3,13 +3,14 @@
 //   node tools/site/build.mjs wiki-chatbot --publish  → wiki-chatbot/index.html (fails if any placeholder is left)
 //   node tools/site/build.mjs home [--publish]         → preview/home/ or index.html (content/home.json)
 //   node tools/site/build.mjs resume [--publish]       → preview/resume/ or resume/index.html (content/pages/resume.json)
+//   (home's career band also reads resume.json, so rebuild home after changing the resume)
 // Content: content/site.json + content/pages/<id>.json · Renderer: assets/render/case-page.mjs (resume: resume-page.mjs)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderCasePage } from '../../assets/render/case-page.mjs';
 import { renderHomePage } from '../../assets/render/home-page.mjs';
-import { renderResumePage } from '../../assets/render/resume-page.mjs';
+import { renderResumePage, careerBand } from '../../assets/render/resume-page.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [id, flag] = process.argv.slice(2);
@@ -23,6 +24,8 @@ const site = await readJSON('content/site.json');
 const isHome = id === 'home';
 const page = await readJSON(isHome ? 'content/home.json' : `content/pages/${id}.json`);
 if (isHome) page.name = '메인';
+// The home career band is drawn from the resume (content/pages/resume.json), not written twice.
+if (isHome && page.career?.from === 'resume') page.career = careerBand(page.career, await readJSON('content/pages/resume.json'));
 // Resume: projects marked "sync" in resume.json are drawn from the portfolio (home card + case page JSON).
 if (id === 'resume') {
   const home = await readJSON('content/home.json');

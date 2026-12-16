@@ -101,6 +101,10 @@ function copyPage(page, restored) {
   html = html.replace(/\b(href|src|poster|action)=(["'])([^"']*)\2/g, (m, a, q, u) => `${a}=${q}${rw(u)}${q}`);
   html = html.replace(/\bsrcset=(["'])([^"']*)\1/g, (m, q, v) => `srcset=${q}${v.split(',').map((part) => { const [u, ...d] = part.trim().split(/\s+/); return [rw(u), ...d].join(' '); }).join(', ')}${q}`);
   html = html.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (m, q, u) => (u.startsWith('data:') ? m : `url(${q}${rw(u)}${q})`));
+  // The owner's name follows content/site.json (12-16: 송민제 on every page, old formats included).
+  // Only the name and the "JS" logo letters change; layout and copy stay as published.
+  const { name, mark } = JSON.parse(readFileSync(join(ROOT, 'content/site.json'), 'utf8'));
+  html = html.replace(/Jayden Song|JAYDEN SONG/g, name).replace(/>JS</g, `>${mark}<`);
   // Search engines: the current page is the one to index.
   const canonical = `${SITE}${page.id === 'home' ? '' : `${page.id}/`}`;
   html = html.replace(/<link[^>]*rel=["']canonical["'][^>]*>\s*/gi, '').replace(/<meta[^>]*name=["']robots["'][^>]*>\s*/gi, '');

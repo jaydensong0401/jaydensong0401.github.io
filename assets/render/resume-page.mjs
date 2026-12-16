@@ -183,6 +183,24 @@ export function resumeContent(page) {
   return content;
 }
 
+// The home page's career band (content/home.json "career" with from: "resume"): employers and the first
+// highlights straight from the resume, so the home summary cannot drift from it. cfg.emphasis is the part
+// of the career note shown in the accent colour; "{email}" in an action becomes the resume's email.
+export function careerBand(cfg, page) {
+  const c = resumeContent(page);
+  const sec = c.sections.find((s) => s.type === 'career');
+  const pr = c.profile;
+  const heading = cfg.emphasis && sec.note.endsWith(cfg.emphasis)
+    ? `${sec.note.slice(0, -cfg.emphasis.length)}*${cfg.emphasis}.*` : sec.note;
+  return {
+    id: cfg.id, label: cfg.label, heading,
+    note: `${pr.role} · ${sec.employers.map((e) => e.name).join(' · ')}`,
+    employers: sec.employers.map(({ when, name, role, overview }) => ({ when, name, role, overview })),
+    highlights: c.highlights.slice(0, cfg.highlights ?? 4),
+    actions: cfg.actions.map((a) => ({ ...a, href: a.href.replace('{email}', pr.email) })),
+  };
+}
+
 export function renderResumePage(site, page, opts = {}) {
   const ctx = { root: opts.root ?? '../', base: site.url, mode: opts.mode ?? 'preview', missing: [] };
   const nav = site.nav.filter((n) => !n.hidden).map((n) => `<a href="${esc(url(n.href, ctx))}"${n.key === page.navKey ? ' aria-current="page"' : ''}>${esc(n.text)}</a>`).join('');
@@ -221,7 +239,7 @@ ${opts.topBar || ''}
   <nav class="nav" aria-label="주 메뉴">${nav}</nav>
 </div></header>
 <nav class="case-nav" aria-label="이력서 안 이동"><div class="wrap">
-  <span class="crumbs">${(page.crumbs || [['포트폴리오', ''], ['업무 역량', 'work/']]).map(([t, h]) => `<a href="${esc(ctx.root + h)}">${esc(t)}</a> / `).join('')}${esc(page.name)}</span>
+  <span class="crumbs">${(page.crumbs || [['포트폴리오', '']]).map(([t, h]) => `<a href="${esc(ctx.root + h)}">${esc(t)}</a> / `).join('')}${esc(page.name)}</span>
   <span class="toc">${toc}</span>
 </div></nav>
 <main id="main">
