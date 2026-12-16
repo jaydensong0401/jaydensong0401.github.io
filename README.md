@@ -19,9 +19,6 @@ https://jaydensong0401.github.io/
 | `/glgym/` | 체육관 수업 예약·대기·회원권·시간표 운영과 PC·모바일 화면 |
 | `/what-the-hatch/` | What the Hatch?! 제작 이력·개인 역할·실제 게임 화면 |
 | `/last-track/` | LAST TRACK : PROTOCOL 시나리오·서사·연출·플레이 경험 |
-| `/screens/` | 프로젝트별 화면·자료 전체 모음 |
-| `/interview/` | 프로젝트별 설명·면접 준비 노트 모음 |
-| `/interview/<project>/` | 1분 소개·3분 설명·예상 질문과 답변·역할 및 근거 확인 |
 
 ## 구성
 
@@ -32,15 +29,15 @@ https://jaydensong0401.github.io/
 - 프로젝트별 페이지: 각 폴더의 `index.html`.
 - `/resume/`는 로컬 이력 편집 앱(career-page)의 내용을 정적 HTML로 내보낸 페이지입니다. 편집 앱과 원본 데이터는 공개 저장소에 넣지 않으며, 전화번호는 빼고 이메일만 공개합니다.
 - 프로젝트의 실제 사용 로고·파비콘: `assets/brands/`.
-- 프로젝트 썸네일(1200×675 webp, 홈 카드·링크 미리보기용): `node tools/thumbs/build.mjs`로 만듭니다. Playwright(Chromium)가 필요합니다. 공개 결과 수치가 있는 AX(Wiki-ChatBot·Mailwork)와 게임은 어두운 바탕에 수치를 넣은 B안, 서비스(차곡·방문자·MJ·GLGYM)는 차곡 구조의 추천안입니다. 게임은 사례 페이지 첫 화면 이미지를 16:9로 맞춰 바탕으로 씁니다. 홈 카드 왼쪽 아래 배지 자리(썸네일 세로 540px 아래)에는 읽어야 할 내용을 두지 않습니다. 차곡의 `chagog/assets/cover.webp`는 사례 페이지 첫 화면용으로 그대로 둡니다.
+- 프로젝트 썸네일(1200×675 webp, 홈 카드·링크 미리보기용): `node tools/thumbs/build.mjs`로 만듭니다. Playwright(Chromium)가 필요합니다. 공개 결과 수치가 있는 AX(Mailwork)와 게임은 어두운 바탕에 수치를 넣은 B안, 서비스(차곡·방문자·MJ·GLGYM)는 차곡 구조의 추천안입니다. Wiki-ChatBot 카드는 `wiki-chatbot/assets/cover.svg` 구조도를 씁니다. 게임은 사례 페이지 첫 화면 이미지를 16:9로 맞춰 바탕으로 씁니다. 홈 카드 왼쪽 아래 배지 자리(썸네일 세로 540px 아래)에는 읽어야 할 내용을 두지 않습니다. 차곡의 `chagog/assets/cover.webp`는 사례 페이지 첫 화면용으로 그대로 둡니다.
 - 순위나 확정 프로젝트 순서를 부여하지 않고 AX·AI / 서비스·운영 / 게임으로 구분합니다.
 - 새 프로젝트는 폴더를 만들고 메인 페이지에 링크를 추가하면 됩니다.
-- 문제·해결 설명과 면접 노트 원문은 `content/explanations/`에 프로젝트별 JSON으로 나눠 관리합니다.
-- 수정 후 `python tools/render-explanations.py`로 사례 본문과 면접 노트를 함께 갱신합니다. 사용 방법은 `content/explanations/README.md`를 참고합니다.
+- 문제·해결 설명 원문은 `content/explanations/`에 프로젝트별 JSON으로 나눠 관리합니다.
+- 수정 후 `python tools/render-explanations.py`로 사례 본문과 사이트맵 갱신일을 갱신합니다. 사용 방법은 `content/explanations/README.md`를 참고합니다.
 - `/llm-wiki/`는 이전 주소입니다. 기존 링크를 위해 `/wiki-chatbot/`으로 자동 이동하는 페이지만 남겨 두었습니다.
 - 포트폴리오 검토와 개편 할 일: `docs/portfolio-review.md`, `docs/portfolio-todo.md` (2026-11-30).
 - 개편 입력 양식과 페이지별 변경안(텍스트 초안): `docs/input-form.md`, `docs/page-changes/`.
-- 면접 노트 공부용 텍스트: `docs/interview-notes/` (원본은 `content/explanations/*.json`).
+- 면접 노트 공부용 텍스트: `docs/interview-notes/` (원본은 `content/explanations/*.json`). 공개 사이트에는 면접 노트 페이지를 두지 않습니다.
 - **개편 기획안(기준 문서): `docs/plan.md`.**
 - 디자인 규격 페이지 `preview/design-spec/`, 공통 스타일 `assets/common.css`, 내장 글꼴 `assets/fonts/pretendard/`(SIL OFL 1.1). Wiki-ChatBot 시범 페이지 `preview/wiki-chatbot/`. 메인 디자인 시안 `preview/home-designs/`(`node tools/site/home-designs.mjs`로 생성). `preview/`는 검색 제외.
 
@@ -56,7 +53,7 @@ https://jaydensong0401.github.io/
 운영 앱 소스 전체, 실제 메일·방문·정책 원장, DB, 계정과 인증 정보는 포함하지 않습니다.
 
 - Mailwork 화면: 공개 샘플의 가상 데이터 데모 캡처.
-- Wiki-ChatBot 화면: 사용자 요청에 따라 2026-10-21 촬영한 마스킹 전 실제 PC 원본 캡처 4장을 사용합니다. 기존 비식별 PNG 대신 JPG 원본을 표시하며, 새 촬영으로 표기하지 않습니다. 엑셀 청킹 설계와 내부 정책 추가 절차를 보강했습니다. 개편 기획: `wiki-chatbot/README.md`.
+- Wiki-ChatBot 화면: 사내 화면 캡처를 싣지 않습니다. 질문 범위·정책 추가·검토·자료 관리의 흐름은 `wiki-chatbot/assets/`의 구조도(SVG)와 설명으로 대체했습니다. 엑셀 청킹 설계와 내부 정책 추가 절차를 보강했습니다. 개편 기획: `wiki-chatbot/README.md`.
 - 차곡 가계부 화면: 앱의 예시 장부(홈), 합성 사진 두 장을 실제 기기 내 OCR로 읽은 가상 거래(검토), 격리 검증 환경의 시연용 수치(관리자) 캡처. 실제 거래·운영 DB·계정 정보는 사용하지 않습니다.
 - 방문자 관리 화면: 원본 템플릿에 가상 데이터만 사용한 캡처.
 - MJ Dashboard 화면: 공개 샘플의 가상 데이터 PC·모바일 캡처(2026-11-05, 뉴스·메일 포함 가상 예시).

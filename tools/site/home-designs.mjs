@@ -74,9 +74,9 @@ function card(c, ctx, extra = '') {
 }
 
 // ---------- "그 외": projects with thumbnails, documents in their own area (docs/plan.md 대화 25) ----------
-// Everything comes from content/home.json more.items. Interview notes, planning documents and the screen
-// archive move to the documents area. The two demo links in "공통 양식 사례의 추가 자료" are already on the
-// featured cards, so they are not repeated (the build stops if one is not).
+// Everything comes from content/home.json more.items. Planning documents move to the documents area.
+// The two demo links in "공통 양식 사례의 추가 자료" are already on the featured cards, so they are not
+// repeated (the build stops if one is not).
 // Thumbnails are light crops of each case's existing public images (preview/home-designs/thumbs/, made from
 // assets/visitor-dashboard.jpg, mj-dashboard/assets/home-desktop.jpg, assets/glgym/member-pc.jpg and the two
 // game covers). Badges follow README ("게임 커버·콘셉트 이미지와 실제 플레이 화면은 각각 표시").
@@ -91,7 +91,7 @@ const THUMBS = {
 const PROJECT_GROUPS = [['서비스·운영', ['방문자 출입 관리', 'MJ Dashboard', 'GLGYM']], ['게임', ['LAST TRACK : PROTOCOL', 'What the Hatch?!']]];
 
 const moreByName = Object.fromEntries(home.more.items.map((m) => [m.name, m]));
-const isDoc = (l) => /^면접 노트|기획 포트폴리오 전문|기획서|^화면 모음$/.test(l.text);
+const isDoc = (l) => /기획 포트폴리오 전문|기획서/.test(l.text);
 const featuredHrefs = new Set(home.featured.cards.flatMap((c) => c.links.map((l) => l.href)));
 const fail = (msg) => { console.error(msg); process.exit(1); };
 for (const [, names] of PROJECT_GROUPS) for (const n of names) if (!moreByName[n]) fail(`"${n}" is not in content/home.json more.items.`);
@@ -104,17 +104,8 @@ const moreNote = home.more.note.split('. ').find((x) => x.includes('이전 양�
 if (moreHeading === home.more.heading || !moreNote) fail('content/home.json more.heading / more.note changed: update the "그 외" split.');
 
 const docLinks = home.more.items.flatMap((m) => m.links.filter(isDoc).map((l) => ({ ...l, from: m.name })));
-const featuredOrder = home.featured.cards.map((c) => c.name);
-const projectOrder = PROJECT_GROUPS.flatMap(([, n]) => n);
 const DOCS = {
   plan: docLinks.filter((l) => /기획/.test(l.text)).map((l) => ({ text: THUMBS[l.from] ? `${l.from} ${l.text}` : l.text, href: l.href })),
-  screens: docLinks.filter((l) => l.text === '화면 모음').map((l) => ({ text: l.text, href: l.href })),
-  interview: docLinks.filter((l) => l.text.startsWith('면접 노트'))
-    .map((l) => ({ text: l.text === '면접 노트' ? l.from : l.text === '면접 노트 모음' ? '전체 모음' : l.text.replace(/^면접 노트: /, ''), href: l.href }))
-    .sort((x, y) => {
-      const rank = (d) => (d.text === '전체 모음' ? 99 : featuredOrder.includes(d.text) ? featuredOrder.indexOf(d.text) : 10 + projectOrder.indexOf(d.text));
-      return rank(x) - rank(y);
-    }),
 };
 const DOC_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 1.75h5.5L12.25 4.5v9.75H4z"/><path d="M9.25 1.75V4.75h3M6 8h4.5M6 10.75h4.5"/></svg>';
 
@@ -138,12 +129,10 @@ const docPanel = (title, note, list, ctx, wide = false) => `<section class="doc-
     <h3>${esc(title)}</h3>${note ? `<p>${esc(note)}</p>` : ''}
     <ul class="doc-list">${list.map((d) => `<li><a class="doc-link" href="${esc(url(d.href, ctx))}"${ext(d.href)}><span class="doc-icon" aria-hidden="true">${DOC_SVG}</span><span class="doc-text">${esc(d.text)}</span></a></li>`).join('')}</ul>
   </section>`;
-// Panel notes quote README's page table (/interview/<project>/, /screens/).
 const docsSection = (ctx, cls = 'section') => `<section class="${cls}" id="docs" aria-labelledby="docs-title"><div class="wrap">
-  <div class="section-heading"><span class="micro">문서</span><div><h2 id="docs-title">기획 문서 · 면접 노트 · 화면 모음</h2></div></div>
+  <div class="section-heading"><span class="micro">문서</span><div><h2 id="docs-title">기획 문서</h2></div></div>
   <div class="docs-grid">
-    <div class="docs-col">${docPanel('기획 문서', '', DOCS.plan, ctx)}${docPanel('화면 모음', '프로젝트별 화면·자료 전체 모음', DOCS.screens, ctx)}</div>
-    ${docPanel('면접 노트', '프로젝트별 1분 소개 · 3분 설명 · 예상 질문과 답변', DOCS.interview, ctx, true)}
+    <div class="docs-col">${docPanel('기획 문서', '', DOCS.plan, ctx)}</div>
   </div>
 </div></section>`;
 

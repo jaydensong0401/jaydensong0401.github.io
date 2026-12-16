@@ -60,14 +60,13 @@
 | [07-mj-dashboard.md](07-mj-dashboard.md) | `/mj-dashboard/` | 기타 | D | 시안 · 질문 3 |
 | [08-what-the-hatch.md](08-what-the-hatch.md) | `/what-the-hatch/` | 게임 | E | 시안 · 질문 3 |
 | [09-last-track.md](09-last-track.md) | `/last-track/` | 게임 | L | 시안 · 질문 3 |
-| [10-screens.md](10-screens.md) | `/screens/` | 화면 모음 | S | 시안 |
 | [11-career.md](11-career.md) | `/work/` | 업무 역량·이력 | R | **실제 페이지 (12-02)** · 질문 4 |
 | [QUESTIONS.md](QUESTIONS.md) | — | 남은 질문 | — | 12-02 |
 
 - 대표 사례는 섹션 9개(0 요약 ~ 8 회고), 기타·게임 사례는 판단 기준·회고를 줄인 짧은 구성입니다.
 
 - `/work/`(업무 역량)는 별도 준비 중이라 메뉴 자리만 잡아 두었습니다(00-common.md).
-- 사이트의 `/interview/` 면접 노트 페이지는 이 시안에 넣지 않았습니다. 공부용 텍스트는 `docs/interview-notes/`에 있습니다.
+- 면접 노트 공부용 텍스트는 `docs/interview-notes/`에 있습니다. (사이트의 면접 노트 페이지는 내렸습니다.)
 
 ---
 

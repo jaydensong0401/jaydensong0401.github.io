@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8b5c36"/>
+</marker>
+</defs>
+<rect width="1600" height="1000" fill="#faf7f2"/>
+<text x="80" y="92" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#8b5c36">WIKI-CHATBOT · 구조도</text>
+<text x="80" y="176" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="58" font-weight="800" letter-spacing="-1" fill="#1f1b16">질문 범위 확인</text>
+<text x="80" y="230" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="29" fill="#6d6357">차종·연식·기준일로 질문의 맥락을 좁히고, 맞지 않으면 다시 묻습니다</text><rect x="70" y="330" width="380" height="240" rx="18" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<text x="260.0" y="438.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="34" font-weight="800" fill="#1f1b16">질문 입력</text>
+<text x="260.0" y="484.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">업무 질문을 입력하고</text>
+<text x="260.0" y="520.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">필요한 범위를 고릅니다</text>
+<line x1="455" y1="450" x2="560" y2="450" stroke="#8b5c36" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="566" y="300" width="470" height="300" rx="18" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<text x="594" y="342" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#8b5c36">선택</text>
+<text x="594" y="392" text-anchor="start" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="36" font-weight="800" fill="#1f1b16">질문 범위</text>
+<text x="594" y="436" text-anchor="start" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">차종 · 연식 · 기준일</text>
+<text x="594" y="472" text-anchor="start" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">선택은 필수가 아닙니다</text>
+<line x1="1041" y1="390" x2="1140" y2="270" stroke="#8b5c36" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1041" y1="520" x2="1140" y2="640" stroke="#8b5c36" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="1146" y="160" width="384" height="190" rx="18" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<text x="1338.0" y="243.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="30" font-weight="800" fill="#1f1b16">관련 정책 검색</text>
+<text x="1338.0" y="289.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">선택한 범위에 맞는</text>
+<text x="1338.0" y="325.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">정책과 자료를 찾습니다</text>
+<rect x="1146" y="560" width="384" height="190" rx="18" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<text x="1338.0" y="643.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="30" font-weight="800" fill="#1f1b16">다시 확인</text>
+<text x="1338.0" y="689.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">질문과 범위가 맞지 않으면</text>
+<text x="1338.0" y="725.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">범위를 다시 묻습니다</text>
+<text x="70" y="700" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="22" fill="#6d6357">범위를 고르지 않아도 질문만으로 검색하며, 질문에 드러난 조건과 선택한 범위가 충돌하면 되묻습니다.</text>
+
+</svg>

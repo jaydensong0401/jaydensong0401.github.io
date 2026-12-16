@@ -37,10 +37,6 @@
       {
         "text": "업무 역량·이력",
         "href": "work/"
-      },
-      {
-        "text": "화면 모음",
-        "href": "screens/"
       }
     ],
     "shot": {
@@ -166,8 +162,8 @@
           "name": "Wiki-ChatBot",
           "accent": "wiki",
           "href": "wiki-chatbot/",
-          "image": "wiki-chatbot/assets/thumb.webp",
-          "imageAlt": "GV90 서비스 제공 횟수를 회차별 표로 답한 Wiki-ChatBot 화면",
+          "image": "wiki-chatbot/assets/cover.svg",
+          "imageAlt": "질문에서 답변·근거 확인까지 이어지는 Wiki-ChatBot 흐름 구조도",
           "icon": "assets/brands/wiki-chatbot/favicon.svg",
           "tag": "RAG 활용",
           "line": "GV90부터 GV60까지, 차종·연식에 따라 달라지는 오퍼링 혜택과 정책을 정리했습니다.",
@@ -335,7 +331,7 @@
   ],
   "docs": {
     "label": "문서",
-    "heading": "기획 문서 · 면접 노트 · 화면 모음 · 이전 양식",
+    "heading": "기획 문서 · 이전 양식",
     "panels": [
       {
         "title": "기획 문서",
@@ -351,16 +347,6 @@
         ]
       },
       {
-        "title": "화면 모음",
-        "note": "프로젝트별 화면·자료 전체 모음",
-        "links": [
-          {
-            "text": "화면 모음",
-            "href": "screens/"
-          }
-        ]
-      },
-      {
         "title": "이전 양식",
         "note": "2026.12.03 개편 전 메인과 사례 페이지 보관본",
         "links": [
@@ -371,45 +357,6 @@
           {
             "text": "이전 양식 모아 보기 (사례 8개)",
             "href": "legacy/"
-          }
-        ]
-      },
-      {
-        "title": "면접 노트",
-        "note": "프로젝트별 1분 소개 · 3분 설명 · 예상 질문과 답변",
-        "wide": true,
-        "links": [
-          {
-            "text": "방문자 출입 관리",
-            "href": "interview/visitor-system/"
-          },
-          {
-            "text": "Mailwork",
-            "href": "interview/mailwork/"
-          },
-          {
-            "text": "Wiki-ChatBot",
-            "href": "interview/wiki-chatbot/"
-          },
-          {
-            "text": "MJ Dashboard",
-            "href": "interview/mj-dashboard/"
-          },
-          {
-            "text": "GLGYM",
-            "href": "interview/glgym/"
-          },
-          {
-            "text": "LAST TRACK : PROTOCOL",
-            "href": "interview/last-track/"
-          },
-          {
-            "text": "What the Hatch?!",
-            "href": "interview/what-the-hatch/"
-          },
-          {
-            "text": "전체 모음",
-            "href": "interview/"
           }
         ]
       }

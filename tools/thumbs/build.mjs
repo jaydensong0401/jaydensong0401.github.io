@@ -1,11 +1,12 @@
 // Project thumbnails (1200×675 webp) for home cards and link previews.
 //   node tools/thumbs/build.mjs              → all projects
-//   node tools/thumbs/build.mjs wiki glgym   → only these
+//   node tools/thumbs/build.mjs mailwork glgym → only these
 // Needs Node and Playwright with Chromium (not a project dependency: install it where you run this).
 // Which layout (decided 2026-12-03): sections with a public result number use B, the others use the card layout.
 //   card   (서비스: 차곡·방문자·MJ·GLGYM) — same grid as the 차곡 cover: logo + name, title, two-line subtitle on the left,
 //          the decisive part of the real screen, cropped and enlarged, in a rounded panel on the right; subtitle 40px so it stays ≥ 13px on a 476px card
-//   screen (AX: Wiki-ChatBot·Mailwork) — B: dark brand field, headline, tilted real screen, result number
+//   screen (AX: Mailwork) — B: dark brand field, headline, tilted real screen, result number
+//   (Wiki-ChatBot uses the diagram cover wiki-chatbot/assets/cover.svg; no screenshot thumbnail.)
 //   art    (게임: LAST TRACK·What the Hatch) — B: the case page's first-screen image (key art) cropped to 16:9, subtitle, result number, gameplay inset
 // Bottom left stays empty in every layout: the home card puts its badge ("가상 데이터 · 실제 구현 화면") there.
 // In thumbnail pixels the badge covers y 593–646 on a 496px card and y 560–635, x 40–651 on a 356px phone card,
@@ -23,14 +24,6 @@ const TILT = 'transform:perspective(2200px) rotateY(-14deg) rotateX(5deg) rotate
 
 // ───────────────────────── data ─────────────────────────
 const P = {
-  wiki: {
-    out: 'wiki-chatbot/assets/thumb.webp', layout: 'screen',
-    brand: 'WIKI-CHATBOT', logo: { src: 'assets/brands/wiki-chatbot/logo.svg' },
-    title: 'Wiki-ChatBot', tagline: ['흩어진 혜택 정책 문의를', '근거가 붙은 답변으로'],
-    metric: { num: '85문항', label: '답변 검증 통과 · 사내 6명 사용' },
-    t: { dark: '#1d1f1f', dark2: '#2a2d2d', onDark: '#d8b69b' },
-    screen: (s) => s.browser({ src: 'wiki-chatbot/assets/wiki-chat-answer-2026-12.jpg', w: 1861 }, { w: 1861, h: 975, scale: 0.5 }, `left:560px;top:96px;${TILT}`),
-  },
   mailwork: {
     out: 'assets/mailwork-thumb.webp', layout: 'screen',
     brand: 'MAILWORK', logo: { src: 'assets/brands/mailwork/favicon.svg' },

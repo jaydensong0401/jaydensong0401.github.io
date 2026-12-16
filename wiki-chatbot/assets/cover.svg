@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8b5c36"/>
+</marker>
+</defs>
+<rect width="1200" height="675" fill="#faf7f2"/>
+<rect x="0" y="0" width="14" height="675" fill="#8b5c36"/>
+<text x="70" y="104" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" font-weight="800" letter-spacing="2" fill="#8b5c36">WIKI-CHATBOT</text>
+<text x="70" y="142" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="25" fill="#6d6357">사내 질의응답 · 정책 정리</text>
+<text x="70" y="246" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="39" font-weight="800" letter-spacing="-1.5" fill="#1f1b16">흩어진 혜택 정책 문의를,</text>
+<text x="70" y="304" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="39" font-weight="800" letter-spacing="-1.5" fill="#1f1b16">근거가 붙은 답변으로.</text>
+<text x="70" y="382" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" fill="#6d6357">질문에서 근거까지, 한 흐름으로</text>
+<rect x="70" y="466" width="490" height="92" rx="16" fill="#f1e7dc"/>
+<text x="96" y="506" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#8b5c36">답변 검증 85문항 통과</text>
+<text x="96" y="538" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" fill="#6d6357">사내 6명 사용 · 추가 호스팅 0원</text>
+<rect x="640" y="84" width="490" height="112" rx="16" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<rect x="640" y="84" width="12" height="112" rx="6" fill="#8b5c36"/>
+<text x="674" y="130" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#8b5c36">01</text>
+<text x="724" y="132" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="800" fill="#1f1b16">업무 질문</text>
+<text x="724" y="168" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" fill="#6d6357">차종·연식과 함께 질문</text>
+<line x1="885.0" y1="199" x2="885.0" y2="221" stroke="#8b5c36" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/><rect x="640" y="224" width="490" height="112" rx="16" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<rect x="640" y="224" width="12" height="112" rx="6" fill="#8b5c36"/>
+<text x="674" y="270" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#8b5c36">02</text>
+<text x="724" y="272" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="800" fill="#1f1b16">질문 범위 확인</text>
+<text x="724" y="308" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" fill="#6d6357">범위를 좁히고 다시 확인</text>
+<line x1="885.0" y1="339" x2="885.0" y2="361" stroke="#8b5c36" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/><rect x="640" y="364" width="490" height="112" rx="16" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<rect x="640" y="364" width="12" height="112" rx="6" fill="#8b5c36"/>
+<text x="674" y="410" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#8b5c36">03</text>
+<text x="724" y="412" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="800" fill="#1f1b16">관련 정책 검색</text>
+<text x="724" y="448" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" fill="#6d6357">승인된 정책과 연결 자료</text>
+<line x1="885.0" y1="479" x2="885.0" y2="501" stroke="#8b5c36" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/><rect x="640" y="504" width="490" height="112" rx="16" fill="#ffffff" stroke="#dcd2c4" stroke-width="2"/>
+<rect x="640" y="504" width="12" height="112" rx="6" fill="#8b5c36"/>
+<text x="674" y="550" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" font-weight="800" fill="#8b5c36">04</text>
+<text x="724" y="552" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="800" fill="#1f1b16">답변·근거 확인</text>
+<text x="724" y="588" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="20" fill="#6d6357">내용·조건·출처를 함께</text>
+
+</svg>

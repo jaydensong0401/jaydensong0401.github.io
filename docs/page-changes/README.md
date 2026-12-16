@@ -21,8 +21,8 @@
 | [06-mj-dashboard.md](06-mj-dashboard.md) | `/mj-dashboard/` | 축소 (기타) |
 | [07-what-the-hatch.md](07-what-the-hatch.md) | `/what-the-hatch/` | 축소, 역할 표 유지 (게임) |
 | [08-last-track.md](08-last-track.md) | `/last-track/` | 축소 (게임) |
-| [09-screens.md](09-screens.md) | `/screens/` | 일부 수정 |
-| [10-interview.md](10-interview.md) | `/interview/` 8개 | 사이트에서 제거 |
+| [09-screens.md](09-screens.md) | 화면 모음 | 일부 수정 |
+| [10-interview.md](10-interview.md) | 면접 노트 8개 | 사이트에서 제거 |
 | [11-others.md](11-others.md) | 404, `/llm-wiki/`, sitemap, README 등 | 작은 수정 |
 | [12-chagok.md](12-chagok.md) | `/chagok/` | **새 사례** (지금 포트폴리오에 없음, 2026-11-30 추가) |
 
@@ -35,8 +35,8 @@
 ```
 /                      메인 (사례 7개 같은 비중 + 면접 노트 안내)
 ├─ /mailwork/ … /last-track/   사례 7개
-├─ /screens/           화면 모음
-├─ /interview/         면접 노트 허브 + 사례별 7개
+├─ 화면 모음 페이지
+├─ 면접 노트 페이지    면접 노트 허브 + 사례별 7개
 └─ /llm-wiki/          → /wiki-chatbot/ 이동
 ```
 
@@ -53,10 +53,10 @@
 ├─ /mj-dashboard/      기타
 ├─ /what-the-hatch/    게임
 ├─ /last-track/        게임
-├─ /screens/           화면 모음 (유지)
+├─ 화면 모음 페이지 (유지)
 └─ /llm-wiki/          → /wiki-chatbot/ 이동 (유지)
 
-삭제: /interview/ 8개 페이지 → docs/interview-notes/ 로 이동 완료
+삭제: 면접 노트 8개 페이지 → docs/interview-notes/ 로 이동 완료
 ```
 
 - 사례 주소는 바꾸지 않습니다(입력 B4 권장안). 이미 퍼진 링크가 깨지지 않습니다.
@@ -152,5 +152,5 @@
 ## 4. 반영할 때의 작업 메모
 
 - 사례 페이지의 문제·해결 영역은 `content/explanations/*.json` → `tools/render-explanations.py`로 만들어집니다. 새 틀(4단계 문제)에 맞게 JSON 형식과 도구를 먼저 바꿔야 합니다. HTML만 고치면 도구를 다시 돌릴 때 덮어써집니다.
-- 이 도구는 실행할 때마다 메인 메뉴의 "설명·면접 준비" 링크, 메인의 면접 노트 안내, sitemap의 `/interview/` 항목을 다시 넣습니다. 면접 노트를 지울 때 도구도 함께 고칩니다.
+- 이 도구는 실행할 때마다 메인 메뉴의 "설명·면접 준비" 링크, 메인의 면접 노트 안내, sitemap의 면접 노트 항목을 다시 넣습니다. 면접 노트를 지울 때 도구도 함께 고칩니다.
 - 적용 순서: 메인 + Wiki-ChatBot 먼저 → 검토 → Mailwork·대표 3 → 기타·게임 → 화면 모음·sitemap → 품질 점검

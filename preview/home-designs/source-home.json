@@ -36,10 +36,6 @@
       {
         "text": "업무 역량·이력",
         "href": "work/"
-      },
-      {
-        "text": "화면 모음",
-        "href": "screens/"
       }
     ]
   },
@@ -76,8 +72,8 @@
         "name": "Wiki-ChatBot",
         "accent": "wiki",
         "href": "wiki-chatbot/",
-        "image": "wiki-chatbot/assets/wiki-chat-answer-2026-12.jpg",
-        "imageAlt": "GV90 서비스 제공 횟수를 회차별 표로 답한 Wiki-ChatBot 화면",
+        "image": "wiki-chatbot/assets/cover.svg",
+        "imageAlt": "질문에서 답변·근거 확인까지 이어지는 Wiki-ChatBot 흐름 구조도",
         "icon": "assets/brands/wiki-chatbot/favicon.svg",
         "label": "AX · 사내 질의응답·정책 관리",
         "line": "흩어진 혜택 정책 문의를, 근거가 붙은 답변으로.",
@@ -186,10 +182,6 @@
             "text": "사례 페이지",
             "href": "visitor-system/",
             "note": "이전 양식"
-          },
-          {
-            "text": "면접 노트",
-            "href": "interview/visitor-system/"
           }
         ]
       },
@@ -202,10 +194,6 @@
             "text": "사례 페이지",
             "href": "mj-dashboard/",
             "note": "이전 양식"
-          },
-          {
-            "text": "면접 노트",
-            "href": "interview/mj-dashboard/"
           }
         ]
       },
@@ -218,10 +206,6 @@
             "text": "사례 페이지",
             "href": "glgym/",
             "note": "이전 양식"
-          },
-          {
-            "text": "면접 노트",
-            "href": "interview/glgym/"
           }
         ]
       },
@@ -242,10 +226,6 @@
           {
             "text": "플레이 ↗",
             "href": "https://last-track-protocol.ehwlfk2.workers.dev/"
-          },
-          {
-            "text": "면접 노트",
-            "href": "interview/last-track/"
           }
         ]
       },
@@ -262,10 +242,6 @@
           {
             "text": "플레이 ↗",
             "href": "https://limitless-egg.pages.dev/"
-          },
-          {
-            "text": "면접 노트",
-            "href": "interview/what-the-hatch/"
           }
         ]
       },
@@ -285,28 +261,6 @@
           {
             "text": "차곡 서비스 ↗",
             "href": "https://chagog.site/"
-          },
-          {
-            "text": "면접 노트: Wiki-ChatBot",
-            "href": "interview/wiki-chatbot/"
-          },
-          {
-            "text": "면접 노트: Mailwork",
-            "href": "interview/mailwork/"
-          }
-        ]
-      },
-      {
-        "name": "전체 자료",
-        "line": "모든 프로젝트의 화면과 면접 준비 노트를 한곳에서 봅니다.",
-        "links": [
-          {
-            "text": "화면 모음",
-            "href": "screens/"
-          },
-          {
-            "text": "면접 노트 모음",
-            "href": "interview/"
           }
         ]
       }
