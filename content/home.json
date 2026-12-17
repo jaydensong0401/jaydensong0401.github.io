@@ -1,5 +1,5 @@
 {
-  "updated": "2026.12.03",
+  "updated": "2026.12.16",
   "accent": "home",
   "sources": {
     "text": "content/site-text/01-home.md (H1-3 안 1, H1-4, H2, H4·H5·H6 12-03 개편), 11-career.md (경력 한 줄)",
@@ -7,7 +7,7 @@
     "images": "카드 이미지 = 프로젝트 썸네일 8장 (PR #9, tools/thumbs/build.mjs). 왼쪽 아래 배지 자리는 썸네일에서 비워 둠"
   },
   "meta": {
-    "title": "Jayden Song | 서비스 기획 · AX · PM 포트폴리오",
+    "title": "송민제 | 서비스 기획 · AX · PM 포트폴리오",
     "description": "기준을 정하고, AI에게 맡기고, 직접 운영한 서비스 사례. 방문자 출입 관리, Mailwork, Wiki-ChatBot, MJ Dashboard, 차곡 가계부, GLGYM과 게임 프로젝트.",
     "themeColor": "#245f4b",
     "ogImage": "chagog/assets/cover.webp"
@@ -26,7 +26,7 @@
       ],
       [
         "지금",
-        "(주)애피 · GENESIS BOUTIQUE 운영 기획·PM"
+        "(주)애피 · 제네시스 부티크 운영 기획·PM"
       ]
     ],
     "actions": [
@@ -35,8 +35,8 @@
         "href": "#work"
       },
       {
-        "text": "업무 역량·이력",
-        "href": "work/"
+        "text": "이력서",
+        "href": "resume/"
       }
     ],
     "shot": {
@@ -329,6 +329,23 @@
       ]
     }
   ],
+  "career": {
+    "id": "career",
+    "label": "이력",
+    "from": "resume",
+    "emphasis": "운영 반영까지",
+    "highlights": 4,
+    "actions": [
+      {
+        "text": "이력서 전체 보기 →",
+        "href": "resume/"
+      },
+      {
+        "text": "이메일 보내기",
+        "href": "mailto:{email}"
+      }
+    ]
+  },
   "docs": {
     "label": "문서",
     "heading": "기획 문서 · 이전 양식",

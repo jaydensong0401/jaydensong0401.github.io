@@ -54,6 +54,20 @@ const docs = (d, ctx) => {
 </div></section>`;
 };
 
+// Optional career band (home.career): the resume's employers and highlights on the home page,
+// with a link to the full resume. Only drawn when home.career exists (12-07 merge mockup B).
+const career = (c, ctx) => `<section class="section white home-career" id="${esc(c.id || 'career')}" aria-labelledby="career-title"><div class="wrap">
+  ${head(c, 'career-title', ctx)}
+  <div class="career-grid">
+    <ol class="career-line">${c.employers.map((e) => `<li><span class="micro">${esc(e.when)}</span><div><h3>${inline(e.name, ctx)}${e.role ? ` <small>${inline(e.role, ctx)}</small>` : ''}</h3><p>${inline(e.overview, ctx)}</p></div></li>`).join('')}</ol>
+    <div class="career-side">
+      <h3>${esc(c.highlightsTitle || '주요 성과')}</h3>
+      <ul>${c.highlights.map((x) => `<li>${inline(x, ctx)}</li>`).join('')}</ul>
+      <div class="actions">${buttons(c.actions, ctx)}</div>
+    </div>
+  </div>
+</div></section>`;
+
 export function renderHomePage(site, home, opts = {}) {
   const ctx = { root: opts.root ?? '', missing: [] };
   const nav = site.nav.filter((n) => !n.hidden).map((n) => `<a href="${esc(n.key === 'builds' ? '#work' : url(n.href, ctx))}">${esc(n.text)}</a>`).join('');
@@ -111,7 +125,7 @@ ${opts.topBar || ''}
 ${group(work, ctx)}
 <span id="more-work"></span><span id="approach"></span>
 ${rest.map((g) => group(g, ctx)).join('\n')}
-${docs(home.docs, ctx)}
+${home.career ? `${career(home.career, ctx)}\n` : ''}${docs(home.docs, ctx)}
 </main>
 <footer class="footer"><div class="wrap"><span>${esc(site.footer.left.replace('{updated}', home.updated))}</span><span><a href="https://github.com/jaydensong0401" rel="noopener noreferrer" target="_blank">GitHub ↗</a></span></div></footer>
 </body>

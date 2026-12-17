@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'content'/'explanations'
 BASE='https://jaydensong0401.github.io/'
 GENERATED='<meta name="generator" content="tools/site/build.mjs">'
+NAME=json.loads((ROOT/'content'/'site.json').read_text(encoding='utf-8'))['name']  # shared with the rest of the site
 
 def text(value):
     if value is None:return ''
@@ -73,7 +74,7 @@ def main():
     for route,date in modified.items():
         loc='<loc>'+BASE+route+'</loc>'
         if loc not in xml:xml=xml.replace('</urlset>','<url>'+loc+'<lastmod>'+date+'</lastmod></url></urlset>')
-        else:xml=re.sub('(<url>\\s*'+re.escape(loc)+r'\\s*<lastmod>)[^<]*(</lastmod>)',lambda m:m.group(1)+date+m.group(2),xml)
+        else:xml=re.sub('(<url>\\s*'+re.escape(loc)+r'\s*<lastmod>)([^<]*)(</lastmod>)',lambda m:m.group(1)+max(m.group(2),date)+m.group(3),xml)  # never move a newer date back
     sitemap.write_text(xml,encoding='utf-8')
     print('Rendered',len(projects),'projects checked. Interview pages are not generated.')
 

@@ -1,4 +1,4 @@
-# Jayden Song · Public Portfolio
+# 송민제 · Public Portfolio
 
 AX·AI, 서비스·운영, OpenAI Game Builders Seoul 참여 게임의 기획과 구현을 소개하는 공개 웹사이트입니다.
 
@@ -9,8 +9,8 @@ https://jaydensong0401.github.io/
 | 경로 | 프로젝트 |
 | --- | --- |
 | `/` | 소개·프로젝트 목록·작업 방식 |
-| `/work/` | 업무 역량·이력 (공통 양식) |
-| `/resume/` | 이력서 한 장 보기 · 인쇄/PDF 저장 |
+| `/resume/` | 이력서 (공통 틀) · 업무 강점 · 프로젝트 → 사례 페이지 연결 · 인쇄/PDF 저장 |
+| `/work/` | → `/resume/` 이동 (12-16 합침) |
 | `/mailwork/` | 메일 요청을 업무로 연결하는 AI 업무 도구 |
 | `/wiki-chatbot/` | 제네시스 전 차종의 혜택 오퍼링·프리빌리지·기프트를 위한 사내 질의응답·정책 정리 |
 | `/chagog/` | 사진 기록·기기 내 OCR 품질 검증·관리자 지표·SNS 회원 모집을 설계한 가계부 |
@@ -27,7 +27,11 @@ https://jaydensong0401.github.io/
 - `.nojekyll`을 사용합니다.
 - 공통 스타일과 동작: `assets/site.css`, `assets/site.js`.
 - 프로젝트별 페이지: 각 폴더의 `index.html`.
-- `/resume/`는 로컬 이력 편집 앱(career-page)의 내용을 정적 HTML로 내보낸 페이지입니다. 편집 앱과 원본 데이터는 공개 저장소에 넣지 않으며, 전화번호는 빼고 이메일만 공개합니다.
+- `/resume/`는 로컬 이력 편집 앱(career-page)의 내용을 공통 틀로 보여 주는 페이지입니다. 편집 앱과 원본 데이터는 공개 저장소에 넣지 않으며, 전화번호는 빼고 이메일만 공개합니다.
+  - 내용: `content/pages/resume.json`의 `content`. 편집 앱에서 내보낸 HTML을 `python tools/site/resume-import.py <내보낸 html>`로 가져옵니다. 내보낸 파일을 `resume/index.html`에 그대로 덮어쓰지 않습니다(공통 틀과 링크가 사라짐).
+  - 생성: `node tools/site/build.mjs resume --publish` → `resume/index.html`, 이어서 `node tools/site/build.mjs home --publish`(홈 이력 띠).
+  - 프로젝트 → 사례 페이지 연결은 `resume.json`의 `cases`(프로젝트 id 기준)에 있어 다시 가져와도 유지됩니다. `case`는 항목 전체가 링크, `related`는 '관련 사례' 링크만. 주소는 `https://jaydensong0401.github.io/…` 절대 주소라 PDF로 저장해도 눌립니다.
+  - 다시 가져와도 유지되는 이 저장소 쪽 설정: `sync`(포트폴리오에서 그대로 가져오기, 사례 7건), `add`(포트폴리오에만 있는 프로젝트), `fixes`(편집 앱 문장 중 포트폴리오와 다른 값 바로잡기), `override`(프로젝트를 이 저장소에서 다시 쓰기: 데이터 분석 = 대출 파트), `ways`(업무 강점).
 - 프로젝트의 실제 사용 로고·파비콘: `assets/brands/`.
 - 프로젝트 썸네일(1200×675 webp, 홈 카드·링크 미리보기용): `node tools/thumbs/build.mjs`로 만듭니다. Playwright(Chromium)가 필요합니다. 공개 결과 수치가 있는 AX(Mailwork)와 게임은 어두운 바탕에 수치를 넣은 B안, 서비스(차곡·방문자·MJ·GLGYM)는 차곡 구조의 추천안입니다. Wiki-ChatBot 카드는 `wiki-chatbot/assets/cover.svg` 구조도를 씁니다. 게임은 사례 페이지 첫 화면 이미지를 16:9로 맞춰 바탕으로 씁니다. 홈 카드 왼쪽 아래 배지 자리(썸네일 세로 540px 아래)에는 읽어야 할 내용을 두지 않습니다. 차곡의 `chagog/assets/cover.webp`는 사례 페이지 첫 화면용으로 그대로 둡니다.
 - 순위나 확정 프로젝트 순서를 부여하지 않고 AX·AI / 서비스·운영 / 게임으로 구분합니다.
@@ -39,6 +43,9 @@ https://jaydensong0401.github.io/
 - 개편 입력 양식과 페이지별 변경안(텍스트 초안): `docs/input-form.md`, `docs/page-changes/`.
 - 면접 노트 공부용 텍스트: `docs/interview-notes/` (원본은 `content/explanations/*.json`). 공개 사이트에는 면접 노트 페이지를 두지 않습니다.
 - **개편 기획안(기준 문서): `docs/plan.md`.**
+- 이력서·포트폴리오 합치기: `docs/resume-merge-review.md` (12-16 B안 반영). 홈의 '이력' 띠는 `resume.json`에서 가져오므로 이력서를 바꾸면 홈도 다시 만듭니다(`node tools/site/build.mjs home --publish`).
+- 이름은 `content/site.json`의 `name`·`mark` 한 곳. 사례 본문(`python tools/render-explanations.py`)도 여기서 이름을 가져옵니다.
+- **`node tools/site/legacy.mjs`는 다시 실행하지 않습니다.** 옛 커밋에서 파일을 복원하므로, 12-17에 내린 사내 화면 캡처가 `legacy/_files/`로 되살아납니다. 이전 양식 페이지를 고칠 때는 `legacy/` 파일을 직접 고칩니다.
 - 디자인 규격 페이지 `preview/design-spec/`, 공통 스타일 `assets/common.css`, 내장 글꼴 `assets/fonts/pretendard/`(SIL OFL 1.1). Wiki-ChatBot 시범 페이지 `preview/wiki-chatbot/`. 메인 디자인 시안 `preview/home-designs/`(`node tools/site/home-designs.mjs`로 생성). `preview/`는 검색 제외.
 
 ## 프로젝트별 기획 기록

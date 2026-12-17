@@ -1,6 +1,7 @@
 {
-  "name": "Jayden Song",
-  "mark": "JS",
+  "name": "송민제",
+  "url": "https://jaydensong0401.github.io/",
+  "mark": "송",
   "tagline": "PORTFOLIO",
   "nav": [
     {
@@ -9,18 +10,18 @@
       "href": "index.html#work"
     },
     {
-      "key": "work",
-      "text": "업무 역량",
-      "href": "work/"
+      "key": "resume",
+      "text": "이력서",
+      "href": "resume/"
     },
     {
       "key": "contact",
       "text": "연락처",
-      "href": "work/#contact"
+      "href": "resume/#contact"
     }
   ],
   "footer": {
-    "left": "© 2026 Jayden Song · 업데이트 {updated}",
+    "left": "© 2026 송민제 · 업데이트 {updated}",
     "right": "실제 화면이 아닌 경우 가상 예시 데이터입니다."
   }
 }
